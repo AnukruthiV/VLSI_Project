@@ -1,122 +1,51 @@
-# Sequential CLA and SIMD Adder on Spartan-7 FPGA
+# 4-bit Carry Look-Ahead Adder & SIMD-Reconfigurable 8-bit Adder
 
-## 1. Project Overview
+**Author:** Anukruthi Vuddagiri (2025102028)  
+**GitHub:** [https://github.com/AnukruthiV/VLSIproject.git](https://github.com/AnukruthiV/VLSIproject.git)[cite: 1]
 
-This project implements a **4-bit Carry Look-Ahead Adder (CLA)** and an **8-bit SIMD adder** using Verilog HDL.
+## Overview
+This project covers the design, layout, simulation, and FPGA hardware implementation of a synchronous **4-bit Carry Look-Ahead Adder (CLA)** and an **8-bit SIMD-Reconfigurable Adder** using $0.18\ \mu\text{m}$ CMOS technology ($V_{DD} = 1.8\ \text{V}$)[cite: 1, 9, 10, 49].
 
-The original combinational designs are converted into sequential designs using a clock. Inputs are sampled on one rising edge of the clock, and the corresponding outputs are registered on the following rising edge.
+* **4-bit Synchronous CLA:** Uses a static CMOS Generate block, Transmission-Gate XORs for Propagate and Sum blocks, a static CMOS Carry Look-Ahead Generator, and True Single-Phase Clock (TSPC) D flip-flops at the inputs and outputs[cite: 2, 4, 8].
+* **8-bit SIMD Adder:** Cascades two 4-bit CLAs with a carry-control gate ($C_{\text{in,upper}} = C_{\text{out,lower}} \cdot \overline{\text{SIMD}}$) to switch between:
+  * **`SIMD = 0`:** Single 8-bit addition
+  * **`SIMD = 1`:** Two independent 4-bit additions[cite: 43]
 
-The project includes RTL design files and testbenches for functional simulation. The target FPGA is the Xilinx Spartan-7.
+---
 
-## 2. Objectives
+## Key Results (Post-Layout)
 
-- Implement a 4-bit Carry Look-Ahead Adder.
-- Implement an 8-bit SIMD adder using the CLA structure.
-- Convert the designs from combinational to sequential operation.
-- Use clocked registers for input sampling and output registration.
-- Verify the functionality using Verilog testbenches.
-- Prepare the designs for FPGA implementation.
+| Design | Max Comb. Delay | Max Clock Frequency | Avg. Power |
+| :--- | :--- | :--- | :--- |
+| **4-bit CLA (Registered)** | $928.04\ \text{ps}$ | $904.16\ \text{MHz}$ | $1.95\ \text{mW}$ |
+| **8-bit SIMD — Mode 0 (8-bit)** | $1806.58\ \text{ps}$ | $503.88\ \text{MHz}$ | $2.81\ \text{mW}$ |
+| **8-bit SIMD — Mode 1 (Dual 4-bit)** | $923.06\ \text{ps}$ | $908.22\ \text{MHz}$ | $3.31\ \text{mW}$ |[cite: 40, 41, 42, 46, 47, 48]
 
-## 3. Design Specifications
+*Switching to `SIMD = 1` reduces combinational propagation delay by **48.91%** compared to 8-bit mode[cite: 47].*
 
-### Clock and Reset
+---
 
-- `clk`: Positive-edge-triggered clock.
-- `rst`: Synchronous, active-high reset.
-- Inputs are captured at a rising edge of `clk`.
-- The result is registered at the next rising edge.
-- The design supports a new input transaction every clock cycle.
+## Tools & Hardware
+* **Circuit & Layout:** NGSPICE, MAGIC VLSI[cite: 13, 31]
+* **RTL Simulation:** Verilog HDL, GTKWave[cite: 49]
+* **FPGA & Testing:** Xilinx Vivado, Real Digital Boolean Board, Keysight EDUX1052A DSO[cite: 50, 52]
 
-### 4-bit Carry Look-Ahead Adder
+---
 
-The CLA adds two 4-bit operands, `A` and `B`, along with a carry input, `Cin`.
-
-**Inputs**
-- `clk`
-- `rst`
-- `A[3:0]`
-- `B[3:0]`
-- `Cin`
-
-**Outputs**
-- `S[3:0]`
-- `Cout`
-
-### 8-bit SIMD Adder
-
-The SIMD adder supports two operating modes, selected using `SIMD_MODE`.
-
-- **`SIMD_MODE = 0` — 8-bit mode:** Performs one 8-bit addition. The carry from the lower 4-bit addition propagates into the upper 4-bit addition.
-- **`SIMD_MODE = 1` — Dual 4-bit mode:** Performs two independent 4-bit additions. The upper 4-bit operation uses a carry input of zero.
-
-`Cout0` represents the lower 4-bit carry. `Cout1` represents the upper 4-bit carry in dual 4-bit mode, or the final carry in 8-bit mode.
-
-## 4. Project Files
-
-| File | Description |
-|---|---|
-| `CLA_design.v` | RTL implementation of the sequential 4-bit CLA |
-| `SIMD_design.v` | RTL implementation of the sequential 8-bit SIMD adder |
-| `CLA_tb.v` | Testbench for the CLA |
-| `SIMD_tb.v` | Testbench for the SIMD adder |
-
-## 5. Simulation and Verification
-
-The testbenches verify the arithmetic functionality and the sequential timing behavior of the designs.
-
-### CLA Testbench
-
-- Tests all combinations of the two 4-bit operands.
-- Tests both possible values of `Cin`.
-- Total: **512 test cases**.
-
-### SIMD Testbench
-
-- Includes directed test cases.
-- Includes randomized test cases for both SIMD modes.
-- Total: **218 test cases**.
-
-Both testbenches use a 10 ns clock period and generate waveform dump files for inspection.
-
-## 6. Running the Simulation
-
-Use a Verilog simulator such as Icarus Verilog or the simulator available in Vivado.
-
-Example commands using Icarus Verilog:
-
-```bash
-iverilog -o cla_sim CLA_design.v CLA_tb.v
-vvp cla_sim
-
-iverilog -o simd_sim SIMD_design.v SIMD_tb.v
-vvp simd_sim
-```
-
-Open the generated VCD waveform files in a waveform viewer such as GTKWave, if desired.
-
-## 7. FPGA Target
-
-- **FPGA family:** Xilinx Spartan-7
-- **Device:** XC7S50
-- **Package:** CSGA324
-
-The exact board-level pin assignments must be specified in the XDC constraints file based on the development board's pinout. The FPGA part number alone does not determine the external I/O pin assignments.
-
-## 8. FPGA Implementation Flow
-
-The intended implementation flow is:
-
-1. Simulate and verify the Verilog designs.
-2. Add the RTL source files to a Vivado project.
-3. Add the appropriate XDC constraints for the target board.
-4. Run synthesis and implementation.
-5. Review timing and resource utilization reports.
-6. Generate the FPGA programming bitstream.
-7. Verify the implemented design on the hardware using the planned DSO setup.
-
-## 9. Notes
-
-- Reset is synchronous and active-high.
-- The output corresponds to the input transaction captured on the previous rising clock edge.
-- In dual 4-bit SIMD mode, the upper operation has `Cin = 0`.
-- Use the correct board-specific XDC pin assignments before programming the FPGA.
+## Quick Start
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/AnukruthiV/VLSIproject.git](https://github.com/AnukruthiV/VLSIproject.git)
+   cd VLSIproject
+   ```[cite: 1]
+2. **Run SPICE Simulations:**
+   ```bash
+   ngspice <file>.cir
+   ```[cite: 31, 44]
+3. **Run Verilog Simulations:**
+   ```bash
+   iverilog -o sim.vvp <design>.v <testbench>.v
+   vvp sim.vvp
+   gtkwave <waveform>.vcd
+   ```[cite: 49]
+4. **FPGA Synthesis:** Open the Verilog files in Xilinx Vivado, generate the bitstream for the Real Digital Boolean board, and verify outputs on the board or via oscilloscope[cite: 50, 51, 52].
