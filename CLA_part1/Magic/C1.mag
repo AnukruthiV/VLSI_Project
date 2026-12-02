@@ -1,0 +1,113 @@
+magic
+tech scmos
+timestamp 1796204513
+<< nwell >>
+rect -6 44 84 107
+<< ntransistor >>
+rect 8 14 10 24
+rect 22 14 24 34
+rect 36 14 38 34
+rect 68 14 70 24
+<< ptransistor >>
+rect 8 50 10 90
+rect 22 50 24 90
+rect 36 50 38 90
+rect 68 50 70 70
+<< ndiffusion >>
+rect 12 24 14 34
+rect 4 14 8 24
+rect 10 14 14 24
+rect 18 14 22 34
+rect 24 14 36 34
+rect 38 14 42 34
+rect 64 14 68 24
+rect 70 14 74 24
+<< pdiffusion >>
+rect 4 50 8 90
+rect 10 50 14 90
+rect 18 50 22 90
+rect 24 50 28 90
+rect 32 50 36 90
+rect 38 50 42 90
+rect 64 50 68 70
+rect 70 50 74 70
+<< ndcontact >>
+rect 0 14 4 24
+rect 14 14 18 34
+rect 42 14 46 34
+rect 60 14 64 24
+rect 74 14 78 24
+<< pdcontact >>
+rect 0 50 4 90
+rect 14 50 18 90
+rect 28 50 32 90
+rect 42 50 46 90
+rect 60 50 64 70
+rect 74 50 78 70
+<< psubstratepcontact >>
+rect 0 1 4 5
+rect 20 1 24 5
+rect 42 1 46 5
+rect 60 1 64 5
+rect 74 1 78 5
+<< nsubstratencontact >>
+rect 8 100 12 104
+rect 36 100 40 104
+rect 70 100 74 104
+<< polysilicon >>
+rect 8 90 10 93
+rect 22 90 24 93
+rect 36 90 38 93
+rect 68 70 70 73
+rect 8 47 10 50
+rect 22 47 24 50
+rect 36 47 38 50
+rect 8 24 10 43
+rect 22 34 24 43
+rect 36 34 38 43
+rect 68 41 70 50
+rect 68 24 70 37
+rect 8 11 10 14
+rect 22 11 24 14
+rect 36 11 38 14
+rect 68 11 70 14
+<< polycontact >>
+rect 7 43 11 47
+rect 21 43 25 47
+rect 35 43 39 47
+rect 67 37 71 41
+<< metal1 >>
+rect 0 104 80 105
+rect 0 100 8 104
+rect 12 100 36 104
+rect 40 100 70 104
+rect 74 100 80 104
+rect 0 99 80 100
+rect 0 90 4 99
+rect 14 93 46 96
+rect 14 90 18 93
+rect 42 90 46 93
+rect 60 70 64 99
+rect 28 40 32 50
+rect 14 37 67 40
+rect 14 34 18 37
+rect 74 24 78 50
+rect 0 6 4 14
+rect 42 6 46 14
+rect 60 6 64 14
+rect 0 5 80 6
+rect 4 1 20 5
+rect 24 1 42 5
+rect 46 1 60 5
+rect 64 1 74 5
+rect 78 1 80 5
+rect 0 0 80 1
+<< labels >>
+rlabel metal1 7 43 11 47 1 G0
+rlabel metal1 21 43 25 47 1 P0
+rlabel metal1 35 43 39 47 1 Cin
+rlabel metal1 74 30 78 34 1 C1
+rlabel metal1 14 37 18 40 1 D1
+rlabel metal1 0 99 4 105 1 vdd
+rlabel metal1 0 0 4 6 1 gnd
+<< end >>

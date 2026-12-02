@@ -1,0 +1,28 @@
+
+
+.include PG_post.cir
+
+XPG A0 A1 A2 A3 B0 B1 B2 B3 G0 G1 G2 G3 P0 P1 P2 P3 PG_p
+
+VA0 A0 0 PULSE(0 1.8 0 10p 10p 20n 40n)
+VB0 B0 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VA1 A1 0 PULSE(0 1.8 0 10p 10p 20n 40n)
+VB1 B1 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VA2 A2 0 PULSE(0 1.8 0 10p 10p 20n 40n)
+VB2 B2 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VA3 A3 0 PULSE(0 1.8 0 10p 10p 20n 40n)
+VB3 B3 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+
+.tran 10p 40n
+
+.control
+run
+
+set curplottitle= Vuddagiri-Anukruthi-2025102028-PartI-Postcheck(Propogate-generate)
+
+plot V(A0)+6 V(B0)+4 V(P0)+2 V(G0)
+.endc
+.end

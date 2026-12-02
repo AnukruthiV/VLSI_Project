@@ -1,0 +1,55 @@
+
+.include D_flipflop.cir
+
+X1 clk in out DFF
+
+VCLK clk gnd PULSE(0 1.8 10n 0.01p 0.01p 10n 20n)
+VIN in gnd PULSE(0 1.8 0 0.01p 0.01p 20n 60n)
+
+.tran 0.1p 80n
+
+.meas tran tcq_rise TRIG V(clk) VAL=0.9 RISE=4 TARG V(out) VAL=0.9 RISE=1
+.meas tran tcq_fall TRIG V(clk) VAL=0.9 RISE=2 TARG V(out) VAL=0.9 FALL=1
+
+.control
+run
+
+set curplottitle= Vuddagiri-Anukruthi-2025102028-PartI-Q4(clock-to-Q-delay)
+
+plot V(clk)+4 V(in)+2 V(out)
+.endc
+
+* X1 clk in out DFF_p
+
+* .ic V(out)=0
+
+* VCLK clk gnd PULSE(0 1.8 0 0.01p 0.01p 10n 20n)
+* VIN in gnd PULSE(0 1.8 0 0.01p 0.01p 30030p 40n)
+
+* .tran 0.1p 40n
+
+* .control
+* run
+
+* set curplottitle= Vuddagiri-Anukruthi-2025102028-PartI-Q4(hold-time(30p)-hightolow)
+
+* plot V(clk)+4 V(in)+2 V(out)
+* .endc
+
+
+* X1 clk in out DFF
+
+* .ic V(out)=0
+
+* VCLK clk gnd PULSE(0 1.8 10n 0.01p 0.01p 10n 20n)
+* VIN in gnd PULSE(0 1.8 9967p 0.01p 0.01p 30n 40n)
+
+* .tran 0.1p 40n
+
+* .control
+* run
+
+* set curplottitle= Vuddagiri-Anukruthi-2025102028-PartI-Q4(setup-time(33ps)-lowtohigh)
+
+* plot V(clk)+4 V(in)+2 V(out)
+* .endc

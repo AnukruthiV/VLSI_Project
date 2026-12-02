@@ -1,0 +1,21 @@
+
+.include TSMC_180nm.txt
+.include AND_post.cir
+.include XOR_post.cir
+.include inverter_post.cir
+
+.global vdd gnd
+
+VDD vdd gnd 1.8
+
+.subckt SUM_p P0 P1 P2 P3 Cin C0 C1 C2 S0 S1 S2 S3
+
+X1 P0 Cin S0 XOR_p
+X2 P1 C0  S1 XOR_p
+X3 P2 C1  S2 XOR_p
+X4 P3 C2  S3 XOR_p
+
+.ends SUM_p
+
+
+

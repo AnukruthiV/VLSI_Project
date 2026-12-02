@@ -1,0 +1,19 @@
+* SPICE3 file created from inv.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt inv_p IN OUT
+
+M1000 OUT IN VDD VDD CMOSP w=20 l=2
++  ad=100 pd=50 as=100 ps=50
+M1001 OUT IN Gnd Gnd CMOSN w=10 l=2
++  ad=50 pd=30 as=50 ps=30
+C0 VDD IN 0.10fF
+C1 VDD OUT 0.29fF
+C2 OUT Gnd 0.14fF
+C3 OUT IN 0.05fF
+C4 Gnd Gnd 0.10fF
+C5 OUT Gnd 0.10fF
+C6 IN Gnd 0.19fF
+C7 VDD Gnd 1.02fF
+.ends inv_p

@@ -1,0 +1,231 @@
+
+.include Gate.cir
+.include PG.cir
+.include Carrygen.cir
+.include Sum_block.cir
+.include D_flipflop.cir
+
+
+XPG1 A10 A11 A12 A13 B10 B11 B12 B13 G10 G11 G12 G13 P10 P11 P12 P13 PG
+XCG1 P10 P11 P12 P13 G10 G11 G12 G13 Cin1 C11 C12 C13 C14 CARRY
+XSUM1 P10 P11 P12 P13 Cin1 C11 C12 C13 S10 S11 S12 S13 SUM
+
+XDS10 CLK1 S10 S10Q DFF
+XDS11 CLK1 S11 S11Q DFF
+XDS12 CLK1 S12 S12Q DFF
+XDS13 CLK1 S13 S13Q DFF
+XDC14 CLK1 C14 C14Q DFF
+
+XLS10 S10Q LS10 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS11 S11Q LS11 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS12 S12Q LS12 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS13 S13Q LS13 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLC14 C14Q LC14 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+VA10 A10 0 1.8
+VA11 A11 0 1.8
+VA12 A12 0 1.8
+VA13 A13 0 1.8
+
+VB10 B10 0 0
+VB11 B11 0 0
+VB12 B12 0 0
+VB13 B13 0 0
+
+VCLK1 CLK1 0 PULSE(0 1.8 1n 0.1n 0.1n 4.9n 10n)
+VCIN1 Cin1 0 PWL(0n 0 5n 0 5.1n 1.8 15n 1.8 15.1n 0 25n 0)
+
+
+* ============================================================
+* CASE 2: A0 -> PG -> Carry Generator -> Sum
+* A = 1110 -> 1111, B = 0000, Cin = 1
+* ============================================================
+
+XPG2 A20 A21 A22 A23 B20 B21 B22 B23 G20 G21 G22 G23 P20 P21 P22 P23 PG
+XCG2 P20 P21 P22 P23 G20 G21 G22 G23 Cin2 C21 C22 C23 C24 CARRY
+XSUM2 P20 P21 P22 P23 Cin2 C21 C22 C23 S20 S21 S22 S23 SUM
+
+XDS20 CLK2 S20 S20Q DFF
+XDS21 CLK2 S21 S21Q DFF
+XDS22 CLK2 S22 S22Q DFF
+XDS23 CLK2 S23 S23Q DFF
+XDC24 CLK2 C24 C24Q DFF
+
+XLS20 S20Q LS20 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS21 S21Q LS21 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS22 S22Q LS22 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS23 S23Q LS23 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLC24 C24Q LC24 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+VA20 A20 0 PWL(0n 0 5n 0 5.1n 1.8 15n 1.8 15.1n 0 25n 0)
+VA21 A21 0 1.8
+VA22 A22 0 1.8
+VA23 A23 0 1.8
+
+VB20 B20 0 0
+VB21 B21 0 0
+VB22 B22 0 0
+VB23 B23 0 0
+
+VCLK2 CLK2 0 PULSE(0 1.8 1n 0.1n 0.1n 4.9n 10n)
+VCIN2 Cin2 0 1.8
+
+
+* ============================================================
+* CASE 3: B0 -> PG -> Carry Generator -> Sum
+* A = 1110, B = 0000 -> 0001, Cin = 1
+* ============================================================
+
+XPG3 A30 A31 A32 A33 B30 B31 B32 B33 G30 G31 G32 G33 P30 P31 P32 P33 PG
+XCG3 P30 P31 P32 P33 G30 G31 G32 G33 Cin3 C31 C32 C33 C34 CARRY
+XSUM3 P30 P31 P32 P33 Cin3 C31 C32 C33 S30 S31 S32 S33 SUM
+
+XDS30 CLK3 S30 S30Q DFF
+XDS31 CLK3 S31 S31Q DFF
+XDS32 CLK3 S32 S32Q DFF
+XDS33 CLK3 S33 S33Q DFF
+XDC34 CLK3 C34 C34Q DFF
+
+XLS30 S30Q LS30 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS31 S31Q LS31 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS32 S32Q LS32 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS33 S33Q LS33 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLC34 C34Q LC34 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+VA30 A30 0 0
+VA31 A31 0 1.8
+VA32 A32 0 1.8
+VA33 A33 0 1.8
+
+VB30 B30 0 PWL(0n 0 5n 0 5.1n 1.8 15n 1.8 15.1n 0 25n 0)
+VB31 B31 0 0
+VB32 B32 0 0
+VB33 B33 0 0
+
+VCLK3 CLK3 0 PULSE(0 1.8 1n 0.1n 0.1n 4.9n 10n)
+VCIN3 Cin3 0 1.8
+
+
+* ============================================================
+* TRANSIENT ANALYSIS
+* ============================================================
+
+.tran 10p 25n
+
+.control
+run
+
+* ------------------------------------------------------------
+* CASE 1: Cin rising (0 -> 1), outputs falling/rising
+* ------------------------------------------------------------
+
+meas tran C1_tpHL_S0 TRIG v(Cin1) VAL=0.9 RISE=1 TARG v(S10) VAL=0.9 FALL=1 TD=4n
+meas tran C1_tpHL_S1 TRIG v(Cin1) VAL=0.9 RISE=1 TARG v(S11) VAL=0.9 FALL=1 TD=4n
+meas tran C1_tpHL_S2 TRIG v(Cin1) VAL=0.9 RISE=1 TARG v(S12) VAL=0.9 FALL=1 TD=4n
+meas tran C1_tpHL_S3 TRIG v(Cin1) VAL=0.9 RISE=1 TARG v(S13) VAL=0.9 FALL=1 TD=4n
+meas tran C1_tpLH_C4 TRIG v(Cin1) VAL=0.9 RISE=1 TARG v(C14) VAL=0.9 RISE=1 TD=4n
+
+* CASE 1: Cin falling (1 -> 0)
+
+meas tran C1_tpLH_S0 TRIG v(Cin1) VAL=0.9 FALL=1 TARG v(S10) VAL=0.9 RISE=1 TD=14n
+meas tran C1_tpLH_S1 TRIG v(Cin1) VAL=0.9 FALL=1 TARG v(S11) VAL=0.9 RISE=1 TD=14n
+meas tran C1_tpLH_S2 TRIG v(Cin1) VAL=0.9 FALL=1 TARG v(S12) VAL=0.9 RISE=1 TD=14n
+meas tran C1_tpLH_S3 TRIG v(Cin1) VAL=0.9 FALL=1 TARG v(S13) VAL=0.9 RISE=1 TD=14n
+meas tran C1_tpHL_C4 TRIG v(Cin1) VAL=0.9 FALL=1 TARG v(C14) VAL=0.9 FALL=1 TD=14n
+
+
+* ------------------------------------------------------------
+* CASE 2: A0 rising (0 -> 1), outputs falling/rising
+* ------------------------------------------------------------
+
+meas tran C2_tpHL_S0 TRIG v(A20) VAL=0.9 RISE=1 TARG v(S20) VAL=0.9 FALL=1 TD=4n
+meas tran C2_tpHL_S1 TRIG v(A20) VAL=0.9 RISE=1 TARG v(S21) VAL=0.9 FALL=1 TD=4n
+meas tran C2_tpHL_S2 TRIG v(A20) VAL=0.9 RISE=1 TARG v(S22) VAL=0.9 FALL=1 TD=4n
+meas tran C2_tpHL_S3 TRIG v(A20) VAL=0.9 RISE=1 TARG v(S23) VAL=0.9 FALL=1 TD=4n
+meas tran C2_tpLH_C4 TRIG v(A20) VAL=0.9 RISE=1 TARG v(C24) VAL=0.9 RISE=1 TD=4n
+
+* CASE 2: A0 falling (1 -> 0)
+
+meas tran C2_tpLH_S0 TRIG v(A20) VAL=0.9 FALL=1 TARG v(S20) VAL=0.9 RISE=1 TD=14n
+meas tran C2_tpLH_S1 TRIG v(A20) VAL=0.9 FALL=1 TARG v(S21) VAL=0.9 RISE=1 TD=14n
+meas tran C2_tpLH_S2 TRIG v(A20) VAL=0.9 FALL=1 TARG v(S22) VAL=0.9 RISE=1 TD=14n
+meas tran C2_tpLH_S3 TRIG v(A20) VAL=0.9 FALL=1 TARG v(S23) VAL=0.9 RISE=1 TD=14n
+meas tran C2_tpHL_C4 TRIG v(A20) VAL=0.9 FALL=1 TARG v(C24) VAL=0.9 FALL=1 TD=14n
+
+
+* ------------------------------------------------------------
+* CASE 3: B0 rising (0 -> 1), outputs falling/rising
+* ------------------------------------------------------------
+
+meas tran C3_tpHL_S0 TRIG v(B30) VAL=0.9 RISE=1 TARG v(S30) VAL=0.9 FALL=1 TD=4n
+meas tran C3_tpHL_S1 TRIG v(B30) VAL=0.9 RISE=1 TARG v(S31) VAL=0.9 FALL=1 TD=4n
+meas tran C3_tpHL_S2 TRIG v(B30) VAL=0.9 RISE=1 TARG v(S32) VAL=0.9 FALL=1 TD=4n
+meas tran C3_tpHL_S3 TRIG v(B30) VAL=0.9 RISE=1 TARG v(S33) VAL=0.9 FALL=1 TD=4n
+meas tran C3_tpLH_C4 TRIG v(B30) VAL=0.9 RISE=1 TARG v(C34) VAL=0.9 RISE=1 TD=4n
+
+* CASE 3: B0 falling (1 -> 0)
+
+meas tran C3_tpLH_S0 TRIG v(B30) VAL=0.9 FALL=1 TARG v(S30) VAL=0.9 RISE=1 TD=14n
+meas tran C3_tpLH_S1 TRIG v(B30) VAL=0.9 FALL=1 TARG v(S31) VAL=0.9 RISE=1 TD=14n
+meas tran C3_tpLH_S2 TRIG v(B30) VAL=0.9 FALL=1 TARG v(S32) VAL=0.9 RISE=1 TD=14n
+meas tran C3_tpLH_S3 TRIG v(B30) VAL=0.9 FALL=1 TARG v(S33) VAL=0.9 RISE=1 TD=14n
+meas tran C3_tpHL_C4 TRIG v(B30) VAL=0.9 FALL=1 TARG v(C34) VAL=0.9 FALL=1 TD=14n
+
+
+* ------------------------------------------------------------
+* MAXIMUM DELAY FOR EACH CASE
+* ------------------------------------------------------------
+
+let d1 = vector(10)
+let d1[0] = C1_tpHL_S0
+let d1[1] = C1_tpHL_S1
+let d1[2] = C1_tpHL_S2
+let d1[3] = C1_tpHL_S3
+let d1[4] = C1_tpLH_C4
+let d1[5] = C1_tpLH_S0
+let d1[6] = C1_tpLH_S1
+let d1[7] = C1_tpLH_S2
+let d1[8] = C1_tpLH_S3
+let d1[9] = C1_tpHL_C4
+let tpd_max1 = vecmax(d1)
+
+let d2 = vector(10)
+let d2[0] = C2_tpHL_S0
+let d2[1] = C2_tpHL_S1
+let d2[2] = C2_tpHL_S2
+let d2[3] = C2_tpHL_S3
+let d2[4] = C2_tpLH_C4
+let d2[5] = C2_tpLH_S0
+let d2[6] = C2_tpLH_S1
+let d2[7] = C2_tpLH_S2
+let d2[8] = C2_tpLH_S3
+let d2[9] = C2_tpHL_C4
+let tpd_max2 = vecmax(d2)
+
+let d3 = vector(10)
+let d3[0] = C3_tpHL_S0
+let d3[1] = C3_tpHL_S1
+let d3[2] = C3_tpHL_S2
+let d3[3] = C3_tpHL_S3
+let d3[4] = C3_tpLH_C4
+let d3[5] = C3_tpLH_S0
+let d3[6] = C3_tpLH_S1
+let d3[7] = C3_tpLH_S2
+let d3[8] = C3_tpLH_S3
+let d3[9] = C3_tpHL_C4
+let tpd_max3 = vecmax(d3)
+
+echo "------------------------------------"
+echo "CASE 1: Cin path"
+echo "tpd_max1 = $&tpd_max1"
+echo "------------------------------------"
+echo "CASE 2: A0 path"
+echo "tpd_max2 = $&tpd_max2"
+echo "------------------------------------"
+echo "CASE 3: B0 path"
+echo "tpd_max3 = $&tpd_max3"
+echo "------------------------------------"
+
+.endc
+
+.end

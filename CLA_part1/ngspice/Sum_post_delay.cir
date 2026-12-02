@@ -1,0 +1,44 @@
+
+
+.include Sum_post.cir
+.param LAMBDA = 1
+.param width = 10*LAMBDA
+
+.subckt inv in out params: Wp={2*Width} Wn={Width}
+
+M1 out in vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M2 out in gnd gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+.ends inv
+
+XSUM P P P P C C C C S0 S1 S2 S3 SUM_p
+
+VP P gnd PWL(0 0 2n 0 2.1n 1.8 6n 1.8 6.1n 0 14n 0 14.1n 1.8 18n 1.8 18.1n 0 26n 0 26.1n 1.8)
+VC C gnd PWL(0 0 10n 0 10.1n 1.8 22n 1.8 22.1n 0 30n 0 30.1n 1.8 34n 1.8 34.1n 0)
+
+XL0 S0 l0 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL1 S1 l1 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL2 S2 l2 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL3 S3 l3 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+.tran 10p 60n
+
+.control
+run
+
+meas tran tpLH_P_c0 TRIG v(P) VAL=0.9 RISE=1 TARG v(S3) VAL=0.9 RISE=1
+meas tran tpHL_P_c0 TRIG v(P) VAL=0.9 FALL=1 TARG v(S3) VAL=0.9 FALL=1
+meas tran tpHL_P_c1 TRIG v(P) VAL=0.9 RISE=2 TARG v(S3) VAL=0.9 FALL=2
+meas tran tpLH_P_c1 TRIG v(P) VAL=0.9 FALL=2 TARG v(S3) VAL=0.9 RISE=3
+
+meas tran tpLH_C_p0 TRIG v(C) VAL=0.9 RISE=1 TARG v(S3) VAL=0.9 RISE=2
+meas tran tpHL_C_p0 TRIG v(C) VAL=0.9 FALL=1 TARG v(S3) VAL=0.9 FALL=3
+meas tran tpHL_C_p1 TRIG v(C) VAL=0.9 RISE=2 TARG v(S3) VAL=0.9 FALL=4
+meas tran tpLH_C_p1 TRIG v(C) VAL=0.9 FALL=2 TARG v(S3) VAL=0.9 RISE=5
+
+.endc
+
+.end

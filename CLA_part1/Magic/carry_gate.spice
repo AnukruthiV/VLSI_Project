@@ -1,0 +1,35 @@
+* SPICE3 file created from carry_gate.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt carry_gate clow mode chigh vdd gnd
+M1000 AND/B mode vdd vdd pfet w=20 l=2
++  ad=100 pd=50 as=501 ps=171
+M1001 AND/B mode gnd Gnd nfet w=10 l=2
++  ad=50 pd=30 as=260 ps=116
+C0 mode vdd 0.37fF
+C1 AND/nand vdd 0.25fF
+C2 mode clow 0.11fF
+C3 AND/nand clow 0.27fF
+C4 gnd AND/B 0.65fF
+C5 vdd clow 0.31fF
+C6 chigh AND/B 0.21fF
+C7 AND/B mode 0.12fF
+C8 chigh gnd 0.43fF
+C9 AND/nand AND/B 0.20fF
+C10 gnd mode 0.03fF
+C11 gnd AND/nand 0.42fF
+C12 AND/B vdd 0.92fF
+C13 gnd vdd 0.28fF
+C14 chigh AND/nand 0.05fF
+C15 AND/B clow 0.16fF
+C16 chigh vdd 0.54fF
+C17 gnd clow 0.56fF
+XAND clow AND/B chigh and
+C18 AND/B Gnd 0.28fF
+C19 mode Gnd 0.46fF
+C20 clow Gnd 0.23fF
+C21 chigh Gnd 0.38fF
+C22 AND/nand Gnd 0.19fF
+C23 vdd Gnd 6.04fF
+.ends

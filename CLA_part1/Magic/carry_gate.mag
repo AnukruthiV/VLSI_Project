@@ -1,0 +1,99 @@
+magic
+tech scmos
+timestamp 1796205000
+<< metal1 >>
+rect 44 48 49 53
+rect 58 48 63 53
+rect 50 22 55 27
+rect 50 95 55 100
+rect 153 54 158 59
+rect 167 54 172 59
+rect 212 48 217 53
+rect 156 20 161 25
+rect 156 100 161 105
+<< m123contact >>
+rect 44 48 49 53
+rect 58 48 63 53
+rect 50 22 55 27
+rect 50 95 55 100
+rect 153 54 158 59
+rect 167 54 172 59
+rect 212 48 217 53
+rect 156 20 161 25
+rect 156 100 161 105
+<< metal3 >>
+rect 44 48 49 53
+rect 44 48 49 62
+rect 58 48 63 53
+rect 58 48 63 62
+rect 50 22 75 27
+rect 70 22 75 37
+rect 30 95 55 100
+rect 30 95 35 110
+rect 153 54 158 59
+rect 153 54 158 68
+rect 167 54 172 59
+rect 167 54 172 68
+rect 212 48 217 53
+rect 212 48 217 62
+rect 142 20 161 25
+rect 142 20 147 25
+rect 156 100 181 105
+rect 176 100 181 115
+<< m4contact >>
+rect 44 57 49 62
+rect 58 57 63 62
+rect 70 32 75 37
+rect 30 105 35 110
+rect 153 63 158 68
+rect 167 63 172 68
+rect 212 57 217 62
+rect 142 20 147 25
+rect 176 110 181 115
+<< metal5 >>
+rect 8 153 168 158
+rect 8 167 59 172
+rect 8 181 227 186
+rect 8 195 191 200
+rect 8 209 157 214
+rect 48 223 182 228
+<< metal4 >>
+rect 153 63 158 158
+rect 44 57 49 172
+rect 212 57 217 186
+rect 30 105 35 200
+rect 176 110 181 200
+rect 70 32 75 214
+rect 142 20 147 214
+rect 58 57 63 228
+rect 167 63 172 228
+<< m5contact >>
+rect 153 153 158 158
+rect 44 167 49 172
+rect 212 181 217 186
+rect 30 195 35 200
+rect 176 195 181 200
+rect 70 209 75 214
+rect 142 209 147 214
+rect 58 223 63 228
+rect 167 223 172 228
+use inv NOT
+timestamp 1796117028
+transform 1 0 40 0 1 30
+box 0 -8 27 72
+use and AND
+timestamp 1796177562
+transform 1 0 154 0 1 30
+box -14 -18 63 83
+<< labels >>
+rlabel metal5 8 153 13 158 0 clow
+port 1 nsew
+rlabel metal5 8 167 13 172 0 mode
+port 2 nsew
+rlabel metal5 8 181 13 186 0 chigh
+port 3 nsew
+rlabel metal5 8 195 13 200 0 vdd
+port 4 nsew
+rlabel metal5 8 209 13 214 0 gnd
+port 5 nsew
+<< end >>

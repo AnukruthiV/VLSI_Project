@@ -1,0 +1,34 @@
+* Post-layout SIMD testbench
+.include TSMC_180nm.txt
+.include inverter_post.cir
+.include SIMD_post.cir
+.option scale=0.09u
+.global vdd gnd
+VDD vdd 0 1.8
+XSIMD A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin MODE S0 S1 S2 S3 S4 S5 S6 S7 C4 C8 vdd gnd SIMD_p
+XL0 C4 L0 inv_p
+XL1 C8 L1 inv_p
+VA0 A0 0 1.8
+VA1 A1 0 1.8
+VA2 A2 0 1.8
+VA3 A3 0 1.8
+VA4 A4 0 1.8
+VA5 A5 0 1.8
+VA6 A6 0 1.8
+VA7 A7 0 1.8
+VB0 B0 0 0.0
+VB1 B1 0 0.0
+VB2 B2 0 0.0
+VB3 B3 0 0.0
+VB4 B4 0 0.0
+VB5 B5 0 0.0
+VB6 B6 0 0.0
+VB7 B7 0 0.0
+VCin Cin 0 1.8
+VMODE MODE 0 PWL(0 0 5n 0 5.1n 1.8 15n 1.8 15.1n 0 25n 0)
+.tran 10p 25n 0 1p
+.control
+run
+plot v(c8) v(c4)+2 v(s0)+4 v(s1)+6 v(s2)+8 v(s3)+10 v(s4)+12 v(s5)+14 v(s6)+16 v(s7)+18 v(mode)+20
+.endc
+.end

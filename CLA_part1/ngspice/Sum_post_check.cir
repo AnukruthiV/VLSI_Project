@@ -1,0 +1,28 @@
+
+.include Sum_post.cir
+
+X1 P0 P1 P2 P3 Cin C0 C1 C2 S0 S1 S2 S3 SUM_p
+
+VP0 P0 gnd PULSE(0 1.8 0 10p 10p 20n 40n)
+VCin Cin gnd PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VP1 P1 gnd PULSE(0 1.8 0 10p 10p 20n 40n)
+VC0 C0 gnd PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VP2 P2 gnd PULSE(0 1.8 0 10p 10p 20n 40n)
+VC1 C1 gnd PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VP3 P3 gnd PULSE(0 1.8 0 10p 10p 20n 40n)
+VC2 C2 gnd PULSE(0 1.8 0 10p 10p 10n 20n)
+
+.tran 10p 40n
+
+.control
+run
+
+set curplottitle= Vuddagiri-Anukruthi-2025102028-PartI-Q3(Sum-block)
+
+plot V(C2)+4 V(P3)+2 V(S3)
+.endc
+
+.end

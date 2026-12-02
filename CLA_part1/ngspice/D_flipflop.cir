@@ -1,0 +1,42 @@
+
+
+
+.subckt DFF clk in out params: Wp={2*Width} Wn={Width}
+
+M1 X in vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M2 A clk X vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M3 A in gnd gnd CMOSN W={Wn} L={2*LAMBDA} 
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M4 B clk vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M5 B A Y gnd CMOSN W={Wn} L={2*LAMBDA} 
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M6 Y clk gnd gnd CMOSN W={Wn} L={2*LAMBDA} 
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M7 QN B vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M8 QN clk Z gnd CMOSN W={Wn} L={2*LAMBDA} 
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M9 Z B gnd gnd CMOSN W={Wn} L={2*LAMBDA} 
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M10 out QN vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M11 out QN gnd gnd CMOSN W={Wn} L={2*LAMBDA} 
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+.ends DFF
+
+
+

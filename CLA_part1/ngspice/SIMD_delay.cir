@@ -1,0 +1,99 @@
+* SIMD propagation delay calculation
+
+.include Gate.cir
+.include PG.cir
+.include Carrygen.cir
+.include Sum_block.cir
+
+.subckt comb A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 C4
+
+XPG A0 A1 A2 A3 B0 B1 B2 B3 G0 G1 G2 G3 P0 P1 P2 P3 PG
+
+XCG P0 P1 P2 P3 G0 G1 G2 G3 Cin C1 C2 C3 C4 CARRY
+
+XSUM P0 P1 P2 P3 Cin C1 C2 C3 S0 S1 S2 S3 SUM
+
+.ends comb
+
+* Lower CLA
+
+X1 A0 A1 A2 A3 B0 B1 B2 B3 Cin0 S0 S1 S2 S3 Cout0 comb
+
+* Upper CLA
+
+X2 A4 A5 A6 A7 B4 B5 B6 B7 Cin1 S4 S5 S6 S7 Cout1 comb
+
+* SIMD control
+
+X3 SIMD SIMD_inv inv
+X4 SIMD_inv Cout0 Cin1 AND
+
+* Output loads
+
+XL0 S0 L0 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL1 S1 L1 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL2 S2 L2 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL3 S3 L3 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL4 S4 L4 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL5 S5 L5 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL6 S6 L6 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XL7 S7 L7 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+XLC0 Cout0 LC0 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLC1 Cout1 LC1 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+VA0 A0 0 1.8
+VA1 A1 0 1.8
+VA2 A2 0 1.8
+VA3 A3 0 1.8
+VA4 A4 0 1.8
+VA5 A5 0 1.8
+VA6 A6 0 1.8
+VA7 A7 0 1.8
+
+VB0 B0 0 0
+VB1 B1 0 0
+VB2 B2 0 0
+VB3 B3 0 0
+VB4 B4 0 0
+VB5 B5 0 0
+VB6 B6 0 0
+VB7 B7 0 0
+
+VCIN Cin0 0 1.8
+
+VSIMD SIMD 0 PWL(0 0 5n 0 5.1n 1.8 15n 1.8 15.1n 0 25n 0)
+
+
+.tran 10p 25n 0 1p
+
+.control
+run
+
+meas tran tplh_s7 TRIG v(SIMD) VAL=0.9 TD=4n RISE=1 TARG v(S7) VAL=0.9 TD=4n RISE=1
+
+meas tran tphl_s7 TRIG v(SIMD) VAL=0.9 TD=14n FALL=1 TARG v(S7) VAL=0.9 TD=14n FALL=1
+
+meas tran tphl_cout1 TRIG v(SIMD) VAL=0.9 TD=4n RISE=1 TARG v(Cout1) VAL=0.9 TD=4n FALL=1
+
+meas tran tplh_cout1 TRIG v(SIMD) VAL=0.9 TD=14n FALL=1 TARG v(Cout1) VAL=0.9 TD=14n RISE=1
+
+
+
+let d = -1+0*vector(4)
+
+let d[0] = tphl_s7
+let d[1] = tplh_s7
+let d[2] = tplh_cout
+let d[3] = tphl_cout
+
+if vecmin(d) > 0
+    let tpd_max = vecmax(d)
+    let tpd_max_ps = tpd_max*1e12
+else
+    echo "Delay measurement failed"
+end
+
+
+.endc
+.end

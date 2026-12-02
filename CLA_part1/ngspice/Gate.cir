@@ -1,0 +1,68 @@
+
+.include TSMC_180nm.txt
+
+.param LAMBDA=0.09u
+.param Width=10*LAMBDA
+
+.global gnd vdd
+
+VDD vdd gnd 1.8
+
+**inverter
+
+.subckt inv in out params: Wp={2*Width} Wn={Width}
+
+M1 out in vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M2 out in gnd gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+.ends inv
+
+
+
+**ptl for XOR
+
+.subckt XOR in1 in2 out params: Wn={Width} Wp={2*Width}
+
+X1 in1 in1_inv inv
+X2 in2 in2_inv inv
+
+M1  in2     in1     outinv gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+M2 in2     in1_inv outinv vdd CMOSP W={Wp} L={2*LAMBDA}
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M3  in2_inv in1_inv outinv gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+M4 in2_inv in1     outinv vdd CMOSP W={Wp} L={2*LAMBDA}
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+X3 outinv out inv
+
+.ends XOR
+
+
+
+**AND using CMOS
+
+.subckt AND in1 in2 out params: Wp={2*Width} Wn={2*Width}
+
+M1 outinv in1 vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M2 outinv in2 vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M3 outinv in1 series gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+M4 series in2 gnd gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+X1 outinv out inv
+
+.ends AND
+
+

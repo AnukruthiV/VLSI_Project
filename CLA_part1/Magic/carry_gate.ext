@@ -1,0 +1,74 @@
+timestamp 1796205000
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use and AND 1 0 154 0 1 30
+use inv NOT 1 0 40 0 1 30
+port "gnd" 5 8 209 13 214 m5
+port "chigh" 3 8 181 13 186 m5
+port "mode" 2 8 167 13 172 m5
+port "clow" 1 8 153 13 158 m5
+port "vdd" 4 8 195 13 200 m5
+node "gnd" 9 1350.65 8 209 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 50 40 270 128 1880 772 745 308 0 0
+node "chigh" 5 1133.4 8 181 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 25 20 70 38 645 268 1095 448 0 0
+node "mode" 3 460.359 8 167 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 25 20 70 38 575 240 255 112 0 0
+node "m1_58_48#" 8 1233.24 58 48 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 50 40 140 76 1680 692 670 278 0 0
+node "clow" 4 839.512 8 153 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 25 20 70 38 475 200 800 330 0 0
+node "vdd" 8 1251.5 8 195 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 50 40 350 160 925 390 915 376 0 0
+cap "clow" "mode" 105.097
+cap "chigh" "vdd" 210.195
+cap "vdd" "gnd" 210.195
+cap "m1_58_48#" "vdd" 481.343
+cap "chigh" "gnd" 210.195
+cap "chigh" "m1_58_48#" 210.195
+cap "clow" "vdd" 209.66
+cap "vdd" "mode" 210.195
+cap "m1_58_48#" "gnd" 270.62
+cap "clow" "gnd" 327.045
+cap "m1_58_48#" "clow" 164.997
+cap "m1_58_48#" "mode" 59.8995
+subcap "m1_58_48#" -1055.75
+cap "NOT/OUT" "NOT/Gnd" 3.4365
+cap "NOT/IN" "NOT/Gnd" 25.34
+cap "NOT/IN" "NOT/OUT" 8.2476
+cap "NOT/VDD" "NOT/OUT" 39.331
+cap "NOT/IN" "NOT/VDD" 59.5085
+cap "AND/nand" "AND/B" 78.155
+cap "AND/vdd" "AND/B" -68.973
+cap "AND/A" "gnd" 60.27
+cap "AND/A" "vdd" 100.359
+cap "AND/nand" "AND/gnd" -1.13687e-13
+cap "vdd" "AND/B" 108.787
+cap "gnd" "AND/gnd" 276.378
+cap "gnd" "AND/nand" 36.1755
+cap "gnd" "AND/vdd" 68.8233
+cap "AND/vdd" "vdd" 333.655
+cap "AND/A" "AND/gnd" 34.4973
+cap "AND/A" "AND/nand" 93.681
+cap "AND/A" "AND/vdd" -63.099
+cap "AND/B" "AND/gnd" 94.7673
+cap "AND/gnd" "AND/out" 10.902
+cap "AND/vdd" "AND/out" 30.6072
+subcap "gnd" -1102.3
+subcap "chigh" -876.107
+subcap "mode" -196.534
+subcap "clow" -604.54
+subcap "vdd" -895.389
+cap "AND/vdd" "gnd" 0.962
+cap "AND/vdd" "vdd" 3.344
+cap "AND/vdd" "clow" 0.962
+cap "vdd" "m1_58_48#" 18.45
+cap "AND/vdd" "m1_58_48#" -17.488
+cap "AND/vdd" "chigh" 0.457
+subcap "gnd" -1331.37
+merge "AND/B" "NOT/OUT" -436.355 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -36 -36 0 0 0 0 -550 -225 0 0 0 0
+merge "NOT/OUT" "m1_58_48#"
+merge "AND/A" "clow" -442.216 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 0 0 0 0 -50 -25 -340 -146 0 0
+merge "AND/gnd" "NOT/Gnd" -616.496 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -45 -40 -25 -20 -95 -48 -1010 -414 -214 -83 0 0
+merge "NOT/Gnd" "gnd"
+merge "AND/vdd" "NOT/VDD" -644.25 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 -38 10 -20 55 -80 -475 -215 -340 -146 0 0
+merge "NOT/VDD" "vdd"
+merge "AND/out" "chigh" -352.227 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -20 -18 0 0 0 0 -10 -25 -340 -146 0 0
+merge "NOT/IN" "mode" -376.394 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -20 -18 0 0 0 0 -300 -125 -255 -112 0 0

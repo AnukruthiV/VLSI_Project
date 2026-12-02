@@ -1,0 +1,58 @@
+
+.include Carry_post.cir
+.param LAMBDA = 1
+.param width = 10*LAMBDA
+
+.subckt inv in out params: Wp={2*Width} Wn={Width}
+
+M1 out in vdd vdd CMOSP W={Wp} L={2*LAMBDA} 
++ AS={5*Wp*LAMBDA} PS={10*LAMBDA+2*Wp} AD={5*Wp*LAMBDA} PD={10*LAMBDA+2*Wp}
+
+M2 out in gnd gnd CMOSN W={Wn} L={2*LAMBDA}
++ AS={5*Wn*LAMBDA} PS={10*LAMBDA+2*Wn} AD={5*Wn*LAMBDA} PD={10*LAMBDA+2*Wn}
+
+.ends inv
+
+
+
+XDUT P0 P1 P2 P3 G0 G1 G2 G3 Cin C1 C2 C3 C4 CARRY_p
+
+VP0 P0 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 1.8 32n 1.8 32.1n 0 42n 0 42.1n 1.8 52n 1.8 52.1n 0 62n 0 62.1n 0 72n 0 72.1n 1.8 82n 1.8 82.1n 0 92n 0 92.1n 0 102n 0 102.1n 0 112n 0 112.1n 1.8 122n 1.8 122.1n 0 132n 0 132.1n 0 142n 0 142.1n 1.8 152n 1.8 152.1n 1.8)
+VP1 P1 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 0 32n 0 32.1n 1.8 42n 1.8 42.1n 1.8 52n 1.8 52.1n 0 62n 0 62.1n 1.8 72n 1.8 72.1n 1.8 82n 1.8 82.1n 0 92n 0 92.1n 0 102n 0 102.1n 1.8 112n 1.8 112.1n 1.8 122n 1.8 122.1n 1.8 132n 1.8 132.1n 0 142n 0 142.1n 1.8 152n 1.8 152.1n 1.8)
+VP2 P2 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 0 32n 0 32.1n 0 42n 0 42.1n 0 52n 0 52.1n 1.8 62n 1.8 62.1n 1.8 72n 1.8 72.1n 1.8 82n 1.8 82.1n 0 92n 0 92.1n 1.8 102n 1.8 102.1n 1.8 112n 1.8 112.1n 1.8 122n 1.8 122.1n 1.8 132n 1.8 132.1n 0 142n 0 142.1n 1.8 152n 1.8 152.1n 1.8)
+VP3 P3 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 0 32n 0 32.1n 0 42n 0 42.1n 0 52n 0 52.1n 0 62n 0 62.1n 0 72n 0 72.1n 0 82n 0 82.1n 1.8 92n 1.8 92.1n 1.8 102n 1.8 102.1n 1.8 112n 1.8 112.1n 1.8 122n 1.8 122.1n 1.8 132n 1.8 132.1n 0 142n 0 142.1n 1.8 152n 1.8 152.1n 1.8)
+VG0 G0 gnd PWL(0n 0 12n 0 12.1n 1.8 22n 1.8 22.1n 0 32n 0 32.1n 1.8 42n 1.8 42.1n 0 52n 0 52.1n 0 62n 0 62.1n 1.8 72n 1.8 72.1n 0 82n 0 82.1n 0 92n 0 92.1n 0 102n 0 102.1n 1.8 112n 1.8 112.1n 0 122n 0 122.1n 0 132n 0 132.1n 0 142n 0 142.1n 0 152n 0 152.1n 0)
+VG1 G1 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 0 32n 0 32.1n 0 42n 0 42.1n 0 52n 0 52.1n 1.8 62n 1.8 62.1n 0 72n 0 72.1n 0 82n 0 82.1n 0 92n 0 92.1n 1.8 102n 1.8 102.1n 0 112n 0 112.1n 0 122n 0 122.1n 0 132n 0 132.1n 0 142n 0 142.1n 0 152n 0 152.1n 0)
+VG2 G2 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 0 32n 0 32.1n 0 42n 0 42.1n 0 52n 0 52.1n 0 62n 0 62.1n 0 72n 0 72.1n 0 82n 0 82.1n 1.8 92n 1.8 92.1n 0 102n 0 102.1n 0 112n 0 112.1n 0 122n 0 122.1n 0 132n 0 132.1n 0 142n 0 142.1n 0 152n 0 152.1n 0)
+VG3 G3 gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 0 32n 0 32.1n 0 42n 0 42.1n 0 52n 0 52.1n 0 62n 0 62.1n 0 72n 0 72.1n 0 82n 0 82.1n 0 92n 0 92.1n 0 102n 0 102.1n 0 112n 0 112.1n 0 122n 0 122.1n 0 132n 0 132.1n 1.8 142n 1.8 142.1n 0 152n 0 152.1n 0)
+VCin Cin gnd PWL(0n 0 12n 0 12.1n 0 22n 0 22.1n 1.8 32n 1.8 32.1n 0 42n 0 42.1n 1.8 52n 1.8 52.1n 0 62n 0 62.1n 0 72n 0 72.1n 1.8 82n 1.8 82.1n 0 92n 0 92.1n 0 102n 0 102.1n 0 112n 0 112.1n 1.8 122n 1.8 122.1n 1.8 132n 1.8 132.1n 0 142n 0 142.1n 0 152n 0 152.1n 1.8 162n 1.8 162.1n 0 172n 0)
+
+XL1 C1 l1 inv params: Wn={2*Width} Wp={4*Width}
+XL2 C2 l2 inv params: Wn={2*Width} Wp={4*Width}
+XL3 C3 l3 inv params: Wn={2*Width} Wp={4*Width}
+XL4 C4 l4 inv params: Wn={Width}   Wp={2*Width}
+
+.tran 10p 175n
+
+.control
+
+run
+
+
+
+  meas tran tpLH_c1 TRIG v(Cin) VAL=0.9 RISE=1 TD=150n TARG v(C1) VAL=0.9 RISE=1 TD=150n
+  meas tran tpLH_c2 TRIG v(Cin) VAL=0.9 RISE=1 TD=150n TARG v(C2) VAL=0.9 RISE=1 TD=150n
+  meas tran tpLH_c3 TRIG v(Cin) VAL=0.9 RISE=1 TD=150n TARG v(C3) VAL=0.9 RISE=1 TD=150n
+  meas tran tpLH_c4 TRIG v(Cin) VAL=0.9 RISE=1 TD=150n TARG v(C4) VAL=0.9 RISE=1 TD=150n
+
+  meas tran tpHL_c1 TRIG v(Cin) VAL=0.9 FALL=1 TD=160n TARG v(C1) VAL=0.9 FALL=1 TD=160n
+  meas tran tpHL_c2 TRIG v(Cin) VAL=0.9 FALL=1 TD=160n TARG v(C2) VAL=0.9 FALL=1 TD=160n
+  meas tran tpHL_c3 TRIG v(Cin) VAL=0.9 FALL=1 TD=160n TARG v(C3) VAL=0.9 FALL=1 TD=160n
+  meas tran tpHL_c4 TRIG v(Cin) VAL=0.9 FALL=1 TD=160n TARG v(C4) VAL=0.9 FALL=1 TD=160n
+
+
+
+.endc
+
+.end
+

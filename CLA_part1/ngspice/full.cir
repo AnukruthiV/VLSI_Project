@@ -1,0 +1,66 @@
+
+.include Gate.cir
+.include PG.cir
+.include Carrygen.cir
+.include Sum_block.cir
+.include D_flipflop.cir
+
+XDA0 CLK A0 A0Q DFF
+XDA1 CLK A1 A1Q DFF
+XDA2 CLK A2 A2Q DFF
+XDA3 CLK A3 A3Q DFF
+
+XDB0 CLK B0 B0Q DFF
+XDB1 CLK B1 B1Q DFF
+XDB2 CLK B2 B2Q DFF
+XDB3 CLK B3 B3Q DFF
+
+XDCin CLK Cin CinQ DFF
+
+XPG A0Q A1Q A2Q A3Q B0Q B1Q B2Q B3Q G0 G1 G2 G3 P0 P1 P2 P3 PG
+
+
+XCG P0 P1 P2 P3 G0 G1 G2 G3 CinQ C1 C2 C3 C4 CARRY
+
+
+XSUM P0 P1 P2 P3 CinQ C1 C2 C3 S0 S1 S2 S3 SUM
+
+
+XDS0 CLK S0 S0Q DFF
+XDS1 CLK S1 S1Q DFF
+XDS2 CLK S2 S2Q DFF
+XDS3 CLK S3 S3Q DFF
+XDC4 CLK C4 C4Q DFF
+
+XLS0 S0Q LS0 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS1 S1Q LS1 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS2 S2Q LS2 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+XLS3 S3Q LS3 inv params: Wn={10*LAMBDA} Wp={20*LAMBDA}
+
+VCLK CLK 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+VA0 A0 0 1.8
+VA1 A1 0 1.8
+VA2 A2 0 1.8
+VA3 A3 0 1.8
+
+VB0 B0 0 0
+VB1 B1 0 0
+VB2 B2 0 0
+VB3 B3 0 0
+
+VCIN Cin 0 PULSE(0 1.8 10n 100p 100p 40n 60n)
+
+
+.tran 20p 120n
+
+.control
+run
+
+set curplottitle=" Vuddagiri-Anukruthi-2025102028-PartI-Functionality check(full)"
+plot v(Cin)+12 v(CLK)+10 v(S0Q)+8 v(S1Q)+6 v(S2Q)+4 v(S3Q)+2 v(C4Q)
+
+
+.endc
+
+.end

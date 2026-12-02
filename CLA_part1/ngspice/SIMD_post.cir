@@ -1,0 +1,3496 @@
+
+.option scale=0.09u
+.subckt SIMD_p a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 mode s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 vp vn
+M1 GATE/AND/B mode vp vp CMOSP w=20 l=2 ad=100 pd=50 as=501 ps=171
+M2 GATE/AND/B mode vn vn CMOSN w=10 l=2 ad=50 pd=30 as=260 ps=116
+M3 vn GATE/AND/B GATE/AND/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M4 GATE/AND/nand c4 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M5 vp GATE/AND/B GATE/AND/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M6 GATE/AND/a_2_0# c4 GATE/AND/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M7 CLA1/c0 GATE/AND/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M8 CLA1/c0 GATE/AND/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M9 CLA0/S1/in2_inv CLA0/S1/in1_inv CLA0/S1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M10 CLA0/S1/outinv CLA0/C4/P1 CLA0/C1/C1 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M11 CLA0/S1/outinv CLA0/C4/P1 CLA0/S1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M12 CLA0/C1/C1 CLA0/S1/in1_inv CLA0/S1/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M13 CLA0/S0/in2_inv CLA0/S0/in1_inv CLA0/S0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M14 CLA0/S0/outinv CLA0/C4/P0 c0 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M15 CLA0/S0/outinv CLA0/C4/P0 CLA0/S0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M16 c0 CLA0/S0/in1_inv CLA0/S0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M17 CLA0/S2/in2_inv CLA0/S2/in1_inv CLA0/S2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M18 CLA0/S2/outinv CLA0/C4/P2 CLA0/C2/C2 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M19 CLA0/S2/outinv CLA0/C4/P2 CLA0/S2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M20 CLA0/C2/C2 CLA0/S2/in1_inv CLA0/S2/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M21 CLA0/S3/in2_inv CLA0/S3/in1_inv CLA0/S3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M22 CLA0/S3/outinv CLA0/C4/P3 CLA0/C3/C3 vn CMOSN w=10 l=2 ad=0 pd=0 as=130 ps=66
+M23 CLA0/S3/outinv CLA0/C4/P3 CLA0/S3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M24 CLA0/C3/C3 CLA0/S3/in1_inv CLA0/S3/outinv vp CMOSP w=20 l=2 ad=260 pd=106 as=0 ps=0
+M25 CLA0/P0/in2_inv CLA0/P0/in1_inv CLA0/P0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M26 CLA0/P0/outinv a0 b0 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M27 CLA0/P0/outinv a0 CLA0/P0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M28 b0 CLA0/P0/in1_inv CLA0/P0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M29 CLA0/P1/in2_inv CLA0/P1/in1_inv CLA0/P1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M30 CLA0/P1/outinv a1 b1 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M31 CLA0/P1/outinv a1 CLA0/P1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M32 b1 CLA0/P1/in1_inv CLA0/P1/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M33 CLA0/P2/in2_inv CLA0/P2/in1_inv CLA0/P2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M34 CLA0/P2/outinv a2 b2 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M35 CLA0/P2/outinv a2 CLA0/P2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M36 b2 CLA0/P2/in1_inv CLA0/P2/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M37 CLA0/P3/in2_inv CLA0/P3/in1_inv CLA0/P3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M38 CLA0/P3/outinv a3 b3 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M39 CLA0/P3/outinv a3 CLA0/P3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M40 b3 CLA0/P3/in1_inv CLA0/P3/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M41 CLA0/C2/D2 CLA0/C4/P1 CLA0/C2/a_n8_0# vn CMOSN w=30 l=2 ad=540 pd=100 as=555 ps=160
+M42 CLA0/C2/a_n8_54# c0 CLA0/C2/D2 vp CMOSP w=60 l=2 ad=1200 pd=280 as=960 ps=220
+M43 CLA0/C2/C2 CLA0/C2/D2 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=7124 ps=2672
+M44 vn CLA0/C4/G1 CLA0/C2/D2 vn CMOSN w=10 l=2 ad=4574 pd=1894 as=0 ps=0
+M45 CLA0/C2/C2 CLA0/C2/D2 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M46 vn c0 CLA0/C2/a_2_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=360 ps=84
+M47 CLA0/C2/a_n8_0# CLA0/C4/G0 vn vn CMOSN w=15 l=2 ad=0 pd=0 as=0 ps=0
+M48 CLA0/C2/a_30_54# CLA0/C4/G0 CLA0/C2/a_n8_54# vp CMOSP w=60 l=2 ad=1110 pd=280 as=0 ps=0
+M49 CLA0/C2/a_2_0# CLA0/C4/P0 CLA0/C2/a_n8_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=0 ps=0
+M50 vp CLA0/C4/G1 CLA0/C2/a_30_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M51 CLA0/C2/D2 CLA0/C4/P0 CLA0/C2/a_n8_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M52 CLA0/C2/D2 CLA0/C4/P1 CLA0/C2/a_30_54# vp CMOSP w=30 l=2 ad=0 pd=0 as=0 ps=0
+M53 CLA0/C1/a_24_14# CLA0/C4/P0 CLA0/C1/D1 vn CMOSN w=20 l=2 ad=240 pd=64 as=220 ps=64
+M54 CLA0/C1/C1 CLA0/C1/D1 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M55 CLA0/C1/a_10_50# c0 CLA0/C1/D1 vp CMOSP w=40 l=2 ad=800 pd=200 as=480 ps=104
+M56 vn c0 CLA0/C1/a_24_14# vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M57 CLA0/C1/a_10_50# CLA0/C4/G0 vp vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M58 CLA0/C1/D1 CLA0/C4/P0 CLA0/C1/a_10_50# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M59 CLA0/C1/C1 CLA0/C1/D1 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M60 CLA0/C1/D1 CLA0/C4/G0 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M61 CLA0/C3/a_44_0# CLA0/C4/P1 CLA0/C3/a_n8_0# vn CMOSN w=40 l=2 ad=584 pd=146 as=740 ps=200
+M62 CLA0/C3/D3 CLA0/C4/P2 CLA0/C3/a_44_0# vn CMOSN w=40 l=2 ad=710 pd=120 as=0 ps=0
+M63 CLA0/C3/a_58_64# CLA0/C4/P2 CLA0/C3/D3 vp CMOSP w=27 l=2 ad=1176 pd=254 as=1401 ps=288
+M64 CLA0/C3/a_30_64# CLA0/C4/G0 CLA0/C3/a_n8_64# vp CMOSP w=80 l=2 ad=1480 pd=360 as=1600 ps=360
+M65 vn CLA0/C4/G2 CLA0/C3/D3 vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M66 CLA0/C3/a_30_64# CLA0/C4/G1 CLA0/C3/a_58_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M67 vn c0 CLA0/C3/a_2_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=480 ps=104
+M68 CLA0/C3/a_n8_0# CLA0/C4/G0 vn vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M69 CLA0/C3/D3 CLA0/C4/P0 CLA0/C3/a_n8_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M70 CLA0/C3/D3 CLA0/C4/P1 CLA0/C3/a_30_64# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M71 CLA0/C3/a_n8_64# c0 CLA0/C3/D3 vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M72 CLA0/C3/a_2_0# CLA0/C4/P0 CLA0/C3/a_n8_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=0 ps=0
+M73 CLA0/C3/a_44_0# CLA0/C4/G1 vn vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M74 CLA0/C3/a_58_64# CLA0/C4/G2 vp vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M75 CLA0/C4/a_66_74# CLA0/C4/P1 CLA0/C4/D4 vp CMOSP w=50 l=2 ad=1850 pd=440 as=1889 ps=386
+M76 CLA0/C4/a_66_74# CLA0/C4/G1 CLA0/C4/a_n8_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=1799 ps=440
+M77 CLA0/C4/a_102_74# CLA0/C4/P0 CLA0/C4/D4 vp CMOSP w=100 l=2 ad=2000 pd=440 as=0 ps=0
+M78 CLA0/C4/a_52_0# CLA0/C4/P2 CLA0/C4/a_n8_0# vn CMOSN w=50 l=2 ad=901 pd=240 as=704 ps=166
+M79 CLA0/C4/a_2_74# CLA0/C4/G2 CLA0/C4/a_n8_74# vp CMOSP w=100 l=2 ad=1775 pd=440 as=0 ps=0
+M80 vn CLA0/C4/G1 CLA0/C4/a_52_0# vn CMOSN w=17 l=2 ad=0 pd=0 as=0 ps=0
+M81 CLA0/C4/D4 CLA0/C4/P3 CLA0/C4/a_2_74# vp CMOSP w=25 l=2 ad=0 pd=0 as=0 ps=0
+M82 CLA0/C4/a_102_74# CLA0/C4/G0 CLA0/C4/a_66_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M83 CLA0/C4/a_88_0# CLA0/C4/P1 CLA0/C4/a_52_0# vn CMOSN w=50 l=2 ad=925 pd=240 as=0 ps=0
+M84 CLA0/C4/D4 CLA0/C4/G3 vn vn CMOSN w=10 l=2 ad=480 pd=124 as=0 ps=0
+M85 CLA0/C4/a_n8_0# CLA0/C4/P3 CLA0/C4/D4 vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M86 CLA0/C4/a_n8_74# CLA0/C4/P2 CLA0/C4/D4 vp CMOSP w=33 l=2 ad=0 pd=0 as=0 ps=0
+M87 vn CLA0/C4/G2 CLA0/C4/a_n8_0# vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M88 CLA0/C4/D4 c0 CLA0/C4/a_102_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M89 vn CLA0/C4/G0 CLA0/C4/a_88_0# vn CMOSN w=25 l=2 ad=0 pd=0 as=0 ps=0
+M90 CLA0/C4/a_2_74# CLA0/C4/G3 vp vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M91 CLA0/C4/a_116_0# c0 vn vn CMOSN w=50 l=2 ad=600 pd=124 as=0 ps=0
+M92 CLA0/C4/a_88_0# CLA0/C4/P0 CLA0/C4/a_116_0# vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M93 CLA0/S1/in1_inv CLA0/C4/P1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M94 CLA0/S1/in1_inv CLA0/C4/P1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M95 CLA0/S1/in2_inv CLA0/C1/C1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M96 CLA0/S1/in2_inv CLA0/C1/C1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M97 s1 CLA0/S1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M98 s1 CLA0/S1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M99 CLA0/S0/in1_inv CLA0/C4/P0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M100 CLA0/S0/in1_inv CLA0/C4/P0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M101 CLA0/S0/in2_inv c0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M102 CLA0/S0/in2_inv c0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M103 s0 CLA0/S0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M104 s0 CLA0/S0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M105 CLA0/S2/in1_inv CLA0/C4/P2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M106 CLA0/S2/in1_inv CLA0/C4/P2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M107 CLA0/S2/in2_inv CLA0/C2/C2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M108 CLA0/S2/in2_inv CLA0/C2/C2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M109 s2 CLA0/S2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M110 s2 CLA0/S2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M111 CLA0/S3/in1_inv CLA0/C4/P3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M112 CLA0/S3/in1_inv CLA0/C4/P3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M113 CLA0/S3/in2_inv CLA0/C3/C3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M114 CLA0/S3/in2_inv CLA0/C3/C3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M115 s3 CLA0/S3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M116 s3 CLA0/S3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M117 CLA0/P0/in1_inv a0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M118 CLA0/P0/in1_inv a0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M119 CLA0/P0/in2_inv b0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M120 CLA0/P0/in2_inv b0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M121 CLA0/C4/P0 CLA0/P0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M122 CLA0/C4/P0 CLA0/P0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M123 CLA0/P1/in1_inv a1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M124 CLA0/P1/in1_inv a1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M125 CLA0/P1/in2_inv b1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M126 CLA0/P1/in2_inv b1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M127 CLA0/C4/P1 CLA0/P1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M128 CLA0/C4/P1 CLA0/P1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M129 CLA0/P2/in1_inv a2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M130 CLA0/P2/in1_inv a2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M131 CLA0/P2/in2_inv b2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M132 CLA0/P2/in2_inv b2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M133 CLA0/C4/P2 CLA0/P2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M134 CLA0/C4/P2 CLA0/P2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M135 CLA0/P3/in1_inv a3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M136 CLA0/P3/in1_inv a3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M137 CLA0/P3/in2_inv b3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M138 CLA0/P3/in2_inv b3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M139 CLA0/C4/P3 CLA0/P3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M140 CLA0/C4/P3 CLA0/P3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M141 vn b0 CLA0/G0/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M142 CLA0/G0/nand a0 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M143 vp b0 CLA0/G0/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M144 CLA0/G0/a_2_0# a0 CLA0/G0/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M145 CLA0/C4/G0 CLA0/G0/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M146 CLA0/C4/G0 CLA0/G0/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M147 vn b1 CLA0/G1/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M148 CLA0/G1/nand a1 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M149 vp b1 CLA0/G1/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M150 CLA0/G1/a_2_0# a1 CLA0/G1/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M151 CLA0/C4/G1 CLA0/G1/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M152 CLA0/C4/G1 CLA0/G1/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M153 vn b2 CLA0/G2/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M154 CLA0/G2/nand a2 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M155 vp b2 CLA0/G2/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M156 CLA0/G2/a_2_0# a2 CLA0/G2/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M157 CLA0/C4/G2 CLA0/G2/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M158 CLA0/C4/G2 CLA0/G2/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M159 vn b3 CLA0/G3/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M160 CLA0/G3/nand a3 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M161 vp b3 CLA0/G3/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M162 CLA0/G3/a_2_0# a3 CLA0/G3/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M163 CLA0/C4/G3 CLA0/G3/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M164 CLA0/C4/G3 CLA0/G3/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M165 CLA0/C3/C3 CLA0/C3/D3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M166 CLA0/C3/C3 CLA0/C3/D3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M167 CLA0/LOAD0/OUT s0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M168 CLA0/LOAD0/OUT s0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M169 c4 CLA0/C4/D4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M170 c4 CLA0/C4/D4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M171 CLA0/LOAD1/OUT s1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M172 CLA0/LOAD1/OUT s1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M173 CLA0/LOAD2/OUT s2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M174 CLA0/LOAD2/OUT s2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M175 CLA0/LOAD3/OUT s3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M176 CLA0/LOAD3/OUT s3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M177 CLA1/S1/in2_inv CLA1/S1/in1_inv CLA1/S1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M178 CLA1/S1/outinv CLA1/C4/P1 CLA1/C1/C1 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M179 CLA1/S1/outinv CLA1/C4/P1 CLA1/S1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M180 CLA1/C1/C1 CLA1/S1/in1_inv CLA1/S1/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M181 CLA1/S0/in2_inv CLA1/S0/in1_inv CLA1/S0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M182 CLA1/S0/outinv CLA1/C4/P0 CLA1/c0 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M183 CLA1/S0/outinv CLA1/C4/P0 CLA1/S0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M184 CLA1/c0 CLA1/S0/in1_inv CLA1/S0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M185 CLA1/S2/in2_inv CLA1/S2/in1_inv CLA1/S2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M186 CLA1/S2/outinv CLA1/C4/P2 CLA1/C2/C2 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M187 CLA1/S2/outinv CLA1/C4/P2 CLA1/S2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M188 CLA1/C2/C2 CLA1/S2/in1_inv CLA1/S2/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M189 CLA1/S3/in2_inv CLA1/S3/in1_inv CLA1/S3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M190 CLA1/S3/outinv CLA1/C4/P3 CLA1/C3/C3 vn CMOSN w=10 l=2 ad=0 pd=0 as=130 ps=66
+M191 CLA1/S3/outinv CLA1/C4/P3 CLA1/S3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M192 CLA1/C3/C3 CLA1/S3/in1_inv CLA1/S3/outinv vp CMOSP w=20 l=2 ad=260 pd=106 as=0 ps=0
+M193 CLA1/P0/in2_inv CLA1/P0/in1_inv CLA1/P0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M194 CLA1/P0/outinv a4 b4 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M195 CLA1/P0/outinv a4 CLA1/P0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M196 b4 CLA1/P0/in1_inv CLA1/P0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M197 CLA1/P1/in2_inv CLA1/P1/in1_inv CLA1/P1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M198 CLA1/P1/outinv a5 b5 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M199 CLA1/P1/outinv a5 CLA1/P1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M200 b5 CLA1/P1/in1_inv CLA1/P1/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M201 CLA1/P2/in2_inv CLA1/P2/in1_inv CLA1/P2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M202 CLA1/P2/outinv a6 b6 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M203 CLA1/P2/outinv a6 CLA1/P2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M204 b6 CLA1/P2/in1_inv CLA1/P2/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M205 CLA1/P3/in2_inv CLA1/P3/in1_inv CLA1/P3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M206 CLA1/P3/outinv a7 b7 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M207 CLA1/P3/outinv a7 CLA1/P3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M208 b7 CLA1/P3/in1_inv CLA1/P3/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M209 CLA1/C2/D2 CLA1/C4/P1 CLA1/C2/a_n8_0# vn CMOSN w=30 l=2 ad=540 pd=100 as=555 ps=160
+M210 CLA1/C2/a_n8_54# CLA1/c0 CLA1/C2/D2 vp CMOSP w=60 l=2 ad=1200 pd=280 as=960 ps=220
+M211 CLA1/C2/C2 CLA1/C2/D2 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=7124 ps=2672
+M212 vn CLA1/C4/G1 CLA1/C2/D2 vn CMOSN w=10 l=2 ad=4574 pd=1894 as=0 ps=0
+M213 CLA1/C2/C2 CLA1/C2/D2 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M214 vn CLA1/c0 CLA1/C2/a_2_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=360 ps=84
+M215 CLA1/C2/a_n8_0# CLA1/C4/G0 vn vn CMOSN w=15 l=2 ad=0 pd=0 as=0 ps=0
+M216 CLA1/C2/a_30_54# CLA1/C4/G0 CLA1/C2/a_n8_54# vp CMOSP w=60 l=2 ad=1110 pd=280 as=0 ps=0
+M217 CLA1/C2/a_2_0# CLA1/C4/P0 CLA1/C2/a_n8_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=0 ps=0
+M218 vp CLA1/C4/G1 CLA1/C2/a_30_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M219 CLA1/C2/D2 CLA1/C4/P0 CLA1/C2/a_n8_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M220 CLA1/C2/D2 CLA1/C4/P1 CLA1/C2/a_30_54# vp CMOSP w=30 l=2 ad=0 pd=0 as=0 ps=0
+M221 CLA1/C1/a_24_14# CLA1/C4/P0 CLA1/C1/D1 vn CMOSN w=20 l=2 ad=240 pd=64 as=220 ps=64
+M222 CLA1/C1/C1 CLA1/C1/D1 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M223 CLA1/C1/a_10_50# CLA1/c0 CLA1/C1/D1 vp CMOSP w=40 l=2 ad=800 pd=200 as=480 ps=104
+M224 vn CLA1/c0 CLA1/C1/a_24_14# vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M225 CLA1/C1/a_10_50# CLA1/C4/G0 vp vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M226 CLA1/C1/D1 CLA1/C4/P0 CLA1/C1/a_10_50# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M227 CLA1/C1/C1 CLA1/C1/D1 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M228 CLA1/C1/D1 CLA1/C4/G0 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M229 CLA1/C3/a_44_0# CLA1/C4/P1 CLA1/C3/a_n8_0# vn CMOSN w=40 l=2 ad=584 pd=146 as=740 ps=200
+M230 CLA1/C3/D3 CLA1/C4/P2 CLA1/C3/a_44_0# vn CMOSN w=40 l=2 ad=710 pd=120 as=0 ps=0
+M231 CLA1/C3/a_58_64# CLA1/C4/P2 CLA1/C3/D3 vp CMOSP w=27 l=2 ad=1176 pd=254 as=1401 ps=288
+M232 CLA1/C3/a_30_64# CLA1/C4/G0 CLA1/C3/a_n8_64# vp CMOSP w=80 l=2 ad=1480 pd=360 as=1600 ps=360
+M233 vn CLA1/C4/G2 CLA1/C3/D3 vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M234 CLA1/C3/a_30_64# CLA1/C4/G1 CLA1/C3/a_58_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M235 vn CLA1/c0 CLA1/C3/a_2_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=480 ps=104
+M236 CLA1/C3/a_n8_0# CLA1/C4/G0 vn vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M237 CLA1/C3/D3 CLA1/C4/P0 CLA1/C3/a_n8_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M238 CLA1/C3/D3 CLA1/C4/P1 CLA1/C3/a_30_64# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M239 CLA1/C3/a_n8_64# CLA1/c0 CLA1/C3/D3 vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M240 CLA1/C3/a_2_0# CLA1/C4/P0 CLA1/C3/a_n8_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=0 ps=0
+M241 CLA1/C3/a_44_0# CLA1/C4/G1 vn vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M242 CLA1/C3/a_58_64# CLA1/C4/G2 vp vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M243 CLA1/C4/a_66_74# CLA1/C4/P1 CLA1/C4/D4 vp CMOSP w=50 l=2 ad=1850 pd=440 as=1889 ps=386
+M244 CLA1/C4/a_66_74# CLA1/C4/G1 CLA1/C4/a_n8_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=1799 ps=440
+M245 CLA1/C4/a_102_74# CLA1/C4/P0 CLA1/C4/D4 vp CMOSP w=100 l=2 ad=2000 pd=440 as=0 ps=0
+M246 CLA1/C4/a_52_0# CLA1/C4/P2 CLA1/C4/a_n8_0# vn CMOSN w=50 l=2 ad=901 pd=240 as=704 ps=166
+M247 CLA1/C4/a_2_74# CLA1/C4/G2 CLA1/C4/a_n8_74# vp CMOSP w=100 l=2 ad=1775 pd=440 as=0 ps=0
+M248 vn CLA1/C4/G1 CLA1/C4/a_52_0# vn CMOSN w=17 l=2 ad=0 pd=0 as=0 ps=0
+M249 CLA1/C4/D4 CLA1/C4/P3 CLA1/C4/a_2_74# vp CMOSP w=25 l=2 ad=0 pd=0 as=0 ps=0
+M250 CLA1/C4/a_102_74# CLA1/C4/G0 CLA1/C4/a_66_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M251 CLA1/C4/a_88_0# CLA1/C4/P1 CLA1/C4/a_52_0# vn CMOSN w=50 l=2 ad=925 pd=240 as=0 ps=0
+M252 CLA1/C4/D4 CLA1/C4/G3 vn vn CMOSN w=10 l=2 ad=480 pd=124 as=0 ps=0
+M253 CLA1/C4/a_n8_0# CLA1/C4/P3 CLA1/C4/D4 vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M254 CLA1/C4/a_n8_74# CLA1/C4/P2 CLA1/C4/D4 vp CMOSP w=33 l=2 ad=0 pd=0 as=0 ps=0
+M255 vn CLA1/C4/G2 CLA1/C4/a_n8_0# vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M256 CLA1/C4/D4 CLA1/c0 CLA1/C4/a_102_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M257 vn CLA1/C4/G0 CLA1/C4/a_88_0# vn CMOSN w=25 l=2 ad=0 pd=0 as=0 ps=0
+M258 CLA1/C4/a_2_74# CLA1/C4/G3 vp vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M259 CLA1/C4/a_116_0# CLA1/c0 vn vn CMOSN w=50 l=2 ad=600 pd=124 as=0 ps=0
+M260 CLA1/C4/a_88_0# CLA1/C4/P0 CLA1/C4/a_116_0# vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M261 CLA1/S1/in1_inv CLA1/C4/P1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M262 CLA1/S1/in1_inv CLA1/C4/P1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M263 CLA1/S1/in2_inv CLA1/C1/C1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M264 CLA1/S1/in2_inv CLA1/C1/C1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M265 s5 CLA1/S1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M266 s5 CLA1/S1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M267 CLA1/S0/in1_inv CLA1/C4/P0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M268 CLA1/S0/in1_inv CLA1/C4/P0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M269 CLA1/S0/in2_inv CLA1/c0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M270 CLA1/S0/in2_inv CLA1/c0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M271 s4 CLA1/S0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M272 s4 CLA1/S0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M273 CLA1/S2/in1_inv CLA1/C4/P2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M274 CLA1/S2/in1_inv CLA1/C4/P2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M275 CLA1/S2/in2_inv CLA1/C2/C2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M276 CLA1/S2/in2_inv CLA1/C2/C2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M277 s6 CLA1/S2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M278 s6 CLA1/S2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M279 CLA1/S3/in1_inv CLA1/C4/P3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M280 CLA1/S3/in1_inv CLA1/C4/P3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M281 CLA1/S3/in2_inv CLA1/C3/C3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M282 CLA1/S3/in2_inv CLA1/C3/C3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M283 s7 CLA1/S3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M284 s7 CLA1/S3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M285 CLA1/P0/in1_inv a4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M286 CLA1/P0/in1_inv a4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M287 CLA1/P0/in2_inv b4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M288 CLA1/P0/in2_inv b4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M289 CLA1/C4/P0 CLA1/P0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M290 CLA1/C4/P0 CLA1/P0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M291 CLA1/P1/in1_inv a5 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M292 CLA1/P1/in1_inv a5 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M293 CLA1/P1/in2_inv b5 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M294 CLA1/P1/in2_inv b5 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M295 CLA1/C4/P1 CLA1/P1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M296 CLA1/C4/P1 CLA1/P1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M297 CLA1/P2/in1_inv a6 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M298 CLA1/P2/in1_inv a6 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M299 CLA1/P2/in2_inv b6 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M300 CLA1/P2/in2_inv b6 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M301 CLA1/C4/P2 CLA1/P2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M302 CLA1/C4/P2 CLA1/P2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M303 CLA1/P3/in1_inv a7 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M304 CLA1/P3/in1_inv a7 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M305 CLA1/P3/in2_inv b7 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M306 CLA1/P3/in2_inv b7 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M307 CLA1/C4/P3 CLA1/P3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M308 CLA1/C4/P3 CLA1/P3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M309 vn b4 CLA1/G0/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M310 CLA1/G0/nand a4 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M311 vp b4 CLA1/G0/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M312 CLA1/G0/a_2_0# a4 CLA1/G0/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M313 CLA1/C4/G0 CLA1/G0/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M314 CLA1/C4/G0 CLA1/G0/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M315 vn b5 CLA1/G1/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M316 CLA1/G1/nand a5 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M317 vp b5 CLA1/G1/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M318 CLA1/G1/a_2_0# a5 CLA1/G1/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M319 CLA1/C4/G1 CLA1/G1/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M320 CLA1/C4/G1 CLA1/G1/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M321 vn b6 CLA1/G2/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M322 CLA1/G2/nand a6 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M323 vp b6 CLA1/G2/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M324 CLA1/G2/a_2_0# a6 CLA1/G2/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M325 CLA1/C4/G2 CLA1/G2/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M326 CLA1/C4/G2 CLA1/G2/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M327 vn b7 CLA1/G3/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M328 CLA1/G3/nand a7 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M329 vp b7 CLA1/G3/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M330 CLA1/G3/a_2_0# a7 CLA1/G3/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M331 CLA1/C4/G3 CLA1/G3/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M332 CLA1/C4/G3 CLA1/G3/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M333 CLA1/C3/C3 CLA1/C3/D3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M334 CLA1/C3/C3 CLA1/C3/D3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M335 CLA1/LOAD0/OUT s4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M336 CLA1/LOAD0/OUT s4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M337 c8 CLA1/C4/D4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M338 c8 CLA1/C4/D4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M339 CLA1/LOAD1/OUT s5 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M340 CLA1/LOAD1/OUT s5 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M341 CLA1/LOAD2/OUT s6 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M342 CLA1/LOAD2/OUT s6 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M343 CLA1/LOAD3/OUT s7 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M344 CLA1/LOAD3/OUT s7 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+C0 s3 b6 0.11fF
+C1 CLA0/C4/G0 CLA0/C4/a_88_0# 0.01fF
+C2 CLA1/S2/in2_inv s6 0.16fF
+C3 CLA1/C4/P2 CLA1/C4/G1 0.32fF
+C4 CLA1/S3/in1_inv s7 0.16fF
+C5 vp CLA1/c0 4.04fF
+C6 vn CLA1/C4/D4 0.46fF
+C7 vn CLA1/S1/in1_inv 0.45fF
+C8 CLA0/P1/in2_inv CLA0/C4/P1 0.16fF
+C9 CLA0/S3/in2_inv CLA0/C4/P3 0.20fF
+C10 vp b1 2.66fF
+C11 vn CLA1/C1/D1 0.05fF
+C12 vn CLA1/C3/C3 0.81fF
+C13 a6 s4 0.22fF
+C14 CLA1/P2/in1_inv CLA1/C4/P2 0.16fF
+C15 CLA0/C2/C2 CLA0/C3/C3 0.11fF
+C16 vn CLA0/G3/nand 0.42fF
+C17 s3 a6 0.11fF
+C18 s7 s6 0.22fF
+C19 vn CLA0/C4/a_n8_0# 0.49fF
+C20 CLA0/C4/P0 CLA0/C4/a_102_74# 0.13fF
+C21 CLA1/C4/P0 b6 0.11fF
+C22 vp CLA1/C4/a_2_74# 1.36fF
+C23 s0 b5 0.11fF
+C24 CLA0/P1/outinv CLA0/C4/P1 0.22fF
+C25 vn CLA0/P1/in2_inv 0.31fF
+C26 CLA0/S3/outinv CLA0/C4/P3 0.28fF
+C27 s1 a5 0.11fF
+C28 a0 b1 0.22fF
+C29 a1 b0 0.43fF
+C30 CLA1/C4/P0 a6 0.11fF
+C31 CLA1/c0 s4 0.44fF
+C32 CLA0/C2/C2 CLA0/C4/G3 0.11fF
+C33 vn CLA1/C3/a_58_64# 0.07fF
+C34 CLA1/C3/a_n8_0# CLA1/C3/a_2_0# 0.11fF
+C35 s0 b3 0.22fF
+C36 s2 b2 0.22fF
+C37 s3 b1 0.22fF
+C38 CLA0/P1/outinv vn 0.19fF
+C39 b0 CLA0/C4/P0 0.27fF
+C40 CLA0/C2/C2 CLA0/C4/P2 0.74fF
+C41 s0 c4 0.32fF
+C42 a0 vp 0.94fF
+C43 vn CLA1/C4/a_88_0# 0.30fF
+C44 CLA0/C4/P1 CLA0/S1/in1_inv 0.59fF
+C45 CLA1/C4/P0 CLA1/c0 1.26fF
+C46 vp s4 2.49fF
+C47 CLA1/S1/in2_inv vn 0.31fF
+C48 s3 vp 2.91fF
+C49 s7 CLA1/C4/P1 0.53fF
+C50 CLA1/C4/P2 CLA1/C3/a_44_0# 0.01fF
+C51 vn CLA1/C4/P2 2.35fF
+C52 s7 CLA1/C4/G0 0.53fF
+C53 vn CLA0/S1/in1_inv 0.45fF
+C54 a0 s3 0.22fF
+C55 s2 a1 0.22fF
+C56 s0 a2 0.22fF
+C57 CLA1/C4/P0 vp 1.83fF
+C58 s2 CLA0/C4/P0 0.63fF
+C59 s0 CLA0/C4/P1 0.42fF
+C60 CLA1/S2/in1_inv vn 0.45fF
+C61 CLA0/P0/in1_inv vp 0.97fF
+C62 CLA0/C4/G2 CLA0/C1/C1 0.11fF
+C63 CLA0/C2/C2 CLA0/S2/in1_inv 0.68fF
+C64 CLA1/C4/P0 s4 0.96fF
+C65 s0 vn 1.90fF
+C66 s1 CLA0/S1/in1_inv 0.16fF
+C67 b5 c0 0.11fF
+C68 CLA0/P0/in1_inv a0 0.59fF
+C69 b3 c0 0.22fF
+C70 CLA0/C4/P3 CLA0/C1/C1 0.21fF
+C71 c0 c4 0.32fF
+C72 CLA0/C2/a_n8_0# c0 0.01fF
+C73 s1 s0 0.22fF
+C74 CLA1/c0 CLA1/C2/D2 0.10fF
+C75 a2 c0 0.22fF
+C76 CLA0/C4/G0 CLA0/C1/C1 0.11fF
+C77 c0 CLA0/C3/a_n8_0# 0.01fF
+C78 b4 s5 0.22fF
+C79 b5 b4 0.22fF
+C80 CLA0/C4/P1 c0 0.42fF
+C81 b0 a4 0.11fF
+C82 vp CLA1/P3/in1_inv 0.97fF
+C83 vp CLA1/C2/D2 0.25fF
+C84 vn CLA0/S3/in1_inv 0.45fF
+C85 b5 CLA1/P1/outinv 0.20fF
+C86 vn c0 2.63fF
+C87 c4 b4 0.22fF
+C88 CLA1/P0/in2_inv a4 0.20fF
+C89 s5 b6 0.22fF
+C90 CLA0/C4/G1 CLA0/C2/D2 0.17fF
+C91 b5 b6 0.22fF
+C92 CLA1/G0/nand b4 0.20fF
+C93 CLA1/P2/in2_inv CLA1/C4/P2 0.16fF
+C94 CLA1/P1/outinv CLA1/P1/in1_inv 0.29fF
+C95 CLA0/C2/C2 CLA0/C1/C1 0.11fF
+C96 s5 a6 0.22fF
+C97 CLA1/P3/outinv b7 0.20fF
+C98 b5 a6 0.43fF
+C99 c4 b6 0.22fF
+C100 a7 CLA1/C4/P3 0.44fF
+C101 CLA1/P0/outinv b4 0.20fF
+C102 CLA0/C4/G2 CLA0/C4/a_2_74# 0.05fF
+C103 CLA0/C4/G1 CLA0/C4/a_n8_74# 0.04fF
+C104 s7 a4 0.22fF
+C105 b3 CLA0/P3/in2_inv 0.74fF
+C106 s2 a4 0.11fF
+C107 a5 CLA1/G1/nand 0.27fF
+C108 CLA0/C4/G1 CLA0/C3/a_30_64# 0.11fF
+C109 vp CLA0/G2/nand 0.25fF
+C110 s1 c0 0.22fF
+C111 CLA1/C4/P3 CLA1/C2/C2 0.21fF
+C112 b6 CLA1/C4/G1 0.11fF
+C113 CLA1/C4/P0 CLA1/C2/D2 0.03fF
+C114 b3 a6 0.11fF
+C115 a5 b7 0.22fF
+C116 CLA1/c0 s5 0.22fF
+C117 c4 a6 0.22fF
+C118 b5 CLA1/c0 0.33fF
+C119 CLA1/G3/nand a7 0.27fF
+C120 CLA0/C4/G2 CLA0/C4/a_n8_0# 0.01fF
+C121 CLA1/C4/G3 CLA1/C4/P3 0.21fF
+C122 CLA1/P2/in1_inv b6 0.68fF
+C123 CLA0/C4/D4 CLA0/C4/a_n8_74# 0.27fF
+C124 CLA0/P3/outinv b3 0.20fF
+C125 CLA1/C4/G1 a6 0.11fF
+C126 CLA1/c0 CLA1/C4/G2 0.32fF
+C127 CLA1/P2/in1_inv a6 0.59fF
+C128 CLA0/C4/P3 CLA0/C4/a_2_74# 0.01fF
+C129 c4 CLA1/c0 0.22fF
+C130 s6 CLA1/C4/P1 0.53fF
+C131 CLA1/C4/G3 CLA1/G3/nand 0.05fF
+C132 CLA1/P1/in2_inv a5 0.20fF
+C133 CLA0/C4/D4 CLA0/C4/a_102_74# 0.30fF
+C134 a5 c8 0.22fF
+C135 vn b4 1.26fF
+C136 CLA1/S1/in1_inv CLA1/S1/outinv 0.29fF
+C137 vp s5 2.70fF
+C138 b1 c4 0.22fF
+C139 b1 b3 0.22fF
+C140 vp b5 2.88fF
+C141 CLA1/C4/G0 s6 0.53fF
+C142 CLA1/c0 CLA1/C4/G1 0.42fF
+C143 CLA1/C4/G2 CLA1/C4/a_2_74# 0.05fF
+C144 CLA0/C4/G0 CLA0/C2/a_30_54# 0.03fF
+C145 CLA0/C4/G3 CLA0/C4/a_n8_74# 0.07fF
+C146 CLA0/C4/P3 CLA0/C4/a_n8_0# 0.01fF
+C147 CLA1/C1/C1 CLA1/C2/C2 0.11fF
+C148 vp CLA1/C4/G2 1.28fF
+C149 vn CLA1/P1/outinv 0.19fF
+C150 CLA0/C4/P2 CLA0/C4/a_n8_74# 0.09fF
+C151 CLA0/P2/in2_inv CLA0/C4/P2 0.16fF
+C152 CLA0/C4/P2 CLA0/C3/a_30_64# 0.07fF
+C153 CLA1/C4/D4 c8 0.05fF
+C154 CLA0/C3/a_30_64# CLA0/C3/a_58_64# 0.25fF
+C155 vp b3 3.13fF
+C156 vp c4 2.39fF
+C157 CLA1/C3/C3 c8 0.11fF
+C158 CLA1/C4/G2 CLA1/C4/a_n8_0# 0.01fF
+C159 vp CLA1/P1/in1_inv 0.97fF
+C160 CLA1/C4/G3 CLA1/C1/C1 0.11fF
+C161 vp CLA1/C4/G1 2.12fF
+C162 vn b6 1.68fF
+C163 s5 s4 0.22fF
+C164 b5 s4 0.22fF
+C165 s3 b5 0.11fF
+C166 vp CLA1/G0/nand 0.25fF
+C167 CLA1/c0 CLA1/S0/in1_inv 0.68fF
+C168 vn CLA0/P3/in2_inv 0.31fF
+C169 CLA0/P2/outinv CLA0/C4/P2 0.22fF
+C170 a1 b2 0.22fF
+C171 a0 b3 0.22fF
+C172 a2 b1 0.43fF
+C173 b0 a3 0.43fF
+C174 s1 b4 0.11fF
+C175 a0 c4 0.22fF
+C176 vp CLA1/P2/in1_inv 0.97fF
+C177 vn CLA0/LOAD0/OUT 0.15fF
+C178 CLA1/C3/D3 CLA1/C3/a_n8_64# 0.25fF
+C179 vn a6 2.75fF
+C180 CLA1/C4/G2 s4 0.32fF
+C181 b0 a7 0.11fF
+C182 CLA1/C4/P2 b7 0.11fF
+C183 CLA1/C4/G0 CLA1/C4/P1 0.42fF
+C184 vp CLA1/P0/outinv 1.07fF
+C185 s3 b3 0.22fF
+C186 c4 s4 0.22fF
+C187 CLA1/C4/P0 s5 0.63fF
+C188 CLA0/C4/P0 b2 0.11fF
+C189 s2 CLA0/C4/G1 0.42fF
+C190 vn CLA0/P3/outinv 0.19fF
+C191 b1 CLA0/C4/P1 0.27fF
+C192 CLA1/C4/P0 b5 0.11fF
+C193 CLA1/S1/in2_inv CLA1/S1/outinv 0.63fF
+C194 s3 c4 0.32fF
+C195 CLA0/C4/P0 CLA0/C3/a_n8_64# 0.11fF
+C196 vp a2 1.35fF
+C197 vp CLA1/LOAD0/OUT 0.30fF
+C198 CLA1/C4/P1 CLA1/C3/a_30_64# 0.09fF
+C199 CLA1/C4/G1 s4 0.42fF
+C200 vp CLA1/S0/in1_inv 0.97fF
+C201 CLA1/C4/G0 CLA1/C3/a_30_64# 0.04fF
+C202 CLA1/S2/in2_inv CLA1/S2/outinv 0.63fF
+C203 vp CLA1/LOAD3/OUT 0.30fF
+C204 vn CLA1/c0 3.17fF
+C205 s1 b6 0.11fF
+C206 CLA1/C4/P0 CLA1/C4/G2 0.32fF
+C207 vn CLA0/C3/a_44_0# 0.48fF
+C208 s0 CLA0/C4/G2 0.32fF
+C209 vn b1 1.26fF
+C210 vp CLA0/C4/P1 1.74fF
+C211 a0 a2 0.22fF
+C212 a4 mode 0.11fF
+C213 s2 CLA0/C3/C3 0.11fF
+C214 CLA1/C4/P2 c8 0.32fF
+C215 CLA1/C4/G0 CLA1/C4/a_102_74# 0.05fF
+C216 s1 a6 0.11fF
+C217 CLA1/C4/P0 CLA1/C4/G1 0.42fF
+C218 s3 a2 0.22fF
+C219 s2 a3 0.22fF
+C220 a1 CLA0/C4/P0 0.11fF
+C221 CLA0/C1/a_10_50# CLA0/C1/D1 0.05fF
+C222 vp vn 7.79fF
+C223 CLA1/LOAD0/OUT s4 0.06fF
+C224 CLA1/S0/in1_inv s4 0.16fF
+C225 CLA1/S2/in2_inv CLA1/C2/C2 0.74fF
+C226 s2 CLA0/C4/G3 0.21fF
+C227 s0 b7 0.11fF
+C228 vn CLA1/C4/a_n8_0# 0.49fF
+C229 s2 a7 0.11fF
+C230 s7 a7 0.22fF
+C231 s3 CLA0/C4/P1 0.53fF
+C232 s0 CLA0/C4/P3 0.21fF
+C233 s2 CLA0/C4/P2 0.75fF
+C234 CLA1/C4/P0 CLA1/P0/outinv 0.22fF
+C235 CLA0/P2/in1_inv vp 0.97fF
+C236 a0 vn 2.11fF
+C237 s1 b1 0.22fF
+C238 s7 CLA1/C2/C2 0.21fF
+C239 CLA1/C4/a_88_0# CLA1/C4/a_116_0# 0.11fF
+C240 CLA1/C4/P0 CLA1/S0/in1_inv 0.59fF
+C241 CLA1/C4/G3 s7 0.21fF
+C242 vn s4 2.12fF
+C243 s3 vn 2.53fF
+C244 CLA1/C2/a_30_54# CLA1/C4/P1 0.08fF
+C245 CLA0/P1/in1_inv a1 0.59fF
+C246 CLA0/S2/in2_inv vp 1.32fF
+C247 s1 vp 2.48fF
+C248 CLA1/C2/a_30_54# CLA1/C4/G0 0.03fF
+C249 s0 CLA0/C4/G0 0.53fF
+C250 CLA1/C4/P0 vn 2.78fF
+C251 CLA0/S2/outinv vp 1.07fF
+C252 CLA0/S0/outinv CLA0/C4/P0 0.28fF
+C253 s1 a0 0.22fF
+C254 CLA0/P0/in1_inv vn 0.45fF
+C255 CLA0/S0/in2_inv CLA0/C4/P0 0.20fF
+C256 s1 s3 0.22fF
+C257 CLA0/C4/G2 c0 0.32fF
+C258 CLA0/S1/outinv CLA0/S1/in2_inv 0.63fF
+C259 s2 CLA0/S2/in1_inv 0.16fF
+C260 a4 s6 0.22fF
+C261 CLA0/C4/P3 CLA0/S3/in1_inv 0.59fF
+C262 c0 CLA0/C3/D3 0.11fF
+C263 c0 b7 0.11fF
+C264 CLA1/C4/G1 CLA1/C2/D2 0.17fF
+C265 CLA1/P2/in2_inv b6 0.74fF
+C266 s0 CLA0/S0/in1_inv 0.16fF
+C267 s0 CLA0/C2/C2 0.11fF
+C268 CLA0/C4/P3 c0 0.21fF
+C269 b2 a4 0.11fF
+C270 CLA0/S0/outinv CLA0/S0/in2_inv 0.63fF
+C271 CLA1/P2/in2_inv a6 0.20fF
+C272 a7 mode 0.11fF
+C273 CLA0/C4/G0 c0 0.53fF
+C274 CLA1/C4/P3 CLA1/P3/outinv 0.22fF
+C275 b5 s5 0.22fF
+C276 vn CLA1/C2/D2 0.42fF
+C277 vn CLA1/P3/in1_inv 0.45fF
+C278 vp CLA1/P2/in2_inv 1.32fF
+C279 b4 b7 0.22fF
+C280 s5 CLA1/C4/G2 0.32fF
+C281 c4 s5 0.22fF
+C282 CLA0/C1/C1 CLA0/S1/in2_inv 0.74fF
+C283 b5 c4 0.22fF
+C284 a2 CLA0/G2/nand 0.27fF
+C285 s5 CLA1/C4/G1 0.42fF
+C286 b5 CLA1/P1/in1_inv 0.68fF
+C287 CLA1/C2/a_n8_54# CLA1/C4/G0 0.02fF
+C288 c0 CLA0/S0/in1_inv 0.68fF
+C289 b4 c8 0.22fF
+C290 CLA1/C4/P3 CLA1/C4/D4 0.25fF
+C291 CLA0/C2/D2 CLA0/C2/a_30_54# 0.59fF
+C292 b3 c4 0.22fF
+C293 CLA1/S2/outinv s6 0.22fF
+C294 CLA0/C2/C2 c0 0.11fF
+C295 b2 CLA0/C4/G1 0.11fF
+C296 s2 CLA0/C1/C1 0.21fF
+C297 b6 b7 0.22fF
+C298 CLA1/C4/G2 CLA1/C4/G1 0.32fF
+C299 b4 CLA1/P0/in1_inv 0.68fF
+C300 CLA1/C4/P3 CLA1/C3/C3 0.74fF
+C301 CLA1/P1/in2_inv CLA1/P1/outinv 0.63fF
+C302 CLA0/C4/G1 CLA0/C4/a_66_74# 0.05fF
+C303 CLA0/P3/in2_inv CLA0/C4/P3 0.16fF
+C304 CLA0/C4/G2 CLA0/C3/a_44_0# 0.01fF
+C305 vn CLA0/G2/nand 0.42fF
+C306 b7 a6 0.22fF
+C307 CLA1/P3/in2_inv a7 0.20fF
+C308 a7 s6 0.22fF
+C309 b6 c8 0.22fF
+C310 s6 CLA1/C2/C2 0.37fF
+C311 CLA0/C4/D4 CLA0/C4/a_66_74# 0.94fF
+C312 CLA0/P3/outinv CLA0/C4/P3 0.22fF
+C313 a2 b3 0.22fF
+C314 a3 b2 0.43fF
+C315 vp CLA0/C4/G2 1.28fF
+C316 a2 c4 0.22fF
+C317 CLA1/c0 b7 0.33fF
+C318 CLA0/C3/D3 CLA0/C3/a_44_0# 0.14fF
+C319 CLA1/S3/outinv CLA1/C3/C3 0.20fF
+C320 CLA1/S1/in1_inv CLA1/C1/C1 0.68fF
+C321 CLA0/C4/G0 CLA0/C2/a_n8_54# 0.02fF
+C322 a6 c8 0.22fF
+C323 CLA1/C4/G3 s6 0.21fF
+C324 CLA1/C1/C1 CLA1/C3/C3 0.11fF
+C325 CLA1/C1/C1 CLA1/C1/D1 0.05fF
+C326 CLA0/C4/a_n8_74# CLA0/C4/a_2_74# 0.25fF
+C327 b2 a7 0.11fF
+C328 vn s5 2.33fF
+C329 vn b5 1.47fF
+C330 CLA0/C4/P1 b3 0.11fF
+C331 CLA0/C4/P0 CLA0/C4/G1 0.42fF
+C332 b2 CLA0/C4/P2 0.27fF
+C333 CLA0/C4/P1 c4 0.42fF
+C334 vp CLA0/G0/nand 0.25fF
+C335 CLA1/C4/P2 CLA1/C4/P3 0.21fF
+C336 vp CLA1/G1/nand 0.25fF
+C337 vp CLA0/C3/D3 0.23fF
+C338 CLA1/C4/G2 CLA1/C3/a_44_0# 0.01fF
+C339 CLA1/C3/D3 CLA1/C3/C3 0.05fF
+C340 vn CLA1/C4/G2 1.95fF
+C341 vp b7 3.35fF
+C342 CLA1/S3/in2_inv CLA1/C3/C3 0.74fF
+C343 CLA1/c0 c8 0.32fF
+C344 b0 a5 0.11fF
+C345 a7 CLA1/C4/P1 0.11fF
+C346 s3 CLA0/C4/G2 0.32fF
+C347 vn b3 1.68fF
+C348 vp CLA0/C4/P3 1.33fF
+C349 vp CLA1/S1/outinv 1.07fF
+C350 CLA0/C4/P0 CLA0/C4/D4 0.21fF
+C351 vn c4 2.47fF
+C352 a1 a3 0.22fF
+C353 vn CLA1/P1/in1_inv 0.45fF
+C354 CLA0/C4/P0 CLA0/C3/C3 0.11fF
+C355 a0 CLA0/G0/nand 0.27fF
+C356 vn CLA0/C2/a_n8_0# 0.26fF
+C357 CLA1/C2/C2 CLA1/C4/P1 0.11fF
+C358 a7 CLA1/C4/G0 0.11fF
+C359 CLA1/C4/G1 CLA1/C3/a_44_0# 0.01fF
+C360 vn CLA1/C4/G1 2.98fF
+C361 CLA1/C4/G0 CLA1/C2/C2 0.11fF
+C362 vn CLA1/G0/nand 0.42fF
+C363 vp CLA1/P1/in2_inv 1.32fF
+C364 b1 CLA0/C4/G0 0.11fF
+C365 a2 CLA0/C4/P1 0.11fF
+C366 CLA0/C4/P0 a3 0.11fF
+C367 CLA1/C4/G3 CLA1/C4/P1 0.21fF
+C368 vp c8 2.07fF
+C369 vn CLA1/P2/in1_inv 0.45fF
+C370 s1 b5 0.11fF
+C371 CLA1/C3/D3 CLA1/C3/a_58_64# 0.05fF
+C372 vp CLA1/P0/in1_inv 0.97fF
+C373 b7 s4 0.22fF
+C374 s3 b7 0.11fF
+C375 CLA1/S1/in2_inv CLA1/C1/C1 0.74fF
+C376 CLA0/C4/P0 CLA0/C4/G3 0.21fF
+C377 CLA1/C4/G3 CLA1/C4/G0 0.21fF
+C378 CLA1/C4/P2 CLA1/C1/C1 0.21fF
+C379 CLA1/C4/G0 CLA1/C3/a_n8_64# 0.03fF
+C380 CLA1/C4/G3 CLA1/C4/a_n8_74# 0.07fF
+C381 CLA1/c0 CLA1/C3/a_n8_0# 0.01fF
+C382 vn CLA1/P0/outinv 0.19fF
+C383 CLA0/C4/P0 CLA0/C4/P2 0.32fF
+C384 s3 CLA0/C4/P3 0.65fF
+C385 CLA1/C4/P1 CLA1/C4/a_66_74# 0.10fF
+C386 vn CLA0/C3/a_n8_0# 0.30fF
+C387 vn CLA1/LOAD0/OUT 0.15fF
+C388 vp CLA0/C4/G0 1.34fF
+C389 vn a2 2.54fF
+C390 s1 b3 0.22fF
+C391 vn CLA1/S0/in1_inv 0.45fF
+C392 CLA1/C4/G0 CLA1/C4/a_66_74# 0.04fF
+C393 s1 c4 0.32fF
+C394 vn CLA1/LOAD3/OUT 0.15fF
+C395 CLA1/C4/P2 CLA1/C3/D3 0.25fF
+C396 CLA0/C4/P0 CLA0/C4/a_88_0# 0.01fF
+C397 vn CLA0/C4/a_116_0# 0.05fF
+C398 CLA1/C4/P0 b7 0.11fF
+C399 a5 s7 0.22fF
+C400 s2 a5 0.11fF
+C401 vn CLA0/C4/P1 3.10fF
+C402 c8 s4 0.32fF
+C403 c0 CLA0/C1/a_10_50# 0.06fF
+C404 CLA0/P2/in1_inv a2 0.59fF
+C405 vp CLA0/P0/in2_inv 1.32fF
+C406 vn CLA1/C3/a_44_0# 0.48fF
+C407 s3 CLA0/C4/G0 0.53fF
+C408 a0 CLA0/P0/in2_inv 0.20fF
+C409 CLA0/P0/outinv vp 1.07fF
+C410 s1 a2 0.22fF
+C411 CLA1/C4/P0 c8 0.53fF
+C412 s7 CLA1/C3/C3 0.37fF
+C413 CLA1/C4/P0 CLA1/P0/in1_inv 0.16fF
+C414 s6 CLA1/LOAD2/OUT 0.06fF
+C415 vp CLA0/S0/in1_inv 0.97fF
+C416 CLA0/P2/in1_inv vn 0.45fF
+C417 a0 CLA0/P0/outinv 0.28fF
+C418 CLA0/C2/C2 vp 2.30fF
+C419 s1 CLA0/C4/P1 0.86fF
+C420 CLA1/C2/a_n8_0# CLA1/C4/G0 0.01fF
+C421 CLA0/S2/in2_inv vn 0.31fF
+C422 CLA1/C4/P0 CLA1/C3/a_n8_0# 0.01fF
+C423 s1 vn 2.11fF
+C424 CLA1/S2/in2_inv CLA1/C4/P2 0.20fF
+C425 CLA0/S1/in2_inv CLA0/S1/in1_inv 0.20fF
+C426 s0 b0 0.22fF
+C427 CLA0/C2/C2 s3 0.21fF
+C428 CLA0/P0/in1_inv CLA0/P0/in2_inv 0.20fF
+C429 CLA0/S2/outinv vn 0.19fF
+C430 s7 CLA1/C4/P2 0.42fF
+C431 CLA0/P0/in1_inv CLA0/P0/outinv 0.29fF
+C432 CLA1/S2/in1_inv CLA1/S2/in2_inv 0.20fF
+C433 CLA0/C2/D2 c0 0.10fF
+C434 CLA1/P3/in1_inv b7 0.68fF
+C435 a5 mode 0.11fF
+C436 CLA0/S2/outinv CLA0/S2/in2_inv 0.63fF
+C437 s0 s2 0.22fF
+C438 a4 a7 0.22fF
+C439 CLA1/c0 GATE/AND/B 0.21fF
+C440 CLA1/P2/in2_inv CLA1/P2/in1_inv 0.20fF
+C441 CLA0/C4/G2 CLA0/G2/nand 0.05fF
+C442 c0 CLA0/C4/a_102_74# 0.11fF
+C443 vp GATE/AND/B 0.92fF
+C444 b0 c0 0.22fF
+C445 CLA0/C4/P0 CLA0/C1/C1 0.11fF
+C446 vp CLA0/C1/a_10_50# 0.60fF
+C447 vn CLA1/P2/in2_inv 0.31fF
+C448 CLA0/C4/P0 CLA0/C1/D1 0.26fF
+C449 b5 CLA1/G1/nand 0.20fF
+C450 b3 CLA0/C4/G2 0.11fF
+C451 CLA0/C4/G2 c4 0.32fF
+C452 CLA0/C4/G1 CLA0/C4/D4 0.24fF
+C453 CLA1/P3/in2_inv CLA1/P3/outinv 0.63fF
+C454 CLA0/C4/G1 CLA0/C3/C3 0.11fF
+C455 s5 b7 0.22fF
+C456 b5 b7 0.22fF
+C457 CLA1/S1/outinv s5 0.22fF
+C458 a3 CLA0/C4/G1 0.11fF
+C459 CLA0/C2/a_n8_54# CLA0/C2/D2 0.25fF
+C460 CLA1/C4/G2 b7 0.11fF
+C461 a5 s6 0.22fF
+C462 CLA0/C4/G1 CLA0/C4/G3 0.21fF
+C463 c4 b7 0.22fF
+C464 CLA1/c0 CLA1/C4/P3 0.21fF
+C465 CLA1/G1/nand CLA1/C4/G1 0.05fF
+C466 s5 c8 0.32fF
+C467 s2 c0 0.22fF
+C468 CLA1/P1/in2_inv b5 0.74fF
+C469 CLA0/C4/P2 CLA0/C4/G1 0.32fF
+C470 CLA0/C4/P3 c4 0.21fF
+C471 CLA0/C4/G1 CLA0/C3/a_58_64# 0.03fF
+C472 b3 CLA0/C4/P3 0.27fF
+C473 b5 c8 0.22fF
+C474 b7 CLA1/C4/G1 0.11fF
+C475 CLA1/S3/in1_inv CLA1/C3/C3 0.68fF
+C476 CLA1/C4/G2 c8 0.32fF
+C477 CLA1/C4/P3 CLA1/C4/a_2_74# 0.01fF
+C478 CLA0/C4/G3 CLA0/C4/D4 0.07fF
+C479 CLA0/C4/G3 CLA0/C3/C3 0.11fF
+C480 b2 a5 0.11fF
+C481 s6 CLA1/C3/C3 0.11fF
+C482 vp CLA1/C4/P3 1.33fF
+C483 CLA0/C4/P1 CLA0/C4/G2 0.32fF
+C484 s0 mode 0.11fF
+C485 CLA0/C4/P2 CLA0/C4/D4 0.25fF
+C486 CLA1/P1/in2_inv CLA1/P1/in1_inv 0.20fF
+C487 CLA0/C4/P2 CLA0/C3/C3 0.11fF
+C488 CLA1/C4/G1 c8 0.42fF
+C489 CLA1/C4/P3 CLA1/C4/a_n8_0# 0.01fF
+C490 CLA1/S2/outinv CLA1/C2/C2 0.20fF
+C491 CLA0/C4/D4 CLA0/C4/a_88_0# 0.34fF
+C492 vp CLA1/G3/nand 0.25fF
+C493 a3 CLA0/C4/P2 0.11fF
+C494 CLA0/C4/G0 b3 0.11fF
+C495 vn CLA0/C4/G2 1.95fF
+C496 a1 CLA0/G1/nand 0.27fF
+C497 a5 CLA1/C4/P1 0.44fF
+C498 CLA1/P0/in2_inv b4 0.74fF
+C499 CLA0/C4/G0 c4 0.53fF
+C500 CLA1/c0 CLA1/C1/C1 0.11fF
+C501 CLA0/C4/P1 CLA0/C3/D3 0.09fF
+C502 CLA0/C4/G0 CLA0/C2/a_n8_0# 0.01fF
+C503 CLA0/C4/P2 CLA0/C4/G3 0.21fF
+C504 a5 CLA1/C4/G0 0.11fF
+C505 vp CLA0/C2/D2 0.25fF
+C506 CLA1/C4/P3 s4 0.21fF
+C507 CLA0/C4/P1 CLA0/C4/P3 0.21fF
+C508 CLA0/C4/P2 CLA0/C3/a_58_64# 0.01fF
+C509 vn CLA0/G0/nand 0.42fF
+C510 CLA1/c0 CLA1/C3/D3 0.11fF
+C511 vn CLA1/G1/nand 0.42fF
+C512 CLA1/P0/outinv CLA1/P0/in1_inv 0.29fF
+C513 vp CLA0/LOAD1/OUT 0.30fF
+C514 CLA1/C4/P1 CLA1/C4/D4 0.26fF
+C515 CLA1/S1/in1_inv CLA1/C4/P1 0.59fF
+C516 vp CLA1/S3/outinv 1.07fF
+C517 vn CLA0/C3/D3 0.40fF
+C518 CLA1/C4/P1 CLA1/C3/C3 0.11fF
+C519 b0 a6 0.11fF
+C520 vn b7 1.89fF
+C521 vp CLA1/C1/C1 1.70fF
+C522 CLA1/C4/G0 CLA1/C4/D4 0.24fF
+C523 s7 b4 0.22fF
+C524 CLA1/C4/G0 CLA1/C3/C3 0.11fF
+C525 CLA1/C4/D4 CLA1/C4/a_n8_74# 0.27fF
+C526 vn CLA0/C4/P3 2.02fF
+C527 s2 b4 0.11fF
+C528 CLA1/C4/P2 s6 0.75fF
+C529 vn CLA1/S1/outinv 0.19fF
+C530 vp CLA0/C4/a_n8_74# 0.34fF
+C531 CLA0/C4/G0 CLA0/C3/a_n8_0# 0.01fF
+C532 CLA1/C4/P0 CLA1/C4/P3 0.21fF
+C533 a2 CLA0/C4/G0 0.11fF
+C534 vp CLA0/C3/a_30_64# 0.33fF
+C535 CLA0/P3/in1_inv a3 0.59fF
+C536 vp CLA0/P2/in2_inv 1.32fF
+C537 CLA1/C4/G3 CLA1/C2/C2 0.11fF
+C538 s1 CLA0/C4/G2 0.32fF
+C539 vp CLA1/C3/D3 0.23fF
+C540 vp CLA1/S3/in2_inv 1.32fF
+C541 CLA0/S3/in2_inv CLA0/C3/C3 0.74fF
+C542 CLA1/C4/D4 CLA1/C4/a_102_74# 0.30fF
+C543 vn CLA1/P1/in2_inv 0.31fF
+C544 CLA0/C4/G0 CLA0/C4/P1 0.42fF
+C545 vp CLA0/C4/a_102_74# 0.20fF
+C546 vn c8 1.91fF
+C547 b0 b1 0.22fF
+C548 vp CLA0/P2/outinv 1.07fF
+C549 a1 CLA0/P1/in2_inv 0.20fF
+C550 vn CLA1/P0/in1_inv 0.45fF
+C551 CLA0/C2/C2 c4 0.11fF
+C552 CLA1/C1/C1 s4 0.11fF
+C553 CLA0/S3/outinv CLA0/C3/C3 0.20fF
+C554 s7 b6 0.22fF
+C555 s2 b6 0.11fF
+C556 vn CLA0/C4/a_52_0# 0.57fF
+C557 s1 b7 0.11fF
+C558 CLA1/S2/in1_inv s6 0.16fF
+C559 CLA1/C3/a_30_64# CLA1/C3/a_58_64# 0.25fF
+C560 vn CLA0/C4/G0 1.76fF
+C561 s1 CLA0/C4/P3 0.21fF
+C562 a1 CLA0/P1/outinv 0.28fF
+C563 vp b0 2.42fF
+C564 CLA1/C4/G0 CLA1/C4/a_88_0# 0.01fF
+C565 CLA1/S1/in2_inv CLA1/C4/P1 0.20fF
+C566 s2 a6 0.11fF
+C567 s7 a6 0.22fF
+C568 CLA1/C4/P2 CLA1/C4/P1 0.32fF
+C569 CLA1/C4/P0 CLA1/C1/C1 0.11fF
+C570 CLA0/C4/P2 CLA0/S2/in1_inv 0.59fF
+C571 CLA1/C4/G0 CLA1/C4/P2 0.32fF
+C572 vn CLA1/C3/a_n8_0# 0.30fF
+C573 CLA0/P0/in2_inv vn 0.31fF
+C574 CLA1/C4/P2 CLA1/C4/a_n8_74# 0.09fF
+C575 CLA1/C2/a_n8_0# CLA1/C2/a_2_0# 0.11fF
+C576 CLA1/P0/in2_inv vp 1.32fF
+C577 a0 b0 1.01fF
+C578 CLA1/C4/P2 CLA1/C3/a_30_64# 0.07fF
+C579 vp CLA0/LOAD2/OUT 0.30fF
+C580 CLA1/C4/P0 CLA1/C3/D3 0.04fF
+C581 vn CLA1/C4/a_116_0# 0.05fF
+C582 s7 CLA1/c0 0.22fF
+C583 vp CLA0/S1/in2_inv 1.32fF
+C584 s3 b0 0.22fF
+C585 s2 b1 0.22fF
+C586 s0 b2 0.22fF
+C587 CLA0/C2/C2 CLA0/C4/P1 0.11fF
+C588 CLA0/P1/in1_inv CLA0/P1/in2_inv 0.20fF
+C589 CLA0/P0/outinv vn 0.19fF
+C590 CLA1/S2/in2_inv vp 1.32fF
+C591 s1 CLA0/C4/G0 0.53fF
+C592 CLA1/C1/a_10_50# CLA1/C4/G0 0.02fF
+C593 vn CLA0/S0/in1_inv 0.45fF
+C594 vp s7 3.12fF
+C595 CLA0/P1/in1_inv CLA0/P1/outinv 0.29fF
+C596 CLA0/C2/C2 vn 0.81fF
+C597 s2 vp 2.69fF
+C598 CLA1/P2/outinv CLA1/C4/P2 0.22fF
+C599 s0 a1 0.22fF
+C600 s2 a0 0.22fF
+C601 b4 mode 0.11fF
+C602 CLA1/P3/in1_inv CLA1/C4/P3 0.16fF
+C603 CLA0/P0/in1_inv b0 0.68fF
+C604 CLA0/S3/outinv CLA0/S3/in2_inv 0.63fF
+C605 CLA1/C4/P0 CLA1/P0/in2_inv 0.16fF
+C606 CLA0/C4/G1 CLA0/C1/C1 0.11fF
+C607 s7 s4 0.22fF
+C608 s2 s3 0.22fF
+C609 s0 CLA0/C4/P0 0.96fF
+C610 CLA0/C2/C2 CLA0/S2/in2_inv 0.74fF
+C611 s1 CLA0/C2/C2 0.11fF
+C612 c4 GATE/AND/B 0.16fF
+C613 CLA0/C3/C3 CLA0/C1/C1 0.11fF
+C614 b6 mode 0.11fF
+C615 a5 a4 0.22fF
+C616 CLA1/C4/P0 s7 0.63fF
+C617 CLA0/S2/outinv CLA0/C2/C2 0.20fF
+C618 a6 mode 0.11fF
+C619 CLA0/C4/G3 CLA0/C1/C1 0.11fF
+C620 b2 c0 0.22fF
+C621 CLA0/C4/P2 CLA0/C1/C1 0.21fF
+C622 CLA0/S0/outinv s0 0.22fF
+C623 c0 CLA0/C3/a_n8_64# 0.11fF
+C624 CLA1/c0 mode 0.22fF
+C625 CLA0/S0/in2_inv s0 0.16fF
+C626 CLA1/C4/P3 s5 0.21fF
+C627 a1 c0 0.22fF
+C628 vp mode 0.69fF
+C629 vn GATE/AND/B 0.65fF
+C630 b4 s6 0.22fF
+C631 CLA1/C4/P3 CLA1/C4/G2 0.11fF
+C632 CLA0/C4/G1 CLA0/G1/nand 0.05fF
+C633 CLA0/C4/P0 c0 1.26fF
+C634 CLA0/C4/G2 CLA0/C3/D3 0.17fF
+C635 CLA1/C4/P3 CLA1/C4/G1 0.21fF
+C636 CLA1/S0/outinv CLA1/S0/in2_inv 0.63fF
+C637 CLA0/C4/G1 CLA0/C2/a_30_54# 0.03fF
+C638 s3 mode 0.11fF
+C639 CLA0/C4/P3 CLA0/C4/G2 0.11fF
+C640 s6 b6 0.22fF
+C641 s5 CLA1/C1/C1 0.37fF
+C642 CLA0/S1/outinv CLA0/C1/C1 0.20fF
+C643 s6 a6 0.22fF
+C644 CLA1/C4/G2 CLA1/C1/C1 0.11fF
+C645 b6 CLA1/G2/nand 0.20fF
+C646 CLA0/S0/outinv c0 0.20fF
+C647 a7 CLA1/P3/outinv 0.28fF
+C648 CLA1/C4/G1 CLA1/C1/C1 0.11fF
+C649 CLA1/C4/G2 CLA1/C3/D3 0.17fF
+C650 CLA1/G2/nand a6 0.27fF
+C651 CLA0/C4/G0 CLA0/C4/G2 0.32fF
+C652 CLA0/C4/D4 CLA0/C4/a_2_74# 0.03fF
+C653 s0 a4 0.11fF
+C654 CLA1/P1/outinv CLA1/C4/P1 0.22fF
+C655 CLA0/S0/in2_inv c0 0.74fF
+C656 CLA1/c0 s6 0.22fF
+C657 b2 a6 0.11fF
+C658 b7 c8 0.22fF
+C659 a5 a7 0.22fF
+C660 b6 CLA1/C4/P1 0.11fF
+C661 CLA1/C4/G1 CLA1/C3/D3 0.17fF
+C662 vn CLA1/C4/P3 2.02fF
+C663 CLA0/C4/D4 CLA0/C4/a_n8_0# 0.10fF
+C664 vp CLA1/S3/in1_inv 0.97fF
+C665 CLA0/C4/G0 CLA0/G0/nand 0.05fF
+C666 CLA1/C4/G0 b6 0.11fF
+C667 CLA0/C4/G0 CLA0/C3/D3 0.07fF
+C668 CLA0/C4/G3 CLA0/C4/a_2_74# 0.11fF
+C669 CLA0/C4/P1 CLA0/C2/D2 0.15fF
+C670 a3 CLA0/G3/nand 0.27fF
+C671 vp CLA1/P3/in2_inv 1.32fF
+C672 a6 CLA1/C4/P1 0.11fF
+C673 vp s6 2.91fF
+C674 vn CLA1/G3/nand 0.42fF
+C675 CLA0/C4/G0 CLA0/C4/P3 0.21fF
+C676 CLA0/C4/G3 CLA0/G3/nand 0.05fF
+C677 b1 b2 0.22fF
+C678 b0 b3 0.22fF
+C679 CLA1/C4/G0 a6 0.11fF
+C680 a2 CLA0/P2/in2_inv 0.20fF
+C681 b0 c4 0.22fF
+C682 CLA0/C4/G3 CLA0/C4/a_n8_0# 0.01fF
+C683 CLA1/C2/C2 CLA1/C3/C3 0.11fF
+C684 CLA0/C4/P0 CLA0/C2/a_n8_54# 0.10fF
+C685 vn CLA0/C2/D2 0.42fF
+C686 vp CLA1/G2/nand 0.25fF
+C687 CLA1/c0 CLA1/C4/P1 0.42fF
+C688 CLA1/C4/G3 CLA1/C4/D4 0.07fF
+C689 vn CLA0/LOAD1/OUT 0.15fF
+C690 CLA0/C4/P1 CLA0/C3/a_30_64# 0.09fF
+C691 CLA0/C2/C2 CLA0/C4/G2 0.11fF
+C692 a2 CLA0/P2/outinv 0.28fF
+C693 vp b2 2.90fF
+C694 CLA1/C4/G3 CLA1/C3/C3 0.11fF
+C695 CLA1/C4/G1 CLA1/C4/a_52_0# 0.01fF
+C696 vn CLA1/S3/outinv 0.19fF
+C697 vp CLA0/C3/a_n8_64# 0.17fF
+C698 CLA1/c0 CLA1/C4/G0 0.53fF
+C699 vn CLA1/C1/C1 0.60fF
+C700 s6 s4 0.22fF
+C701 CLA1/P2/outinv b6 0.20fF
+C702 s7 s5 0.22fF
+C703 CLA1/S2/outinv CLA1/C4/P2 0.28fF
+C704 CLA1/C4/D4 CLA1/C4/a_66_74# 0.94fF
+C705 vp CLA0/C4/a_66_74# 0.21fF
+C706 b5 s7 0.22fF
+C707 s2 b5 0.11fF
+C708 vn CLA0/P2/in2_inv 0.31fF
+C709 a0 b2 0.22fF
+C710 vp CLA1/LOAD1/OUT 0.30fF
+C711 b0 a2 0.43fF
+C712 vn CLA0/C3/a_30_64# 0.07fF
+C713 a1 b1 1.01fF
+C714 CLA1/C3/D3 CLA1/C3/a_44_0# 0.14fF
+C715 vn CLA1/C3/D3 0.40fF
+C716 vn CLA1/S3/in2_inv 0.31fF
+C717 vp CLA1/C4/P1 1.74fF
+C718 CLA1/c0 GATE/AND/nand 0.05fF
+C719 CLA1/c0 CLA1/C4/a_102_74# 0.11fF
+C720 CLA1/P2/outinv a6 0.28fF
+C721 s7 CLA1/C4/G2 0.32fF
+C722 CLA1/C4/a_n8_74# CLA1/C4/a_2_74# 0.25fF
+C723 vp CLA1/C4/G0 1.34fF
+C724 CLA1/C4/P0 s6 0.63fF
+C725 vp CLA1/C4/a_n8_74# 0.34fF
+C726 CLA1/P0/in2_inv CLA1/P0/outinv 0.63fF
+C727 s2 b3 0.22fF
+C728 s3 b2 0.22fF
+C729 s0 CLA0/C4/G1 0.42fF
+C730 CLA0/C2/C2 CLA0/C4/P3 0.21fF
+C731 CLA0/C4/P0 b1 0.11fF
+C732 CLA0/P2/in1_inv CLA0/P2/in2_inv 0.20fF
+C733 vn CLA0/P2/outinv 0.19fF
+C734 s7 c4 0.22fF
+C735 a7 CLA1/C4/P2 0.11fF
+C736 vp CLA1/C3/a_30_64# 0.33fF
+C737 s2 c4 0.32fF
+C738 a1 vp 1.15fF
+C739 a4 c0 0.11fF
+C740 s1 CLA0/LOAD1/OUT 0.06fF
+C741 CLA0/C1/D1 CLA0/C1/C1 0.05fF
+C742 s7 CLA1/C4/G1 0.42fF
+C743 CLA1/C4/P2 CLA1/C2/C2 0.74fF
+C744 CLA1/S2/in1_inv CLA1/S2/outinv 0.29fF
+C745 vp GATE/AND/nand 0.25fF
+C746 vp CLA1/C4/a_102_74# 0.20fF
+C747 CLA0/P2/in1_inv CLA0/P2/outinv 0.29fF
+C748 b0 vn 1.05fF
+C749 vp CLA0/C4/P0 1.83fF
+C750 CLA1/C4/P1 s4 0.42fF
+C751 a0 a1 0.22fF
+C752 CLA1/C4/G3 CLA1/C4/P2 0.21fF
+C753 s0 CLA0/C3/C3 0.11fF
+C754 CLA1/C4/G0 s4 0.53fF
+C755 vn CLA1/C4/a_52_0# 0.57fF
+C756 CLA0/C4/P1 CLA0/S1/in2_inv 0.20fF
+C757 s3 a1 0.22fF
+C758 s2 a2 0.22fF
+C759 s0 a3 0.22fF
+C760 CLA1/P2/outinv vp 1.07fF
+C761 CLA1/P0/in2_inv vn 0.31fF
+C762 CLA0/C2/C2 CLA0/C4/G0 0.11fF
+C763 CLA0/P1/in1_inv b1 0.68fF
+C764 CLA0/P0/outinv CLA0/P0/in2_inv 0.63fF
+C765 a0 CLA0/C4/P0 0.44fF
+C766 vn CLA0/LOAD2/OUT 0.15fF
+C767 CLA1/C4/P0 CLA1/C4/P1 0.42fF
+C768 CLA1/S2/in1_inv CLA1/C2/C2 0.68fF
+C769 s0 CLA0/C4/G3 0.21fF
+C770 s7 CLA1/LOAD3/OUT 0.06fF
+C771 s0 a7 0.11fF
+C772 CLA1/C4/P0 CLA1/C4/G0 0.53fF
+C773 s3 CLA0/C4/P0 0.63fF
+C774 s2 CLA0/C4/P1 0.53fF
+C775 s0 CLA0/C4/P2 0.32fF
+C776 vn CLA0/S1/in2_inv 0.31fF
+C777 CLA1/S2/in2_inv vn 0.31fF
+C778 CLA0/P1/in1_inv vp 0.97fF
+C779 s1 b0 0.22fF
+C780 CLA0/S0/outinv vp 1.07fF
+C781 CLA1/C4/P0 CLA1/C4/a_102_74# 0.13fF
+C782 vp CLA1/C2/a_30_54# 0.17fF
+C783 vn s7 2.75fF
+C784 s2 vn 2.32fF
+C785 a4 b4 1.01fF
+C786 CLA0/S0/in2_inv vp 1.32fF
+C787 CLA0/P0/in1_inv CLA0/C4/P0 0.16fF
+C788 b5 mode 0.11fF
+C789 CLA0/C4/G1 c0 0.42fF
+C790 CLA0/S1/outinv CLA0/S1/in1_inv 0.29fF
+C791 s1 CLA0/S1/in2_inv 0.16fF
+C792 CLA1/P3/in2_inv CLA1/P3/in1_inv 0.20fF
+C793 CLA0/C3/C3 CLA0/S3/in1_inv 0.68fF
+C794 a4 b6 0.22fF
+C795 CLA0/S2/in2_inv s2 0.16fF
+C796 s1 s2 0.22fF
+C797 c0 CLA0/C4/D4 0.29fF
+C798 c4 mode 0.38fF
+C799 c0 CLA0/C3/C3 0.11fF
+C800 a4 a6 0.22fF
+C801 CLA0/S2/outinv s2 0.22fF
+C802 a3 c0 0.22fF
+C803 CLA0/C4/G3 c0 0.21fF
+C804 a4 CLA1/c0 0.33fF
+C805 c0 a7 0.11fF
+C806 CLA0/C4/P2 c0 0.32fF
+C807 b1 a4 0.11fF
+C808 CLA1/C4/P1 CLA1/C2/D2 0.15fF
+C809 CLA1/C4/G0 CLA1/C2/D2 0.07fF
+C810 c0 CLA0/C4/a_88_0# 0.01fF
+C811 CLA0/C4/G0 CLA0/C1/a_10_50# 0.02fF
+C812 vp a4 1.16fF
+C813 b2 CLA0/G2/nand 0.20fF
+C814 vn mode 0.35fF
+C815 CLA0/S3/in2_inv CLA0/S3/in1_inv 0.20fF
+C816 s5 s6 0.22fF
+C817 CLA1/C4/P3 b7 0.27fF
+C818 b5 s6 0.22fF
+C819 CLA1/C2/a_n8_54# CLA1/c0 0.10fF
+C820 a4 s4 0.22fF
+C821 CLA0/C1/C1 CLA0/S1/in1_inv 0.68fF
+C822 s3 a4 0.11fF
+C823 CLA0/S3/outinv CLA0/S3/in1_inv 0.29fF
+C824 CLA1/C4/G2 s6 0.32fF
+C825 CLA1/G3/nand b7 0.20fF
+C826 c4 s6 0.22fF
+C827 a7 b4 0.43fF
+C828 CLA1/C4/P3 c8 0.21fF
+C829 CLA0/C4/G2 CLA0/C4/a_n8_74# 0.12fF
+C830 vp CLA1/C2/a_n8_54# 0.15fF
+C831 CLA0/C4/G2 CLA0/C3/a_30_64# 0.07fF
+C832 s6 CLA1/C4/G1 0.42fF
+C833 CLA1/C4/G2 CLA1/G2/nand 0.05fF
+C834 CLA1/C4/P0 a4 0.44fF
+C835 s1 mode 0.11fF
+C836 CLA1/c0 CLA1/S0/outinv 0.20fF
+C837 s5 CLA1/LOAD1/OUT 0.06fF
+C838 CLA0/C2/a_n8_0# CLA0/C2/a_2_0# 0.11fF
+C839 CLA1/C2/a_30_54# CLA1/C2/D2 0.59fF
+C840 CLA0/C4/G1 CLA0/C3/a_44_0# 0.01fF
+C841 b2 c4 0.22fF
+C842 b2 b3 0.22fF
+C843 s5 CLA1/C4/P1 0.86fF
+C844 s0 CLA0/C1/C1 0.11fF
+C845 a3 CLA0/P3/in2_inv 0.20fF
+C846 b5 CLA1/C4/P1 0.27fF
+C847 a7 b6 0.43fF
+C848 CLA1/C4/G0 s5 0.53fF
+C849 CLA1/S1/outinv CLA1/C1/C1 0.20fF
+C850 CLA0/C3/D3 CLA0/C3/a_30_64# 0.27fF
+C851 b5 CLA1/C4/G0 0.11fF
+C852 CLA1/C4/G2 CLA1/C4/P1 0.32fF
+C853 CLA0/C4/P3 CLA0/C4/a_n8_74# 0.07fF
+C854 vp CLA1/S0/outinv 1.07fF
+C855 vp CLA0/C4/G1 2.12fF
+C856 a3 CLA0/P3/outinv 0.28fF
+C857 a7 a6 0.22fF
+C858 CLA1/C4/G0 CLA1/C4/G2 0.32fF
+C859 CLA1/C1/C1 c8 0.11fF
+C860 CLA1/C4/G2 CLA1/C4/a_n8_74# 0.12fF
+C861 CLA1/P1/in1_inv CLA1/C4/P1 0.16fF
+C862 CLA0/C4/G0 CLA0/C2/D2 0.07fF
+C863 CLA1/C4/G1 CLA1/C4/P1 0.42fF
+C864 CLA1/C4/G2 CLA1/C3/a_30_64# 0.07fF
+C865 vn CLA1/S3/in1_inv 0.45fF
+C866 a1 b3 0.22fF
+C867 b1 a3 0.43fF
+C868 b0 CLA0/G0/nand 0.20fF
+C869 a2 b2 1.01fF
+C870 a1 c4 0.22fF
+C871 CLA1/C4/G0 CLA1/C4/G1 0.42fF
+C872 CLA1/C4/P0 CLA1/C2/a_n8_54# 0.10fF
+C873 vp CLA0/C4/D4 0.39fF
+C874 CLA1/C4/G1 CLA1/C4/a_n8_74# 0.04fF
+C875 vp CLA0/C3/C3 1.96fF
+C876 vn CLA1/P3/in2_inv 0.31fF
+C877 vp CLA1/S2/outinv 1.07fF
+C878 a7 CLA1/c0 0.33fF
+C879 CLA1/C4/G1 CLA1/C3/a_30_64# 0.11fF
+C880 CLA1/G0/nand CLA1/C4/G0 0.05fF
+C881 vn s6 2.54fF
+C882 CLA1/S0/outinv s4 0.22fF
+C883 c4 GATE/AND/nand 0.27fF
+C884 b1 a7 0.11fF
+C885 CLA0/C4/P2 CLA0/C3/a_44_0# 0.01fF
+C886 CLA1/c0 CLA1/C2/C2 0.11fF
+C887 CLA0/C4/P1 b2 0.11fF
+C888 s3 CLA0/C4/G1 0.42fF
+C889 CLA0/C4/P0 b3 0.11fF
+C890 CLA0/C3/a_n8_0# CLA0/C3/a_2_0# 0.11fF
+C891 CLA0/P3/in1_inv CLA0/P3/in2_inv 0.20fF
+C892 CLA0/C4/P0 c4 0.53fF
+C893 CLA0/C4/G0 CLA0/C3/a_30_64# 0.04fF
+C894 vp a3 1.57fF
+C895 vn CLA0/C2/a_2_0# 0.03fF
+C896 CLA0/C4/P0 CLA0/C2/a_n8_0# 0.01fF
+C897 vn CLA1/G2/nand 0.42fF
+C898 vp CLA0/C4/G3 1.16fF
+C899 CLA1/C4/G3 CLA1/c0 0.21fF
+C900 CLA0/C4/G0 CLA0/C4/a_102_74# 0.05fF
+C901 CLA0/C4/P1 CLA0/C4/a_66_74# 0.10fF
+C902 CLA1/c0 CLA1/C3/a_n8_64# 0.11fF
+C903 vp a7 1.79fF
+C904 CLA1/C4/P0 CLA1/S0/outinv 0.28fF
+C905 s2 CLA0/C4/G2 0.32fF
+C906 CLA0/P3/in1_inv CLA0/P3/outinv 0.29fF
+C907 vn b2 1.47fF
+C908 vp CLA0/C4/P2 1.47fF
+C909 vp CLA0/C3/a_58_64# 0.51fF
+C910 a1 a2 0.22fF
+C911 a0 a3 0.22fF
+C912 s3 CLA0/C3/C3 0.37fF
+C913 vp CLA1/C2/C2 2.30fF
+C914 CLA0/C2/C2 CLA0/C2/D2 0.05fF
+C915 CLA1/C4/G3 CLA1/C4/a_2_74# 0.11fF
+C916 CLA1/C4/D4 CLA1/C4/a_88_0# 0.34fF
+C917 vn CLA0/C4/a_66_74# 0.17fF
+C918 s3 a3 0.22fF
+C919 vn CLA1/LOAD1/OUT 0.15fF
+C920 vp CLA1/C4/G3 1.16fF
+C921 CLA1/S1/in2_inv CLA1/S1/in1_inv 0.20fF
+C922 CLA0/C4/P0 a2 0.11fF
+C923 CLA0/C4/P0 CLA0/C3/a_n8_0# 0.01fF
+C924 vn CLA0/C3/a_2_0# 0.05fF
+C925 CLA0/P2/in1_inv b2 0.68fF
+C926 CLA0/P1/outinv CLA0/P1/in2_inv 0.63fF
+C927 a1 CLA0/C4/P1 0.44fF
+C928 vp CLA1/C3/a_n8_64# 0.17fF
+C929 CLA1/P2/outinv CLA1/P2/in1_inv 0.29fF
+C930 vn CLA1/C4/P1 3.10fF
+C931 c0 CLA0/C1/C1 0.11fF
+C932 CLA1/C4/P2 CLA1/C4/D4 0.25fF
+C933 CLA1/P0/in2_inv CLA1/P0/in1_inv 0.20fF
+C934 s2 b7 0.11fF
+C935 s7 b7 0.22fF
+C936 CLA1/C4/P2 CLA1/C3/C3 0.11fF
+C937 s3 CLA0/C4/G3 0.21fF
+C938 CLA1/C4/G3 CLA1/C4/a_n8_0# 0.01fF
+C939 vn CLA1/C4/G0 1.76fF
+C940 s3 a7 0.11fF
+C941 a7 s4 0.22fF
+C942 vp CLA1/C4/a_66_74# 0.21fF
+C943 s3 CLA0/C4/P2 0.42fF
+C944 s2 CLA0/C4/P3 0.21fF
+C945 CLA0/C4/P0 CLA0/C4/P1 0.42fF
+C946 vn CLA1/C3/a_30_64# 0.07fF
+C947 CLA1/C2/C2 s4 0.11fF
+C948 c0 CLA0/C1/D1 0.22fF
+C949 vp CLA0/P3/in1_inv 0.97fF
+C950 a1 vn 2.34fF
+C951 b0 CLA0/P0/in2_inv 0.74fF
+C952 s1 b2 0.22fF
+C953 CLA1/C2/a_30_54# CLA1/C4/G1 0.03fF
+C954 vn GATE/AND/nand 0.42fF
+C955 s0 a5 0.11fF
+C956 CLA1/C4/G3 s4 0.21fF
+C957 vn CLA0/C4/P0 2.78fF
+C958 s7 c8 0.32fF
+C959 CLA1/C4/P0 a7 0.11fF
+C960 CLA0/P0/outinv b0 0.20fF
+C961 CLA0/S3/in2_inv vp 1.32fF
+C962 CLA1/C4/P2 CLA1/C3/a_58_64# 0.01fF
+C963 CLA1/C1/a_10_50# CLA1/C1/D1 0.05fF
+C964 CLA1/C4/P0 CLA1/C2/C2 0.11fF
+C965 CLA1/C2/a_n8_0# CLA1/c0 0.01fF
+C966 vp CLA0/S2/in1_inv 0.97fF
+C967 CLA1/P2/outinv vn 0.19fF
+C968 s2 CLA0/C4/G0 0.53fF
+C969 CLA0/P1/in1_inv CLA0/C4/P1 0.16fF
+C970 CLA1/C4/P0 CLA1/C4/G3 0.21fF
+C971 CLA0/S3/outinv vp 1.07fF
+C972 CLA1/C4/P0 CLA1/C3/a_n8_64# 0.11fF
+C973 CLA1/C2/a_n8_54# CLA1/C2/D2 0.25fF
+C974 s1 a1 0.22fF
+C975 CLA0/S1/outinv vp 1.07fF
+C976 CLA0/P1/in1_inv vn 0.45fF
+C977 CLA0/S3/in2_inv s3 0.16fF
+C978 s1 CLA0/C4/P0 0.63fF
+C979 CLA0/S0/outinv vn 0.19fF
+C980 vn CLA1/C2/a_30_54# 0.12fF
+C981 a4 s5 0.22fF
+C982 CLA0/S3/outinv s3 0.22fF
+C983 CLA0/S0/in2_inv vn 0.31fF
+C984 b5 a4 0.22fF
+C985 CLA1/S2/in1_inv CLA1/C4/P2 0.59fF
+C986 CLA0/C2/C2 s2 0.37fF
+C987 b3 a4 0.11fF
+C988 vp CLA1/LOAD2/OUT 0.30fF
+C989 a4 c4 0.22fF
+C990 b7 mode 0.11fF
+C991 a5 c0 0.11fF
+C992 a4 CLA1/G0/nand 0.27fF
+C993 CLA1/C4/P0 CLA1/C2/a_n8_0# 0.01fF
+C994 CLA1/P3/in1_inv a7 0.59fF
+C995 a4 CLA1/P0/outinv 0.28fF
+C996 CLA1/C2/C2 CLA1/C2/D2 0.05fF
+C997 vp CLA0/C1/C1 1.70fF
+C998 vn a4 2.33fF
+C999 vp CLA0/C1/D1 0.09fF
+C1000 a5 b4 0.43fF
+C1001 b3 CLA0/C4/G1 0.11fF
+C1002 s3 CLA0/C1/C1 0.21fF
+C1003 CLA0/C4/G1 c4 0.42fF
+C1004 CLA1/S3/outinv CLA1/C4/P3 0.28fF
+C1005 CLA1/C4/P3 CLA1/C1/C1 0.21fF
+C1006 a5 CLA1/P1/outinv 0.28fF
+C1007 CLA1/P2/outinv CLA1/P2/in2_inv 0.63fF
+C1008 CLA1/P3/in2_inv b7 0.74fF
+C1009 s6 b7 0.22fF
+C1010 CLA1/C4/P3 CLA1/S3/in2_inv 0.20fF
+C1011 CLA0/C4/D4 c4 0.05fF
+C1012 s1 a4 0.11fF
+C1013 CLA0/C3/C3 c4 0.11fF
+C1014 a5 b6 0.22fF
+C1015 a7 s5 0.22fF
+C1016 b5 a7 0.43fF
+C1017 s5 CLA1/C2/C2 0.11fF
+C1018 CLA1/S0/outinv CLA1/S0/in1_inv 0.29fF
+C1019 a2 CLA0/C4/G1 0.11fF
+C1020 a3 b3 1.01fF
+C1021 a3 c4 0.22fF
+C1022 a5 a6 0.22fF
+C1023 a7 CLA1/C4/G2 0.11fF
+C1024 CLA0/C3/D3 CLA0/C3/a_n8_64# 0.25fF
+C1025 s6 c8 0.32fF
+C1026 CLA0/C4/G3 c4 0.21fF
+C1027 b3 a7 0.11fF
+C1028 CLA1/C4/G3 s5 0.21fF
+C1029 c4 a7 0.22fF
+C1030 CLA1/C4/G2 CLA1/C2/C2 0.11fF
+C1031 CLA0/C4/P2 b3 0.11fF
+C1032 CLA0/C4/P1 CLA0/C4/G1 0.42fF
+C1033 vp CLA0/LOAD3/OUT 0.30fF
+C1034 b1 CLA0/G1/nand 0.20fF
+C1035 s0 c0 0.38fF
+C1036 CLA0/C4/P2 c4 0.32fF
+C1037 a7 CLA1/C4/G1 0.11fF
+C1038 CLA1/c0 CLA1/S0/in2_inv 0.74fF
+C1039 CLA1/C4/G3 CLA1/C4/G2 0.11fF
+C1040 CLA1/S3/outinv CLA1/S3/in2_inv 0.63fF
+C1041 a5 CLA1/c0 0.33fF
+C1042 b7 CLA1/C4/P1 0.11fF
+C1043 CLA1/C4/G1 CLA1/C2/C2 0.11fF
+C1044 vp CLA1/P3/outinv 1.07fF
+C1045 vn CLA1/S0/outinv 0.19fF
+C1046 b1 a5 0.11fF
+C1047 CLA0/C4/P0 CLA0/C4/G2 0.32fF
+C1048 vp CLA0/G1/nand 0.25fF
+C1049 vn CLA0/C4/G1 2.98fF
+C1050 a2 a3 0.22fF
+C1051 CLA0/C4/P1 CLA0/C4/D4 0.26fF
+C1052 CLA1/C4/G0 b7 0.11fF
+C1053 CLA1/S1/outinv CLA1/C4/P1 0.28fF
+C1054 CLA0/C4/P1 CLA0/C3/C3 0.11fF
+C1055 CLA1/C4/G3 CLA1/C4/G1 0.21fF
+C1056 vp CLA0/C2/a_30_54# 0.17fF
+C1057 vp CLA1/S0/in2_inv 1.32fF
+C1058 CLA1/c0 CLA1/C4/D4 0.29fF
+C1059 s3 CLA0/LOAD3/OUT 0.06fF
+C1060 CLA1/c0 CLA1/C3/C3 0.11fF
+C1061 vp a5 1.37fF
+C1062 CLA0/C4/P1 a3 0.11fF
+C1063 CLA0/C4/G0 b2 0.11fF
+C1064 CLA0/P3/in1_inv b3 0.68fF
+C1065 CLA0/P2/outinv CLA0/P2/in2_inv 0.63fF
+C1066 a2 CLA0/C4/P2 0.44fF
+C1067 CLA1/c0 CLA1/C1/D1 0.22fF
+C1068 CLA1/P1/in2_inv CLA1/C4/P1 0.16fF
+C1069 CLA0/C4/G0 CLA0/C3/a_n8_64# 0.03fF
+C1070 vn CLA0/C4/D4 0.46fF
+C1071 CLA1/C4/P1 c8 0.42fF
+C1072 CLA1/C4/G1 CLA1/C4/a_66_74# 0.05fF
+C1073 CLA0/C4/P0 CLA0/C3/D3 0.04fF
+C1074 vn CLA0/C3/C3 0.81fF
+C1075 vn CLA1/S2/outinv 0.19fF
+C1076 CLA0/C4/P1 CLA0/C4/G3 0.21fF
+C1077 CLA1/C4/G0 c8 0.53fF
+C1078 CLA0/C4/G0 CLA0/C4/a_66_74# 0.04fF
+C1079 CLA1/C4/D4 CLA1/C4/a_2_74# 0.03fF
+C1080 s7 CLA1/C4/P3 0.65fF
+C1081 CLA0/C4/P1 CLA0/C4/P2 0.32fF
+C1082 CLA0/C4/P0 CLA0/C4/P3 0.21fF
+C1083 vn CLA1/C2/a_2_0# 0.03fF
+C1084 CLA1/C4/P2 b6 0.27fF
+C1085 vp CLA1/S1/in1_inv 0.97fF
+C1086 vp CLA0/C4/a_2_74# 1.36fF
+C1087 vn a3 2.79fF
+C1088 b1 CLA0/P1/in2_inv 0.74fF
+C1089 vp CLA1/C4/D4 0.39fF
+C1090 s1 CLA0/C4/G1 0.42fF
+C1091 vp CLA1/C1/D1 0.09fF
+C1092 vp CLA1/C3/C3 1.96fF
+C1093 CLA0/C4/a_88_0# CLA0/C4/a_116_0# 0.11fF
+C1094 CLA1/S0/in2_inv s4 0.16fF
+C1095 vp CLA0/G3/nand 0.25fF
+C1096 vn CLA0/C4/G3 0.88fF
+C1097 CLA1/C4/D4 CLA1/C4/a_n8_0# 0.10fF
+C1098 vn a7 3.01fF
+C1099 CLA1/C4/P2 a6 0.44fF
+C1100 s3 a5 0.11fF
+C1101 a5 s4 0.22fF
+C1102 vn CLA0/C4/P2 2.35fF
+C1103 s0 b4 0.11fF
+C1104 vn CLA0/C3/a_58_64# 0.07fF
+C1105 a1 CLA0/C4/G0 0.11fF
+C1106 CLA0/P1/outinv b1 0.20fF
+C1107 vp CLA0/P1/in2_inv 1.32fF
+C1108 vn CLA1/C2/C2 0.81fF
+C1109 GATE/AND/B mode 0.12fF
+C1110 CLA1/c0 CLA1/C4/a_88_0# 0.01fF
+C1111 s1 CLA0/C3/C3 0.11fF
+C1112 CLA1/C4/G0 CLA1/C3/a_n8_0# 0.01fF
+C1113 vn CLA0/C4/a_88_0# 0.30fF
+C1114 CLA1/C4/P0 CLA1/S0/in2_inv 0.20fF
+C1115 vn CLA1/C4/G3 0.88fF
+C1116 CLA0/C4/P0 CLA0/C4/G0 0.53fF
+C1117 CLA0/P2/in1_inv CLA0/C4/P2 0.16fF
+C1118 CLA1/c0 CLA1/C4/P2 0.32fF
+C1119 vp CLA1/C3/a_58_64# 0.51fF
+C1120 CLA1/C3/C3 s4 0.11fF
+C1121 CLA1/C4/P0 a5 0.11fF
+C1122 s7 CLA1/S3/outinv 0.22fF
+C1123 vp CLA0/P1/outinv 1.07fF
+C1124 s1 a3 0.22fF
+C1125 s7 CLA1/C1/C1 0.21fF
+C1126 s0 b6 0.11fF
+C1127 vn CLA1/C4/a_66_74# 0.17fF
+C1128 s1 CLA0/C4/G3 0.21fF
+C1129 vn CLA1/C3/a_2_0# 0.05fF
+C1130 s1 a7 0.11fF
+C1131 CLA0/P3/in1_inv vn 0.45fF
+C1132 CLA0/P0/in2_inv CLA0/C4/P0 0.16fF
+C1133 CLA0/S2/in2_inv CLA0/C4/P2 0.20fF
+C1134 CLA1/S1/in2_inv vp 1.32fF
+C1135 s1 CLA0/C4/P2 0.32fF
+C1136 CLA1/C4/P0 CLA1/C4/D4 0.21fF
+C1137 s7 CLA1/S3/in2_inv 0.16fF
+C1138 s0 CLA0/LOAD0/OUT 0.06fF
+C1139 vp CLA1/C4/P2 1.47fF
+C1140 s0 a6 0.11fF
+C1141 CLA1/C4/P0 CLA1/C3/C3 0.11fF
+C1142 CLA1/C4/P0 CLA1/C1/D1 0.26fF
+C1143 CLA1/C1/a_10_50# CLA1/c0 0.06fF
+C1144 vp CLA0/S1/in1_inv 0.97fF
+C1145 CLA0/P0/outinv CLA0/C4/P0 0.22fF
+C1146 CLA0/S3/in2_inv vn 0.31fF
+C1147 CLA0/S2/outinv CLA0/C4/P2 0.28fF
+C1148 CLA0/S1/outinv CLA0/C4/P1 0.28fF
+C1149 vn CLA0/S2/in1_inv 0.45fF
+C1150 CLA0/C4/P0 CLA0/S0/in1_inv 0.59fF
+C1151 s0 b1 0.22fF
+C1152 s2 b0 0.22fF
+C1153 vp CLA1/C1/a_10_50# 0.60fF
+C1154 CLA0/C2/C2 CLA0/C4/P0 0.11fF
+C1155 CLA0/S3/outinv vn 0.19fF
+C1156 CLA1/C4/P2 s4 0.32fF
+C1157 CLA1/S2/in1_inv vp 0.97fF
+C1158 CLA0/S1/outinv vn 0.19fF
+C1159 CLA1/C4/P0 CLA1/C4/a_88_0# 0.01fF
+C1160 c0 b4 0.11fF
+C1161 CLA1/C2/a_n8_0# vn 0.26fF
+C1162 s0 vp 2.27fF
+C1163 s2 CLA0/LOAD2/OUT 0.06fF
+C1164 CLA1/C4/P0 CLA1/C4/P2 0.32fF
+C1165 CLA1/P3/in1_inv CLA1/P3/outinv 0.29fF
+C1166 CLA0/S2/in2_inv CLA0/S2/in1_inv 0.20fF
+C1167 CLA0/S0/outinv CLA0/S0/in1_inv 0.29fF
+C1168 s0 a0 0.22fF
+C1169 c4 CLA0/C1/C1 0.11fF
+C1170 CLA0/S1/outinv s1 0.22fF
+C1171 CLA0/C2/a_n8_54# c0 0.10fF
+C1172 c0 b6 0.11fF
+C1173 a4 b7 0.22fF
+C1174 s0 s3 0.22fF
+C1175 CLA0/S2/outinv CLA0/S2/in1_inv 0.29fF
+C1176 CLA0/S0/in2_inv CLA0/S0/in1_inv 0.20fF
+C1177 vn CLA1/LOAD2/OUT 0.15fF
+C1178 CLA1/C4/P0 CLA1/C1/a_10_50# 0.05fF
+C1179 c0 a6 0.11fF
+C1180 a4 c8 0.22fF
+C1181 a4 CLA1/P0/in1_inv 0.59fF
+C1182 b1 c0 0.22fF
+C1183 CLA0/C4/P1 CLA0/C1/C1 0.74fF
+C1184 vp CLA0/S3/in1_inv 0.97fF
+C1185 GATE/AND/B GATE/AND/nand 0.20fF
+C1186 CLA1/S3/in1_inv CLA1/C4/P3 0.59fF
+C1187 CLA0/C4/G2 CLA0/C4/G1 0.32fF
+C1188 vp c0 3.39fF
+C1189 vn CLA0/C1/C1 0.60fF
+C1190 CLA1/P3/in2_inv CLA1/C4/P3 0.16fF
+C1191 b4 b6 0.22fF
+C1192 CLA1/C4/P3 s6 0.21fF
+C1193 vn CLA0/C1/D1 0.05fF
+C1194 CLA0/C4/P0 CLA0/C1/a_10_50# 0.05fF
+C1195 a0 c0 0.22fF
+C1196 s3 CLA0/S3/in1_inv 0.16fF
+C1197 CLA0/C4/G2 CLA0/C3/C3 0.11fF
+C1198 CLA0/C4/G1 CLA0/C3/D3 0.17fF
+C1199 b4 a6 0.43fF
+C1200 a5 s5 0.22fF
+C1201 s3 c0 0.22fF
+C1202 a5 b5 1.01fF
+C1203 CLA0/C4/P3 CLA0/C4/G1 0.21fF
+C1204 a3 CLA0/C4/G2 0.11fF
+C1205 CLA1/S3/in1_inv CLA1/S3/outinv 0.29fF
+C1206 s1 CLA0/C1/C1 0.37fF
+C1207 CLA0/C4/G2 CLA0/C4/G3 0.11fF
+C1208 CLA1/c0 b4 0.33fF
+C1209 CLA0/C3/D3 CLA0/C3/C3 0.05fF
+C1210 CLA1/S1/in1_inv s5 0.16fF
+C1211 s2 mode 0.11fF
+C1212 b3 a5 0.11fF
+C1213 CLA0/C4/P2 CLA0/C4/G2 0.32fF
+C1214 a5 c4 0.22fF
+C1215 CLA1/C4/P3 CLA1/C4/P1 0.21fF
+C1216 s6 CLA1/C1/C1 0.21fF
+C1217 s5 CLA1/C3/C3 0.11fF
+C1218 b6 a6 1.01fF
+C1219 CLA0/C4/P3 CLA0/C4/D4 0.25fF
+C1220 CLA0/C4/G2 CLA0/C3/a_58_64# 0.11fF
+C1221 a5 CLA1/P1/in1_inv 0.59fF
+C1222 CLA0/C4/P3 CLA0/C3/C3 0.74fF
+C1223 CLA1/S3/in1_inv CLA1/S3/in2_inv 0.20fF
+C1224 CLA1/C4/G0 CLA1/C4/P3 0.21fF
+C1225 CLA1/C4/P3 CLA1/C4/a_n8_74# 0.07fF
+C1226 CLA0/C4/G1 CLA0/C4/a_52_0# 0.01fF
+C1227 CLA1/C4/G2 CLA1/C3/C3 0.11fF
+C1228 vp b4 2.64fF
+C1229 CLA0/C4/G0 CLA0/C4/G1 0.42fF
+C1230 CLA0/P3/outinv CLA0/P3/in2_inv 0.63fF
+C1231 a3 CLA0/C4/P3 0.44fF
+C1232 CLA0/C4/P2 CLA0/C3/D3 0.25fF
+C1233 CLA0/C3/D3 CLA0/C3/a_58_64# 0.05fF
+C1234 CLA1/c0 b6 0.33fF
+C1235 a7 b7 1.01fF
+C1236 CLA0/C4/P3 CLA0/C4/G3 0.21fF
+C1237 b3 CLA0/G3/nand 0.20fF
+C1238 CLA1/C4/G1 CLA1/C4/D4 0.24fF
+C1239 CLA1/C4/G1 CLA1/C3/C3 0.11fF
+C1240 CLA1/S0/in2_inv CLA1/S0/in1_inv 0.20fF
+C1241 CLA0/C4/P2 CLA0/C4/P3 0.21fF
+C1242 vn CLA0/LOAD3/OUT 0.15fF
+C1243 vp CLA1/P1/outinv 1.07fF
+C1244 b2 CLA0/P2/in2_inv 0.74fF
+C1245 CLA0/C4/G0 CLA0/C4/D4 0.24fF
+C1246 CLA1/c0 a6 0.33fF
+C1247 CLA0/C4/G0 CLA0/C3/C3 0.11fF
+C1248 b1 a6 0.11fF
+C1249 CLA0/C4/P1 CLA0/C2/a_30_54# 0.08fF
+C1250 CLA1/C4/G2 CLA1/C3/a_58_64# 0.11fF
+C1251 vp CLA0/C2/a_n8_54# 0.15fF
+C1252 vn CLA1/P3/outinv 0.19fF
+C1253 vp b6 3.11fF
+C1254 CLA1/C1/C1 CLA1/C4/P1 0.74fF
+C1255 a7 c8 0.22fF
+C1256 s3 b4 0.11fF
+C1257 b4 s4 0.22fF
+C1258 CLA1/S1/in2_inv s5 0.16fF
+C1259 vn CLA0/G1/nand 0.42fF
+C1260 CLA1/C4/P2 s5 0.32fF
+C1261 CLA1/C4/G0 CLA1/C1/C1 0.11fF
+C1262 CLA0/C4/G0 a3 0.11fF
+C1263 vp CLA0/P3/in2_inv 1.32fF
+C1264 CLA0/P2/outinv b2 0.20fF
+C1265 CLA1/C2/C2 c8 0.11fF
+C1266 vp CLA0/LOAD0/OUT 0.30fF
+C1267 CLA1/C4/G1 CLA1/C3/a_58_64# 0.03fF
+C1268 CLA1/C4/P1 CLA1/C3/D3 0.09fF
+C1269 CLA0/C4/G0 CLA0/C4/G3 0.21fF
+C1270 CLA0/C4/P0 CLA0/C2/D2 0.03fF
+C1271 vn CLA0/C2/a_30_54# 0.12fF
+C1272 vp a6 1.57fF
+C1273 vn CLA1/S0/in2_inv 0.31fF
+C1274 vn a5 2.55fF
+C1275 CLA0/C4/G0 CLA0/C4/P2 0.32fF
+C1276 CLA0/P3/in1_inv CLA0/C4/P3 0.16fF
+C1277 CLA1/C4/G3 c8 0.21fF
+C1278 CLA1/C4/P2 CLA1/C4/G2 0.32fF
+C1279 CLA1/C4/G0 CLA1/C3/D3 0.07fF
+C1280 b0 b2 0.22fF
+C1281 CLA1/C4/P0 b4 0.27fF
+C1282 CLA0/C2/C2 CLA0/C4/G1 0.11fF
+C1283 vp CLA0/P3/outinv 1.07fF
+C1284 CLA1/C3/D3 CLA1/C3/a_30_64# 0.27fF
+C1285 b6 s4 0.22fF
+C1286 CLA1/LOAD3/OUT vn 0.25fF
+C1287 CLA1/LOAD2/OUT vn 0.25fF
+C1288 CLA1/LOAD1/OUT vn 0.25fF
+C1289 CLA1/C4/a_116_0# vn 0.00fF  
+C1290 CLA1/C4/a_88_0# vn 0.00fF  
+C1291 CLA1/C4/a_n8_0# vn 0.00fF  
+C1292 CLA1/C4/a_2_74# vn 0.00fF  
+C1293 CLA1/C4/a_n8_74# vn 0.00fF  
+C1294 c8 vn 0.20fF
+C1295 CLA1/C4/D4 vn 0.20fF
+C1296 CLA1/LOAD0/OUT vn 0.25fF
+C1297 CLA1/C3/a_58_64# vn 0.00fF  
+C1298 CLA1/C3/a_30_64# vn 0.00fF  
+C1299 CLA1/C3/a_n8_64# vn 0.00fF  
+C1300 CLA1/C3/C3 vn 0.51fF
+C1301 CLA1/C3/D3 vn 0.34fF
+C1302 CLA1/C1/D1 vn 0.34fF  
+C1303 CLA1/c0 vn 16.17fF
+C1304 CLA1/C2/a_30_54# vn 0.00fF  
+C1305 CLA1/C2/D2 vn 0.12fF  
+C1306 CLA1/C4/G3 vn 0.29fF
+C1307 CLA1/G3/nand vn 0.19fF
+C1308 CLA1/G2/nand vn 0.19fF
+C1309 CLA1/C4/G1 vn 0.35fF
+C1310 CLA1/G1/nand vn 0.19fF
+C1311 CLA1/C4/G0 vn 0.54fF
+C1312 CLA1/G0/nand vn 0.19fF
+C1313 CLA1/C4/P3 vn 0.41fF
+C1314 CLA1/P3/outinv vn 0.23fF
+C1315 CLA1/P3/in2_inv vn 0.25fF
+C1316 b7 vn 0.32fF
+C1317 CLA1/P3/in1_inv vn 0.75fF
+C1318 CLA1/C4/P2 vn 0.45fF
+C1319 CLA1/P2/outinv vn 0.23fF
+C1320 CLA1/P2/in2_inv vn 0.25fF
+C1321 b6 vn 0.32fF
+C1322 CLA1/P2/in1_inv vn 0.75fF
+C1323 a6 vn 0.34fF
+C1324 CLA1/P1/outinv vn 0.23fF
+C1325 CLA1/P1/in2_inv vn 0.25fF
+C1326 b5 vn 0.32fF
+C1327 CLA1/P1/in1_inv vn 0.75fF
+C1328 a5 vn 0.34fF
+C1329 CLA1/C4/P0 vn 0.60fF
+C1330 CLA1/P0/outinv vn 0.23fF
+C1331 CLA1/P0/in2_inv vn 0.25fF
+C1332 b4 vn 0.32fF
+C1333 CLA1/P0/in1_inv vn 0.75fF
+C1334 a4 vn 0.34fF
+C1335 s7 vn 0.39fF
+C1336 CLA1/S3/outinv vn 0.23fF
+C1337 CLA1/S3/in2_inv vn 0.25fF
+C1338 CLA1/S3/in1_inv vn 0.75fF
+C1339 s6 vn 0.39fF
+C1340 CLA1/S2/outinv vn 0.23fF
+C1341 CLA1/S2/in2_inv vn 0.25fF
+C1342 CLA1/C2/C2 vn 0.27fF
+C1343 CLA1/S2/in1_inv vn 0.75fF
+C1344 s4 vn 0.39fF
+C1345 CLA1/S0/outinv vn 0.23fF
+C1346 CLA1/S0/in2_inv vn 0.25fF
+C1347 CLA1/S0/in1_inv vn 0.75fF
+C1348 CLA1/S1/outinv vn 0.23fF
+C1349 CLA1/S1/in2_inv vn 0.25fF
+C1350 CLA1/C1/C1 vn 0.46fF
+C1351 CLA1/S1/in1_inv vn 0.75fF
+C1352 CLA0/LOAD3/OUT vn 0.25fF
+C1353 CLA0/LOAD2/OUT vn 0.25fF
+C1354 CLA0/LOAD1/OUT vn 0.25fF
+C1355 CLA0/C4/a_116_0# vn 0.00fF  
+C1356 CLA0/C4/a_88_0# vn 0.00fF  
+C1357 CLA0/C4/a_n8_0# vn 0.00fF  
+C1358 CLA0/C4/a_2_74# vn 0.00fF  
+C1359 CLA0/C4/a_n8_74# vn 0.00fF  
+C1360 c4 vn 0.44fF
+C1361 CLA0/C4/D4 vn 0.20fF
+C1362 CLA0/LOAD0/OUT vn 0.25fF
+C1363 CLA0/C3/a_58_64# vn 0.00fF  
+C1364 CLA0/C3/a_30_64# vn 0.00fF  
+C1365 CLA0/C3/a_n8_64# vn 0.00fF  
+C1366 CLA0/C3/C3 vn 0.51fF
+C1367 CLA0/C3/D3 vn 0.34fF
+C1368 CLA0/C1/D1 vn 0.34fF  
+C1369 CLA0/C2/a_30_54# vn 0.00fF  
+C1370 CLA0/C2/D2 vn 0.12fF  
+C1371 CLA0/C4/G3 vn 0.29fF
+C1372 CLA0/G3/nand vn 0.19fF
+C1373 CLA0/G2/nand vn 0.19fF
+C1374 CLA0/C4/G1 vn 0.35fF
+C1375 CLA0/G1/nand vn 0.19fF
+C1376 CLA0/C4/G0 vn 0.54fF
+C1377 CLA0/G0/nand vn 0.19fF
+C1378 CLA0/C4/P3 vn 0.41fF
+C1379 CLA0/P3/outinv vn 0.23fF
+C1380 CLA0/P3/in2_inv vn 0.25fF
+C1381 b3 vn 0.32fF
+C1382 CLA0/P3/in1_inv vn 0.75fF
+C1383 CLA0/C4/P2 vn 0.45fF
+C1384 CLA0/P2/outinv vn 0.23fF
+C1385 CLA0/P2/in2_inv vn 0.25fF
+C1386 b2 vn 0.32fF
+C1387 CLA0/P2/in1_inv vn 0.75fF
+C1388 CLA0/P1/outinv vn 0.23fF
+C1389 CLA0/P1/in2_inv vn 0.25fF
+C1390 CLA0/P1/in1_inv vn 0.75fF
+C1391 a1 vn 0.34fF
+C1393 vp vn 282.54fF
+C1394 CLA0/C4/P0 vn 0.60fF
+C1395 CLA0/P0/outinv vn 0.23fF
+C1396 CLA0/P0/in2_inv vn 0.25fF
+C1397 b0 vn 0.32fF
+C1398 CLA0/P0/in1_inv vn 0.75fF
+C1399 a0 vn 0.34fF
+C1400 s3 vn 0.39fF
+C1401 CLA0/S3/outinv vn 0.23fF
+C1402 CLA0/S3/in2_inv vn 0.25fF
+C1403 CLA0/S3/in1_inv vn 0.75fF
+C1404 s2 vn 0.39fF
+C1405 CLA0/S2/outinv vn 0.23fF
+C1406 CLA0/S2/in2_inv vn 0.25fF
+C1407 CLA0/C2/C2 vn 0.27fF
+C1408 CLA0/S2/in1_inv vn 0.75fF
+C1409 s0 vn 0.39fF
+C1410 CLA0/S0/outinv vn 0.23fF
+C1411 CLA0/S0/in2_inv vn 0.25fF
+C1412 CLA0/S0/in1_inv vn 0.75fF
+C1413 CLA0/S1/outinv vn 0.23fF
+C1414 CLA0/S1/in2_inv vn 0.25fF
+C1415 CLA0/C1/C1 vn 0.46fF
+C1416 CLA0/S1/in1_inv vn 0.75fF
+C1417 GATE/AND/B vn 0.28fF
+C1418 mode vn 0.50fF
+C1419 GATE/AND/nand vn 0.19fF
+.ends SIMD_p
+
+* Normal direct-carry reference: derived from SIMD extraction, not separately extracted layout.
+.subckt NORMAL_p a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 vp vn
+M9 CLA0/S1/in2_inv CLA0/S1/in1_inv CLA0/S1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M10 CLA0/S1/outinv CLA0/C4/P1 CLA0/C1/C1 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M11 CLA0/S1/outinv CLA0/C4/P1 CLA0/S1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M12 CLA0/C1/C1 CLA0/S1/in1_inv CLA0/S1/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M13 CLA0/S0/in2_inv CLA0/S0/in1_inv CLA0/S0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M14 CLA0/S0/outinv CLA0/C4/P0 c0 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M15 CLA0/S0/outinv CLA0/C4/P0 CLA0/S0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M16 c0 CLA0/S0/in1_inv CLA0/S0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M17 CLA0/S2/in2_inv CLA0/S2/in1_inv CLA0/S2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M18 CLA0/S2/outinv CLA0/C4/P2 CLA0/C2/C2 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M19 CLA0/S2/outinv CLA0/C4/P2 CLA0/S2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M20 CLA0/C2/C2 CLA0/S2/in1_inv CLA0/S2/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M21 CLA0/S3/in2_inv CLA0/S3/in1_inv CLA0/S3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M22 CLA0/S3/outinv CLA0/C4/P3 CLA0/C3/C3 vn CMOSN w=10 l=2 ad=0 pd=0 as=130 ps=66
+M23 CLA0/S3/outinv CLA0/C4/P3 CLA0/S3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M24 CLA0/C3/C3 CLA0/S3/in1_inv CLA0/S3/outinv vp CMOSP w=20 l=2 ad=260 pd=106 as=0 ps=0
+M25 CLA0/P0/in2_inv CLA0/P0/in1_inv CLA0/P0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M26 CLA0/P0/outinv a0 b0 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M27 CLA0/P0/outinv a0 CLA0/P0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M28 b0 CLA0/P0/in1_inv CLA0/P0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M29 CLA0/P1/in2_inv CLA0/P1/in1_inv CLA0/P1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M30 CLA0/P1/outinv a1 b1 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M31 CLA0/P1/outinv a1 CLA0/P1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M32 b1 CLA0/P1/in1_inv CLA0/P1/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M33 CLA0/P2/in2_inv CLA0/P2/in1_inv CLA0/P2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M34 CLA0/P2/outinv a2 b2 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M35 CLA0/P2/outinv a2 CLA0/P2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M36 b2 CLA0/P2/in1_inv CLA0/P2/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M37 CLA0/P3/in2_inv CLA0/P3/in1_inv CLA0/P3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M38 CLA0/P3/outinv a3 b3 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M39 CLA0/P3/outinv a3 CLA0/P3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M40 b3 CLA0/P3/in1_inv CLA0/P3/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M41 CLA0/C2/D2 CLA0/C4/P1 CLA0/C2/a_n8_0# vn CMOSN w=30 l=2 ad=540 pd=100 as=555 ps=160
+M42 CLA0/C2/a_n8_54# c0 CLA0/C2/D2 vp CMOSP w=60 l=2 ad=1200 pd=280 as=960 ps=220
+M43 CLA0/C2/C2 CLA0/C2/D2 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=7124 ps=2672
+M44 vn CLA0/C4/G1 CLA0/C2/D2 vn CMOSN w=10 l=2 ad=4574 pd=1894 as=0 ps=0
+M45 CLA0/C2/C2 CLA0/C2/D2 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M46 vn c0 CLA0/C2/a_2_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=360 ps=84
+M47 CLA0/C2/a_n8_0# CLA0/C4/G0 vn vn CMOSN w=15 l=2 ad=0 pd=0 as=0 ps=0
+M48 CLA0/C2/a_30_54# CLA0/C4/G0 CLA0/C2/a_n8_54# vp CMOSP w=60 l=2 ad=1110 pd=280 as=0 ps=0
+M49 CLA0/C2/a_2_0# CLA0/C4/P0 CLA0/C2/a_n8_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=0 ps=0
+M50 vp CLA0/C4/G1 CLA0/C2/a_30_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M51 CLA0/C2/D2 CLA0/C4/P0 CLA0/C2/a_n8_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M52 CLA0/C2/D2 CLA0/C4/P1 CLA0/C2/a_30_54# vp CMOSP w=30 l=2 ad=0 pd=0 as=0 ps=0
+M53 CLA0/C1/a_24_14# CLA0/C4/P0 CLA0/C1/D1 vn CMOSN w=20 l=2 ad=240 pd=64 as=220 ps=64
+M54 CLA0/C1/C1 CLA0/C1/D1 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M55 CLA0/C1/a_10_50# c0 CLA0/C1/D1 vp CMOSP w=40 l=2 ad=800 pd=200 as=480 ps=104
+M56 vn c0 CLA0/C1/a_24_14# vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M57 CLA0/C1/a_10_50# CLA0/C4/G0 vp vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M58 CLA0/C1/D1 CLA0/C4/P0 CLA0/C1/a_10_50# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M59 CLA0/C1/C1 CLA0/C1/D1 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M60 CLA0/C1/D1 CLA0/C4/G0 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M61 CLA0/C3/a_44_0# CLA0/C4/P1 CLA0/C3/a_n8_0# vn CMOSN w=40 l=2 ad=584 pd=146 as=740 ps=200
+M62 CLA0/C3/D3 CLA0/C4/P2 CLA0/C3/a_44_0# vn CMOSN w=40 l=2 ad=710 pd=120 as=0 ps=0
+M63 CLA0/C3/a_58_64# CLA0/C4/P2 CLA0/C3/D3 vp CMOSP w=27 l=2 ad=1176 pd=254 as=1401 ps=288
+M64 CLA0/C3/a_30_64# CLA0/C4/G0 CLA0/C3/a_n8_64# vp CMOSP w=80 l=2 ad=1480 pd=360 as=1600 ps=360
+M65 vn CLA0/C4/G2 CLA0/C3/D3 vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M66 CLA0/C3/a_30_64# CLA0/C4/G1 CLA0/C3/a_58_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M67 vn c0 CLA0/C3/a_2_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=480 ps=104
+M68 CLA0/C3/a_n8_0# CLA0/C4/G0 vn vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M69 CLA0/C3/D3 CLA0/C4/P0 CLA0/C3/a_n8_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M70 CLA0/C3/D3 CLA0/C4/P1 CLA0/C3/a_30_64# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M71 CLA0/C3/a_n8_64# c0 CLA0/C3/D3 vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M72 CLA0/C3/a_2_0# CLA0/C4/P0 CLA0/C3/a_n8_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=0 ps=0
+M73 CLA0/C3/a_44_0# CLA0/C4/G1 vn vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M74 CLA0/C3/a_58_64# CLA0/C4/G2 vp vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M75 CLA0/C4/a_66_74# CLA0/C4/P1 CLA0/C4/D4 vp CMOSP w=50 l=2 ad=1850 pd=440 as=1889 ps=386
+M76 CLA0/C4/a_66_74# CLA0/C4/G1 CLA0/C4/a_n8_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=1799 ps=440
+M77 CLA0/C4/a_102_74# CLA0/C4/P0 CLA0/C4/D4 vp CMOSP w=100 l=2 ad=2000 pd=440 as=0 ps=0
+M78 CLA0/C4/a_52_0# CLA0/C4/P2 CLA0/C4/a_n8_0# vn CMOSN w=50 l=2 ad=901 pd=240 as=704 ps=166
+M79 CLA0/C4/a_2_74# CLA0/C4/G2 CLA0/C4/a_n8_74# vp CMOSP w=100 l=2 ad=1775 pd=440 as=0 ps=0
+M80 vn CLA0/C4/G1 CLA0/C4/a_52_0# vn CMOSN w=17 l=2 ad=0 pd=0 as=0 ps=0
+M81 CLA0/C4/D4 CLA0/C4/P3 CLA0/C4/a_2_74# vp CMOSP w=25 l=2 ad=0 pd=0 as=0 ps=0
+M82 CLA0/C4/a_102_74# CLA0/C4/G0 CLA0/C4/a_66_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M83 CLA0/C4/a_88_0# CLA0/C4/P1 CLA0/C4/a_52_0# vn CMOSN w=50 l=2 ad=925 pd=240 as=0 ps=0
+M84 CLA0/C4/D4 CLA0/C4/G3 vn vn CMOSN w=10 l=2 ad=480 pd=124 as=0 ps=0
+M85 CLA0/C4/a_n8_0# CLA0/C4/P3 CLA0/C4/D4 vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M86 CLA0/C4/a_n8_74# CLA0/C4/P2 CLA0/C4/D4 vp CMOSP w=33 l=2 ad=0 pd=0 as=0 ps=0
+M87 vn CLA0/C4/G2 CLA0/C4/a_n8_0# vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M88 CLA0/C4/D4 c0 CLA0/C4/a_102_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M89 vn CLA0/C4/G0 CLA0/C4/a_88_0# vn CMOSN w=25 l=2 ad=0 pd=0 as=0 ps=0
+M90 CLA0/C4/a_2_74# CLA0/C4/G3 vp vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M91 CLA0/C4/a_116_0# c0 vn vn CMOSN w=50 l=2 ad=600 pd=124 as=0 ps=0
+M92 CLA0/C4/a_88_0# CLA0/C4/P0 CLA0/C4/a_116_0# vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M93 CLA0/S1/in1_inv CLA0/C4/P1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M94 CLA0/S1/in1_inv CLA0/C4/P1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M95 CLA0/S1/in2_inv CLA0/C1/C1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M96 CLA0/S1/in2_inv CLA0/C1/C1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M97 s1 CLA0/S1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M98 s1 CLA0/S1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M99 CLA0/S0/in1_inv CLA0/C4/P0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M100 CLA0/S0/in1_inv CLA0/C4/P0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M101 CLA0/S0/in2_inv c0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M102 CLA0/S0/in2_inv c0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M103 s0 CLA0/S0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M104 s0 CLA0/S0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M105 CLA0/S2/in1_inv CLA0/C4/P2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M106 CLA0/S2/in1_inv CLA0/C4/P2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M107 CLA0/S2/in2_inv CLA0/C2/C2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M108 CLA0/S2/in2_inv CLA0/C2/C2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M109 s2 CLA0/S2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M110 s2 CLA0/S2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M111 CLA0/S3/in1_inv CLA0/C4/P3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M112 CLA0/S3/in1_inv CLA0/C4/P3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M113 CLA0/S3/in2_inv CLA0/C3/C3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M114 CLA0/S3/in2_inv CLA0/C3/C3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M115 s3 CLA0/S3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M116 s3 CLA0/S3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M117 CLA0/P0/in1_inv a0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M118 CLA0/P0/in1_inv a0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M119 CLA0/P0/in2_inv b0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M120 CLA0/P0/in2_inv b0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M121 CLA0/C4/P0 CLA0/P0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M122 CLA0/C4/P0 CLA0/P0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M123 CLA0/P1/in1_inv a1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M124 CLA0/P1/in1_inv a1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M125 CLA0/P1/in2_inv b1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M126 CLA0/P1/in2_inv b1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M127 CLA0/C4/P1 CLA0/P1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M128 CLA0/C4/P1 CLA0/P1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M129 CLA0/P2/in1_inv a2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M130 CLA0/P2/in1_inv a2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M131 CLA0/P2/in2_inv b2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M132 CLA0/P2/in2_inv b2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M133 CLA0/C4/P2 CLA0/P2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M134 CLA0/C4/P2 CLA0/P2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M135 CLA0/P3/in1_inv a3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M136 CLA0/P3/in1_inv a3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M137 CLA0/P3/in2_inv b3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M138 CLA0/P3/in2_inv b3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M139 CLA0/C4/P3 CLA0/P3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M140 CLA0/C4/P3 CLA0/P3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M141 vn b0 CLA0/G0/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M142 CLA0/G0/nand a0 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M143 vp b0 CLA0/G0/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M144 CLA0/G0/a_2_0# a0 CLA0/G0/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M145 CLA0/C4/G0 CLA0/G0/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M146 CLA0/C4/G0 CLA0/G0/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M147 vn b1 CLA0/G1/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M148 CLA0/G1/nand a1 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M149 vp b1 CLA0/G1/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M150 CLA0/G1/a_2_0# a1 CLA0/G1/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M151 CLA0/C4/G1 CLA0/G1/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M152 CLA0/C4/G1 CLA0/G1/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M153 vn b2 CLA0/G2/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M154 CLA0/G2/nand a2 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M155 vp b2 CLA0/G2/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M156 CLA0/G2/a_2_0# a2 CLA0/G2/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M157 CLA0/C4/G2 CLA0/G2/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M158 CLA0/C4/G2 CLA0/G2/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M159 vn b3 CLA0/G3/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M160 CLA0/G3/nand a3 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M161 vp b3 CLA0/G3/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M162 CLA0/G3/a_2_0# a3 CLA0/G3/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M163 CLA0/C4/G3 CLA0/G3/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M164 CLA0/C4/G3 CLA0/G3/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M165 CLA0/C3/C3 CLA0/C3/D3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M166 CLA0/C3/C3 CLA0/C3/D3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M167 CLA0/LOAD0/OUT s0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M168 CLA0/LOAD0/OUT s0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M169 c4 CLA0/C4/D4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M170 c4 CLA0/C4/D4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M171 CLA0/LOAD1/OUT s1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M172 CLA0/LOAD1/OUT s1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M173 CLA0/LOAD2/OUT s2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M174 CLA0/LOAD2/OUT s2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M175 CLA0/LOAD3/OUT s3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M176 CLA0/LOAD3/OUT s3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M177 CLA1/S1/in2_inv CLA1/S1/in1_inv CLA1/S1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M178 CLA1/S1/outinv CLA1/C4/P1 CLA1/C1/C1 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M179 CLA1/S1/outinv CLA1/C4/P1 CLA1/S1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M180 CLA1/C1/C1 CLA1/S1/in1_inv CLA1/S1/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M181 CLA1/S0/in2_inv CLA1/S0/in1_inv CLA1/S0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M182 CLA1/S0/outinv CLA1/C4/P0 c4 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M183 CLA1/S0/outinv CLA1/C4/P0 CLA1/S0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M184 c4 CLA1/S0/in1_inv CLA1/S0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M185 CLA1/S2/in2_inv CLA1/S2/in1_inv CLA1/S2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M186 CLA1/S2/outinv CLA1/C4/P2 CLA1/C2/C2 vn CMOSN w=10 l=2 ad=0 pd=0 as=160 ps=72
+M187 CLA1/S2/outinv CLA1/C4/P2 CLA1/S2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M188 CLA1/C2/C2 CLA1/S2/in1_inv CLA1/S2/outinv vp CMOSP w=20 l=2 ad=320 pd=112 as=0 ps=0
+M189 CLA1/S3/in2_inv CLA1/S3/in1_inv CLA1/S3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M190 CLA1/S3/outinv CLA1/C4/P3 CLA1/C3/C3 vn CMOSN w=10 l=2 ad=0 pd=0 as=130 ps=66
+M191 CLA1/S3/outinv CLA1/C4/P3 CLA1/S3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M192 CLA1/C3/C3 CLA1/S3/in1_inv CLA1/S3/outinv vp CMOSP w=20 l=2 ad=260 pd=106 as=0 ps=0
+M193 CLA1/P0/in2_inv CLA1/P0/in1_inv CLA1/P0/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M194 CLA1/P0/outinv a4 b4 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M195 CLA1/P0/outinv a4 CLA1/P0/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M196 b4 CLA1/P0/in1_inv CLA1/P0/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M197 CLA1/P1/in2_inv CLA1/P1/in1_inv CLA1/P1/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M198 CLA1/P1/outinv a5 b5 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M199 CLA1/P1/outinv a5 CLA1/P1/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M200 b5 CLA1/P1/in1_inv CLA1/P1/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M201 CLA1/P2/in2_inv CLA1/P2/in1_inv CLA1/P2/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M202 CLA1/P2/outinv a6 b6 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M203 CLA1/P2/outinv a6 CLA1/P2/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M204 b6 CLA1/P2/in1_inv CLA1/P2/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M205 CLA1/P3/in2_inv CLA1/P3/in1_inv CLA1/P3/outinv vn CMOSN w=10 l=2 ad=130 pd=66 as=160 ps=52
+M206 CLA1/P3/outinv a7 b7 vn CMOSN w=10 l=2 ad=0 pd=0 as=80 ps=36
+M207 CLA1/P3/outinv a7 CLA1/P3/in2_inv vp CMOSP w=20 l=2 ad=320 pd=72 as=260 ps=106
+M208 b7 CLA1/P3/in1_inv CLA1/P3/outinv vp CMOSP w=20 l=2 ad=160 pd=56 as=0 ps=0
+M209 CLA1/C2/D2 CLA1/C4/P1 CLA1/C2/a_n8_0# vn CMOSN w=30 l=2 ad=540 pd=100 as=555 ps=160
+M210 CLA1/C2/a_n8_54# c4 CLA1/C2/D2 vp CMOSP w=60 l=2 ad=1200 pd=280 as=960 ps=220
+M211 CLA1/C2/C2 CLA1/C2/D2 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=7124 ps=2672
+M212 vn CLA1/C4/G1 CLA1/C2/D2 vn CMOSN w=10 l=2 ad=4574 pd=1894 as=0 ps=0
+M213 CLA1/C2/C2 CLA1/C2/D2 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M214 vn c4 CLA1/C2/a_2_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=360 ps=84
+M215 CLA1/C2/a_n8_0# CLA1/C4/G0 vn vn CMOSN w=15 l=2 ad=0 pd=0 as=0 ps=0
+M216 CLA1/C2/a_30_54# CLA1/C4/G0 CLA1/C2/a_n8_54# vp CMOSP w=60 l=2 ad=1110 pd=280 as=0 ps=0
+M217 CLA1/C2/a_2_0# CLA1/C4/P0 CLA1/C2/a_n8_0# vn CMOSN w=30 l=2 ad=0 pd=0 as=0 ps=0
+M218 vp CLA1/C4/G1 CLA1/C2/a_30_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M219 CLA1/C2/D2 CLA1/C4/P0 CLA1/C2/a_n8_54# vp CMOSP w=60 l=2 ad=0 pd=0 as=0 ps=0
+M220 CLA1/C2/D2 CLA1/C4/P1 CLA1/C2/a_30_54# vp CMOSP w=30 l=2 ad=0 pd=0 as=0 ps=0
+M221 CLA1/C1/a_24_14# CLA1/C4/P0 CLA1/C1/D1 vn CMOSN w=20 l=2 ad=240 pd=64 as=220 ps=64
+M222 CLA1/C1/C1 CLA1/C1/D1 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M223 CLA1/C1/a_10_50# c4 CLA1/C1/D1 vp CMOSP w=40 l=2 ad=800 pd=200 as=480 ps=104
+M224 vn c4 CLA1/C1/a_24_14# vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M225 CLA1/C1/a_10_50# CLA1/C4/G0 vp vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M226 CLA1/C1/D1 CLA1/C4/P0 CLA1/C1/a_10_50# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M227 CLA1/C1/C1 CLA1/C1/D1 vp vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M228 CLA1/C1/D1 CLA1/C4/G0 vn vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M229 CLA1/C3/a_44_0# CLA1/C4/P1 CLA1/C3/a_n8_0# vn CMOSN w=40 l=2 ad=584 pd=146 as=740 ps=200
+M230 CLA1/C3/D3 CLA1/C4/P2 CLA1/C3/a_44_0# vn CMOSN w=40 l=2 ad=710 pd=120 as=0 ps=0
+M231 CLA1/C3/a_58_64# CLA1/C4/P2 CLA1/C3/D3 vp CMOSP w=27 l=2 ad=1176 pd=254 as=1401 ps=288
+M232 CLA1/C3/a_30_64# CLA1/C4/G0 CLA1/C3/a_n8_64# vp CMOSP w=80 l=2 ad=1480 pd=360 as=1600 ps=360
+M233 vn CLA1/C4/G2 CLA1/C3/D3 vn CMOSN w=10 l=2 ad=0 pd=0 as=0 ps=0
+M234 CLA1/C3/a_30_64# CLA1/C4/G1 CLA1/C3/a_58_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M235 vn c4 CLA1/C3/a_2_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=480 ps=104
+M236 CLA1/C3/a_n8_0# CLA1/C4/G0 vn vn CMOSN w=20 l=2 ad=0 pd=0 as=0 ps=0
+M237 CLA1/C3/D3 CLA1/C4/P0 CLA1/C3/a_n8_64# vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M238 CLA1/C3/D3 CLA1/C4/P1 CLA1/C3/a_30_64# vp CMOSP w=40 l=2 ad=0 pd=0 as=0 ps=0
+M239 CLA1/C3/a_n8_64# c4 CLA1/C3/D3 vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M240 CLA1/C3/a_2_0# CLA1/C4/P0 CLA1/C3/a_n8_0# vn CMOSN w=40 l=2 ad=0 pd=0 as=0 ps=0
+M241 CLA1/C3/a_44_0# CLA1/C4/G1 vn vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M242 CLA1/C3/a_58_64# CLA1/C4/G2 vp vp CMOSP w=80 l=2 ad=0 pd=0 as=0 ps=0
+M243 CLA1/C4/a_66_74# CLA1/C4/P1 CLA1/C4/D4 vp CMOSP w=50 l=2 ad=1850 pd=440 as=1889 ps=386
+M244 CLA1/C4/a_66_74# CLA1/C4/G1 CLA1/C4/a_n8_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=1799 ps=440
+M245 CLA1/C4/a_102_74# CLA1/C4/P0 CLA1/C4/D4 vp CMOSP w=100 l=2 ad=2000 pd=440 as=0 ps=0
+M246 CLA1/C4/a_52_0# CLA1/C4/P2 CLA1/C4/a_n8_0# vn CMOSN w=50 l=2 ad=901 pd=240 as=704 ps=166
+M247 CLA1/C4/a_2_74# CLA1/C4/G2 CLA1/C4/a_n8_74# vp CMOSP w=100 l=2 ad=1775 pd=440 as=0 ps=0
+M248 vn CLA1/C4/G1 CLA1/C4/a_52_0# vn CMOSN w=17 l=2 ad=0 pd=0 as=0 ps=0
+M249 CLA1/C4/D4 CLA1/C4/P3 CLA1/C4/a_2_74# vp CMOSP w=25 l=2 ad=0 pd=0 as=0 ps=0
+M250 CLA1/C4/a_102_74# CLA1/C4/G0 CLA1/C4/a_66_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M251 CLA1/C4/a_88_0# CLA1/C4/P1 CLA1/C4/a_52_0# vn CMOSN w=50 l=2 ad=925 pd=240 as=0 ps=0
+M252 CLA1/C4/D4 CLA1/C4/G3 vn vn CMOSN w=10 l=2 ad=480 pd=124 as=0 ps=0
+M253 CLA1/C4/a_n8_0# CLA1/C4/P3 CLA1/C4/D4 vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M254 CLA1/C4/a_n8_74# CLA1/C4/P2 CLA1/C4/D4 vp CMOSP w=33 l=2 ad=0 pd=0 as=0 ps=0
+M255 vn CLA1/C4/G2 CLA1/C4/a_n8_0# vn CMOSN w=13 l=2 ad=0 pd=0 as=0 ps=0
+M256 CLA1/C4/D4 c4 CLA1/C4/a_102_74# vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M257 vn CLA1/C4/G0 CLA1/C4/a_88_0# vn CMOSN w=25 l=2 ad=0 pd=0 as=0 ps=0
+M258 CLA1/C4/a_2_74# CLA1/C4/G3 vp vp CMOSP w=100 l=2 ad=0 pd=0 as=0 ps=0
+M259 CLA1/C4/a_116_0# c4 vn vn CMOSN w=50 l=2 ad=600 pd=124 as=0 ps=0
+M260 CLA1/C4/a_88_0# CLA1/C4/P0 CLA1/C4/a_116_0# vn CMOSN w=50 l=2 ad=0 pd=0 as=0 ps=0
+M261 CLA1/S1/in1_inv CLA1/C4/P1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M262 CLA1/S1/in1_inv CLA1/C4/P1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M263 CLA1/S1/in2_inv CLA1/C1/C1 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M264 CLA1/S1/in2_inv CLA1/C1/C1 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M265 s5 CLA1/S1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M266 s5 CLA1/S1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M267 CLA1/S0/in1_inv CLA1/C4/P0 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M268 CLA1/S0/in1_inv CLA1/C4/P0 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M269 CLA1/S0/in2_inv c4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M270 CLA1/S0/in2_inv c4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M271 s4 CLA1/S0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M272 s4 CLA1/S0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M273 CLA1/S2/in1_inv CLA1/C4/P2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M274 CLA1/S2/in1_inv CLA1/C4/P2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M275 CLA1/S2/in2_inv CLA1/C2/C2 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M276 CLA1/S2/in2_inv CLA1/C2/C2 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M277 s6 CLA1/S2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M278 s6 CLA1/S2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M279 CLA1/S3/in1_inv CLA1/C4/P3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M280 CLA1/S3/in1_inv CLA1/C4/P3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M281 CLA1/S3/in2_inv CLA1/C3/C3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M282 CLA1/S3/in2_inv CLA1/C3/C3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M283 s7 CLA1/S3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M284 s7 CLA1/S3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M285 CLA1/P0/in1_inv a4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M286 CLA1/P0/in1_inv a4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M287 CLA1/P0/in2_inv b4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M288 CLA1/P0/in2_inv b4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M289 CLA1/C4/P0 CLA1/P0/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M290 CLA1/C4/P0 CLA1/P0/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M291 CLA1/P1/in1_inv a5 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M292 CLA1/P1/in1_inv a5 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M293 CLA1/P1/in2_inv b5 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M294 CLA1/P1/in2_inv b5 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M295 CLA1/C4/P1 CLA1/P1/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M296 CLA1/C4/P1 CLA1/P1/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M297 CLA1/P2/in1_inv a6 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M298 CLA1/P2/in1_inv a6 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M299 CLA1/P2/in2_inv b6 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M300 CLA1/P2/in2_inv b6 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M301 CLA1/C4/P2 CLA1/P2/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M302 CLA1/C4/P2 CLA1/P2/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M303 CLA1/P3/in1_inv a7 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M304 CLA1/P3/in1_inv a7 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M305 CLA1/P3/in2_inv b7 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M306 CLA1/P3/in2_inv b7 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M307 CLA1/C4/P3 CLA1/P3/outinv vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M308 CLA1/C4/P3 CLA1/P3/outinv vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M309 vn b4 CLA1/G0/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M310 CLA1/G0/nand a4 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M311 vp b4 CLA1/G0/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M312 CLA1/G0/a_2_0# a4 CLA1/G0/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M313 CLA1/C4/G0 CLA1/G0/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M314 CLA1/C4/G0 CLA1/G0/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M315 vn b5 CLA1/G1/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M316 CLA1/G1/nand a5 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M317 vp b5 CLA1/G1/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M318 CLA1/G1/a_2_0# a5 CLA1/G1/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M319 CLA1/C4/G1 CLA1/G1/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M320 CLA1/C4/G1 CLA1/G1/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M321 vn b6 CLA1/G2/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M322 CLA1/G2/nand a6 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M323 vp b6 CLA1/G2/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M324 CLA1/G2/a_2_0# a6 CLA1/G2/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M325 CLA1/C4/G2 CLA1/G2/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M326 CLA1/C4/G2 CLA1/G2/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M327 vn b7 CLA1/G3/a_2_0# vn CMOSN w=20 l=2 ad=210 pd=86 as=240 ps=64
+M328 CLA1/G3/nand a7 vp vp CMOSP w=20 l=2 ad=240 pd=64 as=401 ps=121
+M329 vp b7 CLA1/G3/nand vp CMOSP w=20 l=2 ad=0 pd=0 as=0 ps=0
+M330 CLA1/G3/a_2_0# a7 CLA1/G3/nand vn CMOSN w=20 l=2 ad=0 pd=0 as=141 ps=15
+M331 CLA1/C4/G3 CLA1/G3/nand vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M332 CLA1/C4/G3 CLA1/G3/nand vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M333 CLA1/C3/C3 CLA1/C3/D3 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M334 CLA1/C3/C3 CLA1/C3/D3 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M335 CLA1/LOAD0/OUT s4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M336 CLA1/LOAD0/OUT s4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M337 c8 CLA1/C4/D4 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M338 c8 CLA1/C4/D4 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M339 CLA1/LOAD1/OUT s5 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M340 CLA1/LOAD1/OUT s5 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M341 CLA1/LOAD2/OUT s6 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M342 CLA1/LOAD2/OUT s6 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+M343 CLA1/LOAD3/OUT s7 vp vp CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+M344 CLA1/LOAD3/OUT s7 vn vn CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+C0 s3 b6 0.11fF
+C1 CLA0/C4/G0 CLA0/C4/a_88_0# 0.01fF
+C2 CLA1/S2/in2_inv s6 0.16fF
+C3 CLA1/C4/P2 CLA1/C4/G1 0.32fF
+C4 CLA1/S3/in1_inv s7 0.16fF
+C5 vp c4 4.04fF
+C6 vn CLA1/C4/D4 0.46fF
+C7 vn CLA1/S1/in1_inv 0.45fF
+C8 CLA0/P1/in2_inv CLA0/C4/P1 0.16fF
+C9 CLA0/S3/in2_inv CLA0/C4/P3 0.20fF
+C10 vp b1 2.66fF
+C11 vn CLA1/C1/D1 0.05fF
+C12 vn CLA1/C3/C3 0.81fF
+C13 a6 s4 0.22fF
+C14 CLA1/P2/in1_inv CLA1/C4/P2 0.16fF
+C15 CLA0/C2/C2 CLA0/C3/C3 0.11fF
+C16 vn CLA0/G3/nand 0.42fF
+C17 s3 a6 0.11fF
+C18 s7 s6 0.22fF
+C19 vn CLA0/C4/a_n8_0# 0.49fF
+C20 CLA0/C4/P0 CLA0/C4/a_102_74# 0.13fF
+C21 CLA1/C4/P0 b6 0.11fF
+C22 vp CLA1/C4/a_2_74# 1.36fF
+C23 s0 b5 0.11fF
+C24 CLA0/P1/outinv CLA0/C4/P1 0.22fF
+C25 vn CLA0/P1/in2_inv 0.31fF
+C26 CLA0/S3/outinv CLA0/C4/P3 0.28fF
+C27 s1 a5 0.11fF
+C28 a0 b1 0.22fF
+C29 a1 b0 0.43fF
+C30 CLA1/C4/P0 a6 0.11fF
+C31 c4 s4 0.44fF
+C32 CLA0/C2/C2 CLA0/C4/G3 0.11fF
+C33 vn CLA1/C3/a_58_64# 0.07fF
+C34 CLA1/C3/a_n8_0# CLA1/C3/a_2_0# 0.11fF
+C35 s0 b3 0.22fF
+C36 s2 b2 0.22fF
+C37 s3 b1 0.22fF
+C38 CLA0/P1/outinv vn 0.19fF
+C39 b0 CLA0/C4/P0 0.27fF
+C40 CLA0/C2/C2 CLA0/C4/P2 0.74fF
+C41 s0 c4 0.32fF
+C42 a0 vp 0.94fF
+C43 vn CLA1/C4/a_88_0# 0.30fF
+C44 CLA0/C4/P1 CLA0/S1/in1_inv 0.59fF
+C45 CLA1/C4/P0 c4 1.26fF
+C46 vp s4 2.49fF
+C47 CLA1/S1/in2_inv vn 0.31fF
+C48 s3 vp 2.91fF
+C49 s7 CLA1/C4/P1 0.53fF
+C50 CLA1/C4/P2 CLA1/C3/a_44_0# 0.01fF
+C51 vn CLA1/C4/P2 2.35fF
+C52 s7 CLA1/C4/G0 0.53fF
+C53 vn CLA0/S1/in1_inv 0.45fF
+C54 a0 s3 0.22fF
+C55 s2 a1 0.22fF
+C56 s0 a2 0.22fF
+C57 CLA1/C4/P0 vp 1.83fF
+C58 s2 CLA0/C4/P0 0.63fF
+C59 s0 CLA0/C4/P1 0.42fF
+C60 CLA1/S2/in1_inv vn 0.45fF
+C61 CLA0/P0/in1_inv vp 0.97fF
+C62 CLA0/C4/G2 CLA0/C1/C1 0.11fF
+C63 CLA0/C2/C2 CLA0/S2/in1_inv 0.68fF
+C64 CLA1/C4/P0 s4 0.96fF
+C65 s0 vn 1.90fF
+C66 s1 CLA0/S1/in1_inv 0.16fF
+C67 b5 c0 0.11fF
+C68 CLA0/P0/in1_inv a0 0.59fF
+C69 b3 c0 0.22fF
+C70 CLA0/C4/P3 CLA0/C1/C1 0.21fF
+C71 c0 c4 0.32fF
+C72 CLA0/C2/a_n8_0# c0 0.01fF
+C73 s1 s0 0.22fF
+C74 c4 CLA1/C2/D2 0.10fF
+C75 a2 c0 0.22fF
+C76 CLA0/C4/G0 CLA0/C1/C1 0.11fF
+C77 c0 CLA0/C3/a_n8_0# 0.01fF
+C78 b4 s5 0.22fF
+C79 b5 b4 0.22fF
+C80 CLA0/C4/P1 c0 0.42fF
+C81 b0 a4 0.11fF
+C82 vp CLA1/P3/in1_inv 0.97fF
+C83 vp CLA1/C2/D2 0.25fF
+C84 vn CLA0/S3/in1_inv 0.45fF
+C85 b5 CLA1/P1/outinv 0.20fF
+C86 vn c0 2.63fF
+C87 c4 b4 0.22fF
+C88 CLA1/P0/in2_inv a4 0.20fF
+C89 s5 b6 0.22fF
+C90 CLA0/C4/G1 CLA0/C2/D2 0.17fF
+C91 b5 b6 0.22fF
+C92 CLA1/G0/nand b4 0.20fF
+C93 CLA1/P2/in2_inv CLA1/C4/P2 0.16fF
+C94 CLA1/P1/outinv CLA1/P1/in1_inv 0.29fF
+C95 CLA0/C2/C2 CLA0/C1/C1 0.11fF
+C96 s5 a6 0.22fF
+C97 CLA1/P3/outinv b7 0.20fF
+C98 b5 a6 0.43fF
+C99 c4 b6 0.22fF
+C100 a7 CLA1/C4/P3 0.44fF
+C101 CLA1/P0/outinv b4 0.20fF
+C102 CLA0/C4/G2 CLA0/C4/a_2_74# 0.05fF
+C103 CLA0/C4/G1 CLA0/C4/a_n8_74# 0.04fF
+C104 s7 a4 0.22fF
+C105 b3 CLA0/P3/in2_inv 0.74fF
+C106 s2 a4 0.11fF
+C107 a5 CLA1/G1/nand 0.27fF
+C108 CLA0/C4/G1 CLA0/C3/a_30_64# 0.11fF
+C109 vp CLA0/G2/nand 0.25fF
+C110 s1 c0 0.22fF
+C111 CLA1/C4/P3 CLA1/C2/C2 0.21fF
+C112 b6 CLA1/C4/G1 0.11fF
+C113 CLA1/C4/P0 CLA1/C2/D2 0.03fF
+C114 b3 a6 0.11fF
+C115 a5 b7 0.22fF
+C116 c4 s5 0.22fF
+C117 c4 a6 0.22fF
+C118 b5 c4 0.33fF
+C119 CLA1/G3/nand a7 0.27fF
+C120 CLA0/C4/G2 CLA0/C4/a_n8_0# 0.01fF
+C121 CLA1/C4/G3 CLA1/C4/P3 0.21fF
+C122 CLA1/P2/in1_inv b6 0.68fF
+C123 CLA0/C4/D4 CLA0/C4/a_n8_74# 0.27fF
+C124 CLA0/P3/outinv b3 0.20fF
+C125 CLA1/C4/G1 a6 0.11fF
+C126 c4 CLA1/C4/G2 0.32fF
+C127 CLA1/P2/in1_inv a6 0.59fF
+C128 CLA0/C4/P3 CLA0/C4/a_2_74# 0.01fF
+C130 s6 CLA1/C4/P1 0.53fF
+C131 CLA1/C4/G3 CLA1/G3/nand 0.05fF
+C132 CLA1/P1/in2_inv a5 0.20fF
+C133 CLA0/C4/D4 CLA0/C4/a_102_74# 0.30fF
+C134 a5 c8 0.22fF
+C135 vn b4 1.26fF
+C136 CLA1/S1/in1_inv CLA1/S1/outinv 0.29fF
+C137 vp s5 2.70fF
+C138 b1 c4 0.22fF
+C139 b1 b3 0.22fF
+C140 vp b5 2.88fF
+C141 CLA1/C4/G0 s6 0.53fF
+C142 c4 CLA1/C4/G1 0.42fF
+C143 CLA1/C4/G2 CLA1/C4/a_2_74# 0.05fF
+C144 CLA0/C4/G0 CLA0/C2/a_30_54# 0.03fF
+C145 CLA0/C4/G3 CLA0/C4/a_n8_74# 0.07fF
+C146 CLA0/C4/P3 CLA0/C4/a_n8_0# 0.01fF
+C147 CLA1/C1/C1 CLA1/C2/C2 0.11fF
+C148 vp CLA1/C4/G2 1.28fF
+C149 vn CLA1/P1/outinv 0.19fF
+C150 CLA0/C4/P2 CLA0/C4/a_n8_74# 0.09fF
+C151 CLA0/P2/in2_inv CLA0/C4/P2 0.16fF
+C152 CLA0/C4/P2 CLA0/C3/a_30_64# 0.07fF
+C153 CLA1/C4/D4 c8 0.05fF
+C154 CLA0/C3/a_30_64# CLA0/C3/a_58_64# 0.25fF
+C155 vp b3 3.13fF
+C156 vp c4 2.39fF
+C157 CLA1/C3/C3 c8 0.11fF
+C158 CLA1/C4/G2 CLA1/C4/a_n8_0# 0.01fF
+C159 vp CLA1/P1/in1_inv 0.97fF
+C160 CLA1/C4/G3 CLA1/C1/C1 0.11fF
+C161 vp CLA1/C4/G1 2.12fF
+C162 vn b6 1.68fF
+C163 s5 s4 0.22fF
+C164 b5 s4 0.22fF
+C165 s3 b5 0.11fF
+C166 vp CLA1/G0/nand 0.25fF
+C167 c4 CLA1/S0/in1_inv 0.68fF
+C168 vn CLA0/P3/in2_inv 0.31fF
+C169 CLA0/P2/outinv CLA0/C4/P2 0.22fF
+C170 a1 b2 0.22fF
+C171 a0 b3 0.22fF
+C172 a2 b1 0.43fF
+C173 b0 a3 0.43fF
+C174 s1 b4 0.11fF
+C175 a0 c4 0.22fF
+C176 vp CLA1/P2/in1_inv 0.97fF
+C177 vn CLA0/LOAD0/OUT 0.15fF
+C178 CLA1/C3/D3 CLA1/C3/a_n8_64# 0.25fF
+C179 vn a6 2.75fF
+C180 CLA1/C4/G2 s4 0.32fF
+C181 b0 a7 0.11fF
+C182 CLA1/C4/P2 b7 0.11fF
+C183 CLA1/C4/G0 CLA1/C4/P1 0.42fF
+C184 vp CLA1/P0/outinv 1.07fF
+C185 s3 b3 0.22fF
+C186 c4 s4 0.22fF
+C187 CLA1/C4/P0 s5 0.63fF
+C188 CLA0/C4/P0 b2 0.11fF
+C189 s2 CLA0/C4/G1 0.42fF
+C190 vn CLA0/P3/outinv 0.19fF
+C191 b1 CLA0/C4/P1 0.27fF
+C192 CLA1/C4/P0 b5 0.11fF
+C193 CLA1/S1/in2_inv CLA1/S1/outinv 0.63fF
+C194 s3 c4 0.32fF
+C195 CLA0/C4/P0 CLA0/C3/a_n8_64# 0.11fF
+C196 vp a2 1.35fF
+C197 vp CLA1/LOAD0/OUT 0.30fF
+C198 CLA1/C4/P1 CLA1/C3/a_30_64# 0.09fF
+C199 CLA1/C4/G1 s4 0.42fF
+C200 vp CLA1/S0/in1_inv 0.97fF
+C201 CLA1/C4/G0 CLA1/C3/a_30_64# 0.04fF
+C202 CLA1/S2/in2_inv CLA1/S2/outinv 0.63fF
+C203 vp CLA1/LOAD3/OUT 0.30fF
+C204 vn c4 3.17fF
+C205 s1 b6 0.11fF
+C206 CLA1/C4/P0 CLA1/C4/G2 0.32fF
+C207 vn CLA0/C3/a_44_0# 0.48fF
+C208 s0 CLA0/C4/G2 0.32fF
+C209 vn b1 1.26fF
+C210 vp CLA0/C4/P1 1.74fF
+C211 a0 a2 0.22fF
+C213 s2 CLA0/C3/C3 0.11fF
+C214 CLA1/C4/P2 c8 0.32fF
+C215 CLA1/C4/G0 CLA1/C4/a_102_74# 0.05fF
+C216 s1 a6 0.11fF
+C217 CLA1/C4/P0 CLA1/C4/G1 0.42fF
+C218 s3 a2 0.22fF
+C219 s2 a3 0.22fF
+C220 a1 CLA0/C4/P0 0.11fF
+C221 CLA0/C1/a_10_50# CLA0/C1/D1 0.05fF
+C222 vp vn 7.79fF
+C223 CLA1/LOAD0/OUT s4 0.06fF
+C224 CLA1/S0/in1_inv s4 0.16fF
+C225 CLA1/S2/in2_inv CLA1/C2/C2 0.74fF
+C226 s2 CLA0/C4/G3 0.21fF
+C227 s0 b7 0.11fF
+C228 vn CLA1/C4/a_n8_0# 0.49fF
+C229 s2 a7 0.11fF
+C230 s7 a7 0.22fF
+C231 s3 CLA0/C4/P1 0.53fF
+C232 s0 CLA0/C4/P3 0.21fF
+C233 s2 CLA0/C4/P2 0.75fF
+C234 CLA1/C4/P0 CLA1/P0/outinv 0.22fF
+C235 CLA0/P2/in1_inv vp 0.97fF
+C236 a0 vn 2.11fF
+C237 s1 b1 0.22fF
+C238 s7 CLA1/C2/C2 0.21fF
+C239 CLA1/C4/a_88_0# CLA1/C4/a_116_0# 0.11fF
+C240 CLA1/C4/P0 CLA1/S0/in1_inv 0.59fF
+C241 CLA1/C4/G3 s7 0.21fF
+C242 vn s4 2.12fF
+C243 s3 vn 2.53fF
+C244 CLA1/C2/a_30_54# CLA1/C4/P1 0.08fF
+C245 CLA0/P1/in1_inv a1 0.59fF
+C246 CLA0/S2/in2_inv vp 1.32fF
+C247 s1 vp 2.48fF
+C248 CLA1/C2/a_30_54# CLA1/C4/G0 0.03fF
+C249 s0 CLA0/C4/G0 0.53fF
+C250 CLA1/C4/P0 vn 2.78fF
+C251 CLA0/S2/outinv vp 1.07fF
+C252 CLA0/S0/outinv CLA0/C4/P0 0.28fF
+C253 s1 a0 0.22fF
+C254 CLA0/P0/in1_inv vn 0.45fF
+C255 CLA0/S0/in2_inv CLA0/C4/P0 0.20fF
+C256 s1 s3 0.22fF
+C257 CLA0/C4/G2 c0 0.32fF
+C258 CLA0/S1/outinv CLA0/S1/in2_inv 0.63fF
+C259 s2 CLA0/S2/in1_inv 0.16fF
+C260 a4 s6 0.22fF
+C261 CLA0/C4/P3 CLA0/S3/in1_inv 0.59fF
+C262 c0 CLA0/C3/D3 0.11fF
+C263 c0 b7 0.11fF
+C264 CLA1/C4/G1 CLA1/C2/D2 0.17fF
+C265 CLA1/P2/in2_inv b6 0.74fF
+C266 s0 CLA0/S0/in1_inv 0.16fF
+C267 s0 CLA0/C2/C2 0.11fF
+C268 CLA0/C4/P3 c0 0.21fF
+C269 b2 a4 0.11fF
+C270 CLA0/S0/outinv CLA0/S0/in2_inv 0.63fF
+C271 CLA1/P2/in2_inv a6 0.20fF
+C273 CLA0/C4/G0 c0 0.53fF
+C274 CLA1/C4/P3 CLA1/P3/outinv 0.22fF
+C275 b5 s5 0.22fF
+C276 vn CLA1/C2/D2 0.42fF
+C277 vn CLA1/P3/in1_inv 0.45fF
+C278 vp CLA1/P2/in2_inv 1.32fF
+C279 b4 b7 0.22fF
+C280 s5 CLA1/C4/G2 0.32fF
+C281 c4 s5 0.22fF
+C282 CLA0/C1/C1 CLA0/S1/in2_inv 0.74fF
+C283 b5 c4 0.22fF
+C284 a2 CLA0/G2/nand 0.27fF
+C285 s5 CLA1/C4/G1 0.42fF
+C286 b5 CLA1/P1/in1_inv 0.68fF
+C287 CLA1/C2/a_n8_54# CLA1/C4/G0 0.02fF
+C288 c0 CLA0/S0/in1_inv 0.68fF
+C289 b4 c8 0.22fF
+C290 CLA1/C4/P3 CLA1/C4/D4 0.25fF
+C291 CLA0/C2/D2 CLA0/C2/a_30_54# 0.59fF
+C292 b3 c4 0.22fF
+C293 CLA1/S2/outinv s6 0.22fF
+C294 CLA0/C2/C2 c0 0.11fF
+C295 b2 CLA0/C4/G1 0.11fF
+C296 s2 CLA0/C1/C1 0.21fF
+C297 b6 b7 0.22fF
+C298 CLA1/C4/G2 CLA1/C4/G1 0.32fF
+C299 b4 CLA1/P0/in1_inv 0.68fF
+C300 CLA1/C4/P3 CLA1/C3/C3 0.74fF
+C301 CLA1/P1/in2_inv CLA1/P1/outinv 0.63fF
+C302 CLA0/C4/G1 CLA0/C4/a_66_74# 0.05fF
+C303 CLA0/P3/in2_inv CLA0/C4/P3 0.16fF
+C304 CLA0/C4/G2 CLA0/C3/a_44_0# 0.01fF
+C305 vn CLA0/G2/nand 0.42fF
+C306 b7 a6 0.22fF
+C307 CLA1/P3/in2_inv a7 0.20fF
+C308 a7 s6 0.22fF
+C309 b6 c8 0.22fF
+C310 s6 CLA1/C2/C2 0.37fF
+C311 CLA0/C4/D4 CLA0/C4/a_66_74# 0.94fF
+C312 CLA0/P3/outinv CLA0/C4/P3 0.22fF
+C313 a2 b3 0.22fF
+C314 a3 b2 0.43fF
+C315 vp CLA0/C4/G2 1.28fF
+C316 a2 c4 0.22fF
+C317 c4 b7 0.33fF
+C318 CLA0/C3/D3 CLA0/C3/a_44_0# 0.14fF
+C319 CLA1/S3/outinv CLA1/C3/C3 0.20fF
+C320 CLA1/S1/in1_inv CLA1/C1/C1 0.68fF
+C321 CLA0/C4/G0 CLA0/C2/a_n8_54# 0.02fF
+C322 a6 c8 0.22fF
+C323 CLA1/C4/G3 s6 0.21fF
+C324 CLA1/C1/C1 CLA1/C3/C3 0.11fF
+C325 CLA1/C1/C1 CLA1/C1/D1 0.05fF
+C326 CLA0/C4/a_n8_74# CLA0/C4/a_2_74# 0.25fF
+C327 b2 a7 0.11fF
+C328 vn s5 2.33fF
+C329 vn b5 1.47fF
+C330 CLA0/C4/P1 b3 0.11fF
+C331 CLA0/C4/P0 CLA0/C4/G1 0.42fF
+C332 b2 CLA0/C4/P2 0.27fF
+C333 CLA0/C4/P1 c4 0.42fF
+C334 vp CLA0/G0/nand 0.25fF
+C335 CLA1/C4/P2 CLA1/C4/P3 0.21fF
+C336 vp CLA1/G1/nand 0.25fF
+C337 vp CLA0/C3/D3 0.23fF
+C338 CLA1/C4/G2 CLA1/C3/a_44_0# 0.01fF
+C339 CLA1/C3/D3 CLA1/C3/C3 0.05fF
+C340 vn CLA1/C4/G2 1.95fF
+C341 vp b7 3.35fF
+C342 CLA1/S3/in2_inv CLA1/C3/C3 0.74fF
+C343 c4 c8 0.32fF
+C344 b0 a5 0.11fF
+C345 a7 CLA1/C4/P1 0.11fF
+C346 s3 CLA0/C4/G2 0.32fF
+C347 vn b3 1.68fF
+C348 vp CLA0/C4/P3 1.33fF
+C349 vp CLA1/S1/outinv 1.07fF
+C350 CLA0/C4/P0 CLA0/C4/D4 0.21fF
+C351 vn c4 2.47fF
+C352 a1 a3 0.22fF
+C353 vn CLA1/P1/in1_inv 0.45fF
+C354 CLA0/C4/P0 CLA0/C3/C3 0.11fF
+C355 a0 CLA0/G0/nand 0.27fF
+C356 vn CLA0/C2/a_n8_0# 0.26fF
+C357 CLA1/C2/C2 CLA1/C4/P1 0.11fF
+C358 a7 CLA1/C4/G0 0.11fF
+C359 CLA1/C4/G1 CLA1/C3/a_44_0# 0.01fF
+C360 vn CLA1/C4/G1 2.98fF
+C361 CLA1/C4/G0 CLA1/C2/C2 0.11fF
+C362 vn CLA1/G0/nand 0.42fF
+C363 vp CLA1/P1/in2_inv 1.32fF
+C364 b1 CLA0/C4/G0 0.11fF
+C365 a2 CLA0/C4/P1 0.11fF
+C366 CLA0/C4/P0 a3 0.11fF
+C367 CLA1/C4/G3 CLA1/C4/P1 0.21fF
+C368 vp c8 2.07fF
+C369 vn CLA1/P2/in1_inv 0.45fF
+C370 s1 b5 0.11fF
+C371 CLA1/C3/D3 CLA1/C3/a_58_64# 0.05fF
+C372 vp CLA1/P0/in1_inv 0.97fF
+C373 b7 s4 0.22fF
+C374 s3 b7 0.11fF
+C375 CLA1/S1/in2_inv CLA1/C1/C1 0.74fF
+C376 CLA0/C4/P0 CLA0/C4/G3 0.21fF
+C377 CLA1/C4/G3 CLA1/C4/G0 0.21fF
+C378 CLA1/C4/P2 CLA1/C1/C1 0.21fF
+C379 CLA1/C4/G0 CLA1/C3/a_n8_64# 0.03fF
+C380 CLA1/C4/G3 CLA1/C4/a_n8_74# 0.07fF
+C381 c4 CLA1/C3/a_n8_0# 0.01fF
+C382 vn CLA1/P0/outinv 0.19fF
+C383 CLA0/C4/P0 CLA0/C4/P2 0.32fF
+C384 s3 CLA0/C4/P3 0.65fF
+C385 CLA1/C4/P1 CLA1/C4/a_66_74# 0.10fF
+C386 vn CLA0/C3/a_n8_0# 0.30fF
+C387 vn CLA1/LOAD0/OUT 0.15fF
+C388 vp CLA0/C4/G0 1.34fF
+C389 vn a2 2.54fF
+C390 s1 b3 0.22fF
+C391 vn CLA1/S0/in1_inv 0.45fF
+C392 CLA1/C4/G0 CLA1/C4/a_66_74# 0.04fF
+C393 s1 c4 0.32fF
+C394 vn CLA1/LOAD3/OUT 0.15fF
+C395 CLA1/C4/P2 CLA1/C3/D3 0.25fF
+C396 CLA0/C4/P0 CLA0/C4/a_88_0# 0.01fF
+C397 vn CLA0/C4/a_116_0# 0.05fF
+C398 CLA1/C4/P0 b7 0.11fF
+C399 a5 s7 0.22fF
+C400 s2 a5 0.11fF
+C401 vn CLA0/C4/P1 3.10fF
+C402 c8 s4 0.32fF
+C403 c0 CLA0/C1/a_10_50# 0.06fF
+C404 CLA0/P2/in1_inv a2 0.59fF
+C405 vp CLA0/P0/in2_inv 1.32fF
+C406 vn CLA1/C3/a_44_0# 0.48fF
+C407 s3 CLA0/C4/G0 0.53fF
+C408 a0 CLA0/P0/in2_inv 0.20fF
+C409 CLA0/P0/outinv vp 1.07fF
+C410 s1 a2 0.22fF
+C411 CLA1/C4/P0 c8 0.53fF
+C412 s7 CLA1/C3/C3 0.37fF
+C413 CLA1/C4/P0 CLA1/P0/in1_inv 0.16fF
+C414 s6 CLA1/LOAD2/OUT 0.06fF
+C415 vp CLA0/S0/in1_inv 0.97fF
+C416 CLA0/P2/in1_inv vn 0.45fF
+C417 a0 CLA0/P0/outinv 0.28fF
+C418 CLA0/C2/C2 vp 2.30fF
+C419 s1 CLA0/C4/P1 0.86fF
+C420 CLA1/C2/a_n8_0# CLA1/C4/G0 0.01fF
+C421 CLA0/S2/in2_inv vn 0.31fF
+C422 CLA1/C4/P0 CLA1/C3/a_n8_0# 0.01fF
+C423 s1 vn 2.11fF
+C424 CLA1/S2/in2_inv CLA1/C4/P2 0.20fF
+C425 CLA0/S1/in2_inv CLA0/S1/in1_inv 0.20fF
+C426 s0 b0 0.22fF
+C427 CLA0/C2/C2 s3 0.21fF
+C428 CLA0/P0/in1_inv CLA0/P0/in2_inv 0.20fF
+C429 CLA0/S2/outinv vn 0.19fF
+C430 s7 CLA1/C4/P2 0.42fF
+C431 CLA0/P0/in1_inv CLA0/P0/outinv 0.29fF
+C432 CLA1/S2/in1_inv CLA1/S2/in2_inv 0.20fF
+C433 CLA0/C2/D2 c0 0.10fF
+C434 CLA1/P3/in1_inv b7 0.68fF
+C436 CLA0/S2/outinv CLA0/S2/in2_inv 0.63fF
+C437 s0 s2 0.22fF
+C438 a4 a7 0.22fF
+C440 CLA1/P2/in2_inv CLA1/P2/in1_inv 0.20fF
+C441 CLA0/C4/G2 CLA0/G2/nand 0.05fF
+C442 c0 CLA0/C4/a_102_74# 0.11fF
+C444 b0 c0 0.22fF
+C445 CLA0/C4/P0 CLA0/C1/C1 0.11fF
+C446 vp CLA0/C1/a_10_50# 0.60fF
+C447 vn CLA1/P2/in2_inv 0.31fF
+C448 CLA0/C4/P0 CLA0/C1/D1 0.26fF
+C449 b5 CLA1/G1/nand 0.20fF
+C450 b3 CLA0/C4/G2 0.11fF
+C451 CLA0/C4/G2 c4 0.32fF
+C452 CLA0/C4/G1 CLA0/C4/D4 0.24fF
+C453 CLA1/P3/in2_inv CLA1/P3/outinv 0.63fF
+C454 CLA0/C4/G1 CLA0/C3/C3 0.11fF
+C455 s5 b7 0.22fF
+C456 b5 b7 0.22fF
+C457 CLA1/S1/outinv s5 0.22fF
+C458 a3 CLA0/C4/G1 0.11fF
+C459 CLA0/C2/a_n8_54# CLA0/C2/D2 0.25fF
+C460 CLA1/C4/G2 b7 0.11fF
+C461 a5 s6 0.22fF
+C462 CLA0/C4/G1 CLA0/C4/G3 0.21fF
+C463 c4 b7 0.22fF
+C464 c4 CLA1/C4/P3 0.21fF
+C465 CLA1/G1/nand CLA1/C4/G1 0.05fF
+C466 s5 c8 0.32fF
+C467 s2 c0 0.22fF
+C468 CLA1/P1/in2_inv b5 0.74fF
+C469 CLA0/C4/P2 CLA0/C4/G1 0.32fF
+C470 CLA0/C4/P3 c4 0.21fF
+C471 CLA0/C4/G1 CLA0/C3/a_58_64# 0.03fF
+C472 b3 CLA0/C4/P3 0.27fF
+C473 b5 c8 0.22fF
+C474 b7 CLA1/C4/G1 0.11fF
+C475 CLA1/S3/in1_inv CLA1/C3/C3 0.68fF
+C476 CLA1/C4/G2 c8 0.32fF
+C477 CLA1/C4/P3 CLA1/C4/a_2_74# 0.01fF
+C478 CLA0/C4/G3 CLA0/C4/D4 0.07fF
+C479 CLA0/C4/G3 CLA0/C3/C3 0.11fF
+C480 b2 a5 0.11fF
+C481 s6 CLA1/C3/C3 0.11fF
+C482 vp CLA1/C4/P3 1.33fF
+C483 CLA0/C4/P1 CLA0/C4/G2 0.32fF
+C485 CLA0/C4/P2 CLA0/C4/D4 0.25fF
+C486 CLA1/P1/in2_inv CLA1/P1/in1_inv 0.20fF
+C487 CLA0/C4/P2 CLA0/C3/C3 0.11fF
+C488 CLA1/C4/G1 c8 0.42fF
+C489 CLA1/C4/P3 CLA1/C4/a_n8_0# 0.01fF
+C490 CLA1/S2/outinv CLA1/C2/C2 0.20fF
+C491 CLA0/C4/D4 CLA0/C4/a_88_0# 0.34fF
+C492 vp CLA1/G3/nand 0.25fF
+C493 a3 CLA0/C4/P2 0.11fF
+C494 CLA0/C4/G0 b3 0.11fF
+C495 vn CLA0/C4/G2 1.95fF
+C496 a1 CLA0/G1/nand 0.27fF
+C497 a5 CLA1/C4/P1 0.44fF
+C498 CLA1/P0/in2_inv b4 0.74fF
+C499 CLA0/C4/G0 c4 0.53fF
+C500 c4 CLA1/C1/C1 0.11fF
+C501 CLA0/C4/P1 CLA0/C3/D3 0.09fF
+C502 CLA0/C4/G0 CLA0/C2/a_n8_0# 0.01fF
+C503 CLA0/C4/P2 CLA0/C4/G3 0.21fF
+C504 a5 CLA1/C4/G0 0.11fF
+C505 vp CLA0/C2/D2 0.25fF
+C506 CLA1/C4/P3 s4 0.21fF
+C507 CLA0/C4/P1 CLA0/C4/P3 0.21fF
+C508 CLA0/C4/P2 CLA0/C3/a_58_64# 0.01fF
+C509 vn CLA0/G0/nand 0.42fF
+C510 c4 CLA1/C3/D3 0.11fF
+C511 vn CLA1/G1/nand 0.42fF
+C512 CLA1/P0/outinv CLA1/P0/in1_inv 0.29fF
+C513 vp CLA0/LOAD1/OUT 0.30fF
+C514 CLA1/C4/P1 CLA1/C4/D4 0.26fF
+C515 CLA1/S1/in1_inv CLA1/C4/P1 0.59fF
+C516 vp CLA1/S3/outinv 1.07fF
+C517 vn CLA0/C3/D3 0.40fF
+C518 CLA1/C4/P1 CLA1/C3/C3 0.11fF
+C519 b0 a6 0.11fF
+C520 vn b7 1.89fF
+C521 vp CLA1/C1/C1 1.70fF
+C522 CLA1/C4/G0 CLA1/C4/D4 0.24fF
+C523 s7 b4 0.22fF
+C524 CLA1/C4/G0 CLA1/C3/C3 0.11fF
+C525 CLA1/C4/D4 CLA1/C4/a_n8_74# 0.27fF
+C526 vn CLA0/C4/P3 2.02fF
+C527 s2 b4 0.11fF
+C528 CLA1/C4/P2 s6 0.75fF
+C529 vn CLA1/S1/outinv 0.19fF
+C530 vp CLA0/C4/a_n8_74# 0.34fF
+C531 CLA0/C4/G0 CLA0/C3/a_n8_0# 0.01fF
+C532 CLA1/C4/P0 CLA1/C4/P3 0.21fF
+C533 a2 CLA0/C4/G0 0.11fF
+C534 vp CLA0/C3/a_30_64# 0.33fF
+C535 CLA0/P3/in1_inv a3 0.59fF
+C536 vp CLA0/P2/in2_inv 1.32fF
+C537 CLA1/C4/G3 CLA1/C2/C2 0.11fF
+C538 s1 CLA0/C4/G2 0.32fF
+C539 vp CLA1/C3/D3 0.23fF
+C540 vp CLA1/S3/in2_inv 1.32fF
+C541 CLA0/S3/in2_inv CLA0/C3/C3 0.74fF
+C542 CLA1/C4/D4 CLA1/C4/a_102_74# 0.30fF
+C543 vn CLA1/P1/in2_inv 0.31fF
+C544 CLA0/C4/G0 CLA0/C4/P1 0.42fF
+C545 vp CLA0/C4/a_102_74# 0.20fF
+C546 vn c8 1.91fF
+C547 b0 b1 0.22fF
+C548 vp CLA0/P2/outinv 1.07fF
+C549 a1 CLA0/P1/in2_inv 0.20fF
+C550 vn CLA1/P0/in1_inv 0.45fF
+C551 CLA0/C2/C2 c4 0.11fF
+C552 CLA1/C1/C1 s4 0.11fF
+C553 CLA0/S3/outinv CLA0/C3/C3 0.20fF
+C554 s7 b6 0.22fF
+C555 s2 b6 0.11fF
+C556 vn CLA0/C4/a_52_0# 0.57fF
+C557 s1 b7 0.11fF
+C558 CLA1/S2/in1_inv s6 0.16fF
+C559 CLA1/C3/a_30_64# CLA1/C3/a_58_64# 0.25fF
+C560 vn CLA0/C4/G0 1.76fF
+C561 s1 CLA0/C4/P3 0.21fF
+C562 a1 CLA0/P1/outinv 0.28fF
+C563 vp b0 2.42fF
+C564 CLA1/C4/G0 CLA1/C4/a_88_0# 0.01fF
+C565 CLA1/S1/in2_inv CLA1/C4/P1 0.20fF
+C566 s2 a6 0.11fF
+C567 s7 a6 0.22fF
+C568 CLA1/C4/P2 CLA1/C4/P1 0.32fF
+C569 CLA1/C4/P0 CLA1/C1/C1 0.11fF
+C570 CLA0/C4/P2 CLA0/S2/in1_inv 0.59fF
+C571 CLA1/C4/G0 CLA1/C4/P2 0.32fF
+C572 vn CLA1/C3/a_n8_0# 0.30fF
+C573 CLA0/P0/in2_inv vn 0.31fF
+C574 CLA1/C4/P2 CLA1/C4/a_n8_74# 0.09fF
+C575 CLA1/C2/a_n8_0# CLA1/C2/a_2_0# 0.11fF
+C576 CLA1/P0/in2_inv vp 1.32fF
+C577 a0 b0 1.01fF
+C578 CLA1/C4/P2 CLA1/C3/a_30_64# 0.07fF
+C579 vp CLA0/LOAD2/OUT 0.30fF
+C580 CLA1/C4/P0 CLA1/C3/D3 0.04fF
+C581 vn CLA1/C4/a_116_0# 0.05fF
+C582 s7 c4 0.22fF
+C583 vp CLA0/S1/in2_inv 1.32fF
+C584 s3 b0 0.22fF
+C585 s2 b1 0.22fF
+C586 s0 b2 0.22fF
+C587 CLA0/C2/C2 CLA0/C4/P1 0.11fF
+C588 CLA0/P1/in1_inv CLA0/P1/in2_inv 0.20fF
+C589 CLA0/P0/outinv vn 0.19fF
+C590 CLA1/S2/in2_inv vp 1.32fF
+C591 s1 CLA0/C4/G0 0.53fF
+C592 CLA1/C1/a_10_50# CLA1/C4/G0 0.02fF
+C593 vn CLA0/S0/in1_inv 0.45fF
+C594 vp s7 3.12fF
+C595 CLA0/P1/in1_inv CLA0/P1/outinv 0.29fF
+C596 CLA0/C2/C2 vn 0.81fF
+C597 s2 vp 2.69fF
+C598 CLA1/P2/outinv CLA1/C4/P2 0.22fF
+C599 s0 a1 0.22fF
+C600 s2 a0 0.22fF
+C602 CLA1/P3/in1_inv CLA1/C4/P3 0.16fF
+C603 CLA0/P0/in1_inv b0 0.68fF
+C604 CLA0/S3/outinv CLA0/S3/in2_inv 0.63fF
+C605 CLA1/C4/P0 CLA1/P0/in2_inv 0.16fF
+C606 CLA0/C4/G1 CLA0/C1/C1 0.11fF
+C607 s7 s4 0.22fF
+C608 s2 s3 0.22fF
+C609 s0 CLA0/C4/P0 0.96fF
+C610 CLA0/C2/C2 CLA0/S2/in2_inv 0.74fF
+C611 s1 CLA0/C2/C2 0.11fF
+C613 CLA0/C3/C3 CLA0/C1/C1 0.11fF
+C615 a5 a4 0.22fF
+C616 CLA1/C4/P0 s7 0.63fF
+C617 CLA0/S2/outinv CLA0/C2/C2 0.20fF
+C619 CLA0/C4/G3 CLA0/C1/C1 0.11fF
+C620 b2 c0 0.22fF
+C621 CLA0/C4/P2 CLA0/C1/C1 0.21fF
+C622 CLA0/S0/outinv s0 0.22fF
+C623 c0 CLA0/C3/a_n8_64# 0.11fF
+C625 CLA0/S0/in2_inv s0 0.16fF
+C626 CLA1/C4/P3 s5 0.21fF
+C627 a1 c0 0.22fF
+C630 b4 s6 0.22fF
+C631 CLA1/C4/P3 CLA1/C4/G2 0.11fF
+C632 CLA0/C4/G1 CLA0/G1/nand 0.05fF
+C633 CLA0/C4/P0 c0 1.26fF
+C634 CLA0/C4/G2 CLA0/C3/D3 0.17fF
+C635 CLA1/C4/P3 CLA1/C4/G1 0.21fF
+C636 CLA1/S0/outinv CLA1/S0/in2_inv 0.63fF
+C637 CLA0/C4/G1 CLA0/C2/a_30_54# 0.03fF
+C639 CLA0/C4/P3 CLA0/C4/G2 0.11fF
+C640 s6 b6 0.22fF
+C641 s5 CLA1/C1/C1 0.37fF
+C642 CLA0/S1/outinv CLA0/C1/C1 0.20fF
+C643 s6 a6 0.22fF
+C644 CLA1/C4/G2 CLA1/C1/C1 0.11fF
+C645 b6 CLA1/G2/nand 0.20fF
+C646 CLA0/S0/outinv c0 0.20fF
+C647 a7 CLA1/P3/outinv 0.28fF
+C648 CLA1/C4/G1 CLA1/C1/C1 0.11fF
+C649 CLA1/C4/G2 CLA1/C3/D3 0.17fF
+C650 CLA1/G2/nand a6 0.27fF
+C651 CLA0/C4/G0 CLA0/C4/G2 0.32fF
+C652 CLA0/C4/D4 CLA0/C4/a_2_74# 0.03fF
+C653 s0 a4 0.11fF
+C654 CLA1/P1/outinv CLA1/C4/P1 0.22fF
+C655 CLA0/S0/in2_inv c0 0.74fF
+C656 c4 s6 0.22fF
+C657 b2 a6 0.11fF
+C658 b7 c8 0.22fF
+C659 a5 a7 0.22fF
+C660 b6 CLA1/C4/P1 0.11fF
+C661 CLA1/C4/G1 CLA1/C3/D3 0.17fF
+C662 vn CLA1/C4/P3 2.02fF
+C663 CLA0/C4/D4 CLA0/C4/a_n8_0# 0.10fF
+C664 vp CLA1/S3/in1_inv 0.97fF
+C665 CLA0/C4/G0 CLA0/G0/nand 0.05fF
+C666 CLA1/C4/G0 b6 0.11fF
+C667 CLA0/C4/G0 CLA0/C3/D3 0.07fF
+C668 CLA0/C4/G3 CLA0/C4/a_2_74# 0.11fF
+C669 CLA0/C4/P1 CLA0/C2/D2 0.15fF
+C670 a3 CLA0/G3/nand 0.27fF
+C671 vp CLA1/P3/in2_inv 1.32fF
+C672 a6 CLA1/C4/P1 0.11fF
+C673 vp s6 2.91fF
+C674 vn CLA1/G3/nand 0.42fF
+C675 CLA0/C4/G0 CLA0/C4/P3 0.21fF
+C676 CLA0/C4/G3 CLA0/G3/nand 0.05fF
+C677 b1 b2 0.22fF
+C678 b0 b3 0.22fF
+C679 CLA1/C4/G0 a6 0.11fF
+C680 a2 CLA0/P2/in2_inv 0.20fF
+C681 b0 c4 0.22fF
+C682 CLA0/C4/G3 CLA0/C4/a_n8_0# 0.01fF
+C683 CLA1/C2/C2 CLA1/C3/C3 0.11fF
+C684 CLA0/C4/P0 CLA0/C2/a_n8_54# 0.10fF
+C685 vn CLA0/C2/D2 0.42fF
+C686 vp CLA1/G2/nand 0.25fF
+C687 c4 CLA1/C4/P1 0.42fF
+C688 CLA1/C4/G3 CLA1/C4/D4 0.07fF
+C689 vn CLA0/LOAD1/OUT 0.15fF
+C690 CLA0/C4/P1 CLA0/C3/a_30_64# 0.09fF
+C691 CLA0/C2/C2 CLA0/C4/G2 0.11fF
+C692 a2 CLA0/P2/outinv 0.28fF
+C693 vp b2 2.90fF
+C694 CLA1/C4/G3 CLA1/C3/C3 0.11fF
+C695 CLA1/C4/G1 CLA1/C4/a_52_0# 0.01fF
+C696 vn CLA1/S3/outinv 0.19fF
+C697 vp CLA0/C3/a_n8_64# 0.17fF
+C698 c4 CLA1/C4/G0 0.53fF
+C699 vn CLA1/C1/C1 0.60fF
+C700 s6 s4 0.22fF
+C701 CLA1/P2/outinv b6 0.20fF
+C702 s7 s5 0.22fF
+C703 CLA1/S2/outinv CLA1/C4/P2 0.28fF
+C704 CLA1/C4/D4 CLA1/C4/a_66_74# 0.94fF
+C705 vp CLA0/C4/a_66_74# 0.21fF
+C706 b5 s7 0.22fF
+C707 s2 b5 0.11fF
+C708 vn CLA0/P2/in2_inv 0.31fF
+C709 a0 b2 0.22fF
+C710 vp CLA1/LOAD1/OUT 0.30fF
+C711 b0 a2 0.43fF
+C712 vn CLA0/C3/a_30_64# 0.07fF
+C713 a1 b1 1.01fF
+C714 CLA1/C3/D3 CLA1/C3/a_44_0# 0.14fF
+C715 vn CLA1/C3/D3 0.40fF
+C716 vn CLA1/S3/in2_inv 0.31fF
+C717 vp CLA1/C4/P1 1.74fF
+C719 c4 CLA1/C4/a_102_74# 0.11fF
+C720 CLA1/P2/outinv a6 0.28fF
+C721 s7 CLA1/C4/G2 0.32fF
+C722 CLA1/C4/a_n8_74# CLA1/C4/a_2_74# 0.25fF
+C723 vp CLA1/C4/G0 1.34fF
+C724 CLA1/C4/P0 s6 0.63fF
+C725 vp CLA1/C4/a_n8_74# 0.34fF
+C726 CLA1/P0/in2_inv CLA1/P0/outinv 0.63fF
+C727 s2 b3 0.22fF
+C728 s3 b2 0.22fF
+C729 s0 CLA0/C4/G1 0.42fF
+C730 CLA0/C2/C2 CLA0/C4/P3 0.21fF
+C731 CLA0/C4/P0 b1 0.11fF
+C732 CLA0/P2/in1_inv CLA0/P2/in2_inv 0.20fF
+C733 vn CLA0/P2/outinv 0.19fF
+C734 s7 c4 0.22fF
+C735 a7 CLA1/C4/P2 0.11fF
+C736 vp CLA1/C3/a_30_64# 0.33fF
+C737 s2 c4 0.32fF
+C738 a1 vp 1.15fF
+C739 a4 c0 0.11fF
+C740 s1 CLA0/LOAD1/OUT 0.06fF
+C741 CLA0/C1/D1 CLA0/C1/C1 0.05fF
+C742 s7 CLA1/C4/G1 0.42fF
+C743 CLA1/C4/P2 CLA1/C2/C2 0.74fF
+C744 CLA1/S2/in1_inv CLA1/S2/outinv 0.29fF
+C746 vp CLA1/C4/a_102_74# 0.20fF
+C747 CLA0/P2/in1_inv CLA0/P2/outinv 0.29fF
+C748 b0 vn 1.05fF
+C749 vp CLA0/C4/P0 1.83fF
+C750 CLA1/C4/P1 s4 0.42fF
+C751 a0 a1 0.22fF
+C752 CLA1/C4/G3 CLA1/C4/P2 0.21fF
+C753 s0 CLA0/C3/C3 0.11fF
+C754 CLA1/C4/G0 s4 0.53fF
+C755 vn CLA1/C4/a_52_0# 0.57fF
+C756 CLA0/C4/P1 CLA0/S1/in2_inv 0.20fF
+C757 s3 a1 0.22fF
+C758 s2 a2 0.22fF
+C759 s0 a3 0.22fF
+C760 CLA1/P2/outinv vp 1.07fF
+C761 CLA1/P0/in2_inv vn 0.31fF
+C762 CLA0/C2/C2 CLA0/C4/G0 0.11fF
+C763 CLA0/P1/in1_inv b1 0.68fF
+C764 CLA0/P0/outinv CLA0/P0/in2_inv 0.63fF
+C765 a0 CLA0/C4/P0 0.44fF
+C766 vn CLA0/LOAD2/OUT 0.15fF
+C767 CLA1/C4/P0 CLA1/C4/P1 0.42fF
+C768 CLA1/S2/in1_inv CLA1/C2/C2 0.68fF
+C769 s0 CLA0/C4/G3 0.21fF
+C770 s7 CLA1/LOAD3/OUT 0.06fF
+C771 s0 a7 0.11fF
+C772 CLA1/C4/P0 CLA1/C4/G0 0.53fF
+C773 s3 CLA0/C4/P0 0.63fF
+C774 s2 CLA0/C4/P1 0.53fF
+C775 s0 CLA0/C4/P2 0.32fF
+C776 vn CLA0/S1/in2_inv 0.31fF
+C777 CLA1/S2/in2_inv vn 0.31fF
+C778 CLA0/P1/in1_inv vp 0.97fF
+C779 s1 b0 0.22fF
+C780 CLA0/S0/outinv vp 1.07fF
+C781 CLA1/C4/P0 CLA1/C4/a_102_74# 0.13fF
+C782 vp CLA1/C2/a_30_54# 0.17fF
+C783 vn s7 2.75fF
+C784 s2 vn 2.32fF
+C785 a4 b4 1.01fF
+C786 CLA0/S0/in2_inv vp 1.32fF
+C787 CLA0/P0/in1_inv CLA0/C4/P0 0.16fF
+C789 CLA0/C4/G1 c0 0.42fF
+C790 CLA0/S1/outinv CLA0/S1/in1_inv 0.29fF
+C791 s1 CLA0/S1/in2_inv 0.16fF
+C792 CLA1/P3/in2_inv CLA1/P3/in1_inv 0.20fF
+C793 CLA0/C3/C3 CLA0/S3/in1_inv 0.68fF
+C794 a4 b6 0.22fF
+C795 CLA0/S2/in2_inv s2 0.16fF
+C796 s1 s2 0.22fF
+C797 c0 CLA0/C4/D4 0.29fF
+C799 c0 CLA0/C3/C3 0.11fF
+C800 a4 a6 0.22fF
+C801 CLA0/S2/outinv s2 0.22fF
+C802 a3 c0 0.22fF
+C803 CLA0/C4/G3 c0 0.21fF
+C804 a4 c4 0.33fF
+C805 c0 a7 0.11fF
+C806 CLA0/C4/P2 c0 0.32fF
+C807 b1 a4 0.11fF
+C808 CLA1/C4/P1 CLA1/C2/D2 0.15fF
+C809 CLA1/C4/G0 CLA1/C2/D2 0.07fF
+C810 c0 CLA0/C4/a_88_0# 0.01fF
+C811 CLA0/C4/G0 CLA0/C1/a_10_50# 0.02fF
+C812 vp a4 1.16fF
+C813 b2 CLA0/G2/nand 0.20fF
+C815 CLA0/S3/in2_inv CLA0/S3/in1_inv 0.20fF
+C816 s5 s6 0.22fF
+C817 CLA1/C4/P3 b7 0.27fF
+C818 b5 s6 0.22fF
+C819 CLA1/C2/a_n8_54# c4 0.10fF
+C820 a4 s4 0.22fF
+C821 CLA0/C1/C1 CLA0/S1/in1_inv 0.68fF
+C822 s3 a4 0.11fF
+C823 CLA0/S3/outinv CLA0/S3/in1_inv 0.29fF
+C824 CLA1/C4/G2 s6 0.32fF
+C825 CLA1/G3/nand b7 0.20fF
+C826 c4 s6 0.22fF
+C827 a7 b4 0.43fF
+C828 CLA1/C4/P3 c8 0.21fF
+C829 CLA0/C4/G2 CLA0/C4/a_n8_74# 0.12fF
+C830 vp CLA1/C2/a_n8_54# 0.15fF
+C831 CLA0/C4/G2 CLA0/C3/a_30_64# 0.07fF
+C832 s6 CLA1/C4/G1 0.42fF
+C833 CLA1/C4/G2 CLA1/G2/nand 0.05fF
+C834 CLA1/C4/P0 a4 0.44fF
+C836 c4 CLA1/S0/outinv 0.20fF
+C837 s5 CLA1/LOAD1/OUT 0.06fF
+C838 CLA0/C2/a_n8_0# CLA0/C2/a_2_0# 0.11fF
+C839 CLA1/C2/a_30_54# CLA1/C2/D2 0.59fF
+C840 CLA0/C4/G1 CLA0/C3/a_44_0# 0.01fF
+C841 b2 c4 0.22fF
+C842 b2 b3 0.22fF
+C843 s5 CLA1/C4/P1 0.86fF
+C844 s0 CLA0/C1/C1 0.11fF
+C845 a3 CLA0/P3/in2_inv 0.20fF
+C846 b5 CLA1/C4/P1 0.27fF
+C847 a7 b6 0.43fF
+C848 CLA1/C4/G0 s5 0.53fF
+C849 CLA1/S1/outinv CLA1/C1/C1 0.20fF
+C850 CLA0/C3/D3 CLA0/C3/a_30_64# 0.27fF
+C851 b5 CLA1/C4/G0 0.11fF
+C852 CLA1/C4/G2 CLA1/C4/P1 0.32fF
+C853 CLA0/C4/P3 CLA0/C4/a_n8_74# 0.07fF
+C854 vp CLA1/S0/outinv 1.07fF
+C855 vp CLA0/C4/G1 2.12fF
+C856 a3 CLA0/P3/outinv 0.28fF
+C857 a7 a6 0.22fF
+C858 CLA1/C4/G0 CLA1/C4/G2 0.32fF
+C859 CLA1/C1/C1 c8 0.11fF
+C860 CLA1/C4/G2 CLA1/C4/a_n8_74# 0.12fF
+C861 CLA1/P1/in1_inv CLA1/C4/P1 0.16fF
+C862 CLA0/C4/G0 CLA0/C2/D2 0.07fF
+C863 CLA1/C4/G1 CLA1/C4/P1 0.42fF
+C864 CLA1/C4/G2 CLA1/C3/a_30_64# 0.07fF
+C865 vn CLA1/S3/in1_inv 0.45fF
+C866 a1 b3 0.22fF
+C867 b1 a3 0.43fF
+C868 b0 CLA0/G0/nand 0.20fF
+C869 a2 b2 1.01fF
+C870 a1 c4 0.22fF
+C871 CLA1/C4/G0 CLA1/C4/G1 0.42fF
+C872 CLA1/C4/P0 CLA1/C2/a_n8_54# 0.10fF
+C873 vp CLA0/C4/D4 0.39fF
+C874 CLA1/C4/G1 CLA1/C4/a_n8_74# 0.04fF
+C875 vp CLA0/C3/C3 1.96fF
+C876 vn CLA1/P3/in2_inv 0.31fF
+C877 vp CLA1/S2/outinv 1.07fF
+C878 a7 c4 0.33fF
+C879 CLA1/C4/G1 CLA1/C3/a_30_64# 0.11fF
+C880 CLA1/G0/nand CLA1/C4/G0 0.05fF
+C881 vn s6 2.54fF
+C882 CLA1/S0/outinv s4 0.22fF
+C884 b1 a7 0.11fF
+C885 CLA0/C4/P2 CLA0/C3/a_44_0# 0.01fF
+C886 c4 CLA1/C2/C2 0.11fF
+C887 CLA0/C4/P1 b2 0.11fF
+C888 s3 CLA0/C4/G1 0.42fF
+C889 CLA0/C4/P0 b3 0.11fF
+C890 CLA0/C3/a_n8_0# CLA0/C3/a_2_0# 0.11fF
+C891 CLA0/P3/in1_inv CLA0/P3/in2_inv 0.20fF
+C892 CLA0/C4/P0 c4 0.53fF
+C893 CLA0/C4/G0 CLA0/C3/a_30_64# 0.04fF
+C894 vp a3 1.57fF
+C895 vn CLA0/C2/a_2_0# 0.03fF
+C896 CLA0/C4/P0 CLA0/C2/a_n8_0# 0.01fF
+C897 vn CLA1/G2/nand 0.42fF
+C898 vp CLA0/C4/G3 1.16fF
+C899 CLA1/C4/G3 c4 0.21fF
+C900 CLA0/C4/G0 CLA0/C4/a_102_74# 0.05fF
+C901 CLA0/C4/P1 CLA0/C4/a_66_74# 0.10fF
+C902 c4 CLA1/C3/a_n8_64# 0.11fF
+C903 vp a7 1.79fF
+C904 CLA1/C4/P0 CLA1/S0/outinv 0.28fF
+C905 s2 CLA0/C4/G2 0.32fF
+C906 CLA0/P3/in1_inv CLA0/P3/outinv 0.29fF
+C907 vn b2 1.47fF
+C908 vp CLA0/C4/P2 1.47fF
+C909 vp CLA0/C3/a_58_64# 0.51fF
+C910 a1 a2 0.22fF
+C911 a0 a3 0.22fF
+C912 s3 CLA0/C3/C3 0.37fF
+C913 vp CLA1/C2/C2 2.30fF
+C914 CLA0/C2/C2 CLA0/C2/D2 0.05fF
+C915 CLA1/C4/G3 CLA1/C4/a_2_74# 0.11fF
+C916 CLA1/C4/D4 CLA1/C4/a_88_0# 0.34fF
+C917 vn CLA0/C4/a_66_74# 0.17fF
+C918 s3 a3 0.22fF
+C919 vn CLA1/LOAD1/OUT 0.15fF
+C920 vp CLA1/C4/G3 1.16fF
+C921 CLA1/S1/in2_inv CLA1/S1/in1_inv 0.20fF
+C922 CLA0/C4/P0 a2 0.11fF
+C923 CLA0/C4/P0 CLA0/C3/a_n8_0# 0.01fF
+C924 vn CLA0/C3/a_2_0# 0.05fF
+C925 CLA0/P2/in1_inv b2 0.68fF
+C926 CLA0/P1/outinv CLA0/P1/in2_inv 0.63fF
+C927 a1 CLA0/C4/P1 0.44fF
+C928 vp CLA1/C3/a_n8_64# 0.17fF
+C929 CLA1/P2/outinv CLA1/P2/in1_inv 0.29fF
+C930 vn CLA1/C4/P1 3.10fF
+C931 c0 CLA0/C1/C1 0.11fF
+C932 CLA1/C4/P2 CLA1/C4/D4 0.25fF
+C933 CLA1/P0/in2_inv CLA1/P0/in1_inv 0.20fF
+C934 s2 b7 0.11fF
+C935 s7 b7 0.22fF
+C936 CLA1/C4/P2 CLA1/C3/C3 0.11fF
+C937 s3 CLA0/C4/G3 0.21fF
+C938 CLA1/C4/G3 CLA1/C4/a_n8_0# 0.01fF
+C939 vn CLA1/C4/G0 1.76fF
+C940 s3 a7 0.11fF
+C941 a7 s4 0.22fF
+C942 vp CLA1/C4/a_66_74# 0.21fF
+C943 s3 CLA0/C4/P2 0.42fF
+C944 s2 CLA0/C4/P3 0.21fF
+C945 CLA0/C4/P0 CLA0/C4/P1 0.42fF
+C946 vn CLA1/C3/a_30_64# 0.07fF
+C947 CLA1/C2/C2 s4 0.11fF
+C948 c0 CLA0/C1/D1 0.22fF
+C949 vp CLA0/P3/in1_inv 0.97fF
+C950 a1 vn 2.34fF
+C951 b0 CLA0/P0/in2_inv 0.74fF
+C952 s1 b2 0.22fF
+C953 CLA1/C2/a_30_54# CLA1/C4/G1 0.03fF
+C955 s0 a5 0.11fF
+C956 CLA1/C4/G3 s4 0.21fF
+C957 vn CLA0/C4/P0 2.78fF
+C958 s7 c8 0.32fF
+C959 CLA1/C4/P0 a7 0.11fF
+C960 CLA0/P0/outinv b0 0.20fF
+C961 CLA0/S3/in2_inv vp 1.32fF
+C962 CLA1/C4/P2 CLA1/C3/a_58_64# 0.01fF
+C963 CLA1/C1/a_10_50# CLA1/C1/D1 0.05fF
+C964 CLA1/C4/P0 CLA1/C2/C2 0.11fF
+C965 CLA1/C2/a_n8_0# c4 0.01fF
+C966 vp CLA0/S2/in1_inv 0.97fF
+C967 CLA1/P2/outinv vn 0.19fF
+C968 s2 CLA0/C4/G0 0.53fF
+C969 CLA0/P1/in1_inv CLA0/C4/P1 0.16fF
+C970 CLA1/C4/P0 CLA1/C4/G3 0.21fF
+C971 CLA0/S3/outinv vp 1.07fF
+C972 CLA1/C4/P0 CLA1/C3/a_n8_64# 0.11fF
+C973 CLA1/C2/a_n8_54# CLA1/C2/D2 0.25fF
+C974 s1 a1 0.22fF
+C975 CLA0/S1/outinv vp 1.07fF
+C976 CLA0/P1/in1_inv vn 0.45fF
+C977 CLA0/S3/in2_inv s3 0.16fF
+C978 s1 CLA0/C4/P0 0.63fF
+C979 CLA0/S0/outinv vn 0.19fF
+C980 vn CLA1/C2/a_30_54# 0.12fF
+C981 a4 s5 0.22fF
+C982 CLA0/S3/outinv s3 0.22fF
+C983 CLA0/S0/in2_inv vn 0.31fF
+C984 b5 a4 0.22fF
+C985 CLA1/S2/in1_inv CLA1/C4/P2 0.59fF
+C986 CLA0/C2/C2 s2 0.37fF
+C987 b3 a4 0.11fF
+C988 vp CLA1/LOAD2/OUT 0.30fF
+C989 a4 c4 0.22fF
+C991 a5 c0 0.11fF
+C992 a4 CLA1/G0/nand 0.27fF
+C993 CLA1/C4/P0 CLA1/C2/a_n8_0# 0.01fF
+C994 CLA1/P3/in1_inv a7 0.59fF
+C995 a4 CLA1/P0/outinv 0.28fF
+C996 CLA1/C2/C2 CLA1/C2/D2 0.05fF
+C997 vp CLA0/C1/C1 1.70fF
+C998 vn a4 2.33fF
+C999 vp CLA0/C1/D1 0.09fF
+C1000 a5 b4 0.43fF
+C1001 b3 CLA0/C4/G1 0.11fF
+C1002 s3 CLA0/C1/C1 0.21fF
+C1003 CLA0/C4/G1 c4 0.42fF
+C1004 CLA1/S3/outinv CLA1/C4/P3 0.28fF
+C1005 CLA1/C4/P3 CLA1/C1/C1 0.21fF
+C1006 a5 CLA1/P1/outinv 0.28fF
+C1007 CLA1/P2/outinv CLA1/P2/in2_inv 0.63fF
+C1008 CLA1/P3/in2_inv b7 0.74fF
+C1009 s6 b7 0.22fF
+C1010 CLA1/C4/P3 CLA1/S3/in2_inv 0.20fF
+C1011 CLA0/C4/D4 c4 0.05fF
+C1012 s1 a4 0.11fF
+C1013 CLA0/C3/C3 c4 0.11fF
+C1014 a5 b6 0.22fF
+C1015 a7 s5 0.22fF
+C1016 b5 a7 0.43fF
+C1017 s5 CLA1/C2/C2 0.11fF
+C1018 CLA1/S0/outinv CLA1/S0/in1_inv 0.29fF
+C1019 a2 CLA0/C4/G1 0.11fF
+C1020 a3 b3 1.01fF
+C1021 a3 c4 0.22fF
+C1022 a5 a6 0.22fF
+C1023 a7 CLA1/C4/G2 0.11fF
+C1024 CLA0/C3/D3 CLA0/C3/a_n8_64# 0.25fF
+C1025 s6 c8 0.32fF
+C1026 CLA0/C4/G3 c4 0.21fF
+C1027 b3 a7 0.11fF
+C1028 CLA1/C4/G3 s5 0.21fF
+C1029 c4 a7 0.22fF
+C1030 CLA1/C4/G2 CLA1/C2/C2 0.11fF
+C1031 CLA0/C4/P2 b3 0.11fF
+C1032 CLA0/C4/P1 CLA0/C4/G1 0.42fF
+C1033 vp CLA0/LOAD3/OUT 0.30fF
+C1034 b1 CLA0/G1/nand 0.20fF
+C1035 s0 c0 0.38fF
+C1036 CLA0/C4/P2 c4 0.32fF
+C1037 a7 CLA1/C4/G1 0.11fF
+C1038 c4 CLA1/S0/in2_inv 0.74fF
+C1039 CLA1/C4/G3 CLA1/C4/G2 0.11fF
+C1040 CLA1/S3/outinv CLA1/S3/in2_inv 0.63fF
+C1041 a5 c4 0.33fF
+C1042 b7 CLA1/C4/P1 0.11fF
+C1043 CLA1/C4/G1 CLA1/C2/C2 0.11fF
+C1044 vp CLA1/P3/outinv 1.07fF
+C1045 vn CLA1/S0/outinv 0.19fF
+C1046 b1 a5 0.11fF
+C1047 CLA0/C4/P0 CLA0/C4/G2 0.32fF
+C1048 vp CLA0/G1/nand 0.25fF
+C1049 vn CLA0/C4/G1 2.98fF
+C1050 a2 a3 0.22fF
+C1051 CLA0/C4/P1 CLA0/C4/D4 0.26fF
+C1052 CLA1/C4/G0 b7 0.11fF
+C1053 CLA1/S1/outinv CLA1/C4/P1 0.28fF
+C1054 CLA0/C4/P1 CLA0/C3/C3 0.11fF
+C1055 CLA1/C4/G3 CLA1/C4/G1 0.21fF
+C1056 vp CLA0/C2/a_30_54# 0.17fF
+C1057 vp CLA1/S0/in2_inv 1.32fF
+C1058 c4 CLA1/C4/D4 0.29fF
+C1059 s3 CLA0/LOAD3/OUT 0.06fF
+C1060 c4 CLA1/C3/C3 0.11fF
+C1061 vp a5 1.37fF
+C1062 CLA0/C4/P1 a3 0.11fF
+C1063 CLA0/C4/G0 b2 0.11fF
+C1064 CLA0/P3/in1_inv b3 0.68fF
+C1065 CLA0/P2/outinv CLA0/P2/in2_inv 0.63fF
+C1066 a2 CLA0/C4/P2 0.44fF
+C1067 c4 CLA1/C1/D1 0.22fF
+C1068 CLA1/P1/in2_inv CLA1/C4/P1 0.16fF
+C1069 CLA0/C4/G0 CLA0/C3/a_n8_64# 0.03fF
+C1070 vn CLA0/C4/D4 0.46fF
+C1071 CLA1/C4/P1 c8 0.42fF
+C1072 CLA1/C4/G1 CLA1/C4/a_66_74# 0.05fF
+C1073 CLA0/C4/P0 CLA0/C3/D3 0.04fF
+C1074 vn CLA0/C3/C3 0.81fF
+C1075 vn CLA1/S2/outinv 0.19fF
+C1076 CLA0/C4/P1 CLA0/C4/G3 0.21fF
+C1077 CLA1/C4/G0 c8 0.53fF
+C1078 CLA0/C4/G0 CLA0/C4/a_66_74# 0.04fF
+C1079 CLA1/C4/D4 CLA1/C4/a_2_74# 0.03fF
+C1080 s7 CLA1/C4/P3 0.65fF
+C1081 CLA0/C4/P1 CLA0/C4/P2 0.32fF
+C1082 CLA0/C4/P0 CLA0/C4/P3 0.21fF
+C1083 vn CLA1/C2/a_2_0# 0.03fF
+C1084 CLA1/C4/P2 b6 0.27fF
+C1085 vp CLA1/S1/in1_inv 0.97fF
+C1086 vp CLA0/C4/a_2_74# 1.36fF
+C1087 vn a3 2.79fF
+C1088 b1 CLA0/P1/in2_inv 0.74fF
+C1089 vp CLA1/C4/D4 0.39fF
+C1090 s1 CLA0/C4/G1 0.42fF
+C1091 vp CLA1/C1/D1 0.09fF
+C1092 vp CLA1/C3/C3 1.96fF
+C1093 CLA0/C4/a_88_0# CLA0/C4/a_116_0# 0.11fF
+C1094 CLA1/S0/in2_inv s4 0.16fF
+C1095 vp CLA0/G3/nand 0.25fF
+C1096 vn CLA0/C4/G3 0.88fF
+C1097 CLA1/C4/D4 CLA1/C4/a_n8_0# 0.10fF
+C1098 vn a7 3.01fF
+C1099 CLA1/C4/P2 a6 0.44fF
+C1100 s3 a5 0.11fF
+C1101 a5 s4 0.22fF
+C1102 vn CLA0/C4/P2 2.35fF
+C1103 s0 b4 0.11fF
+C1104 vn CLA0/C3/a_58_64# 0.07fF
+C1105 a1 CLA0/C4/G0 0.11fF
+C1106 CLA0/P1/outinv b1 0.20fF
+C1107 vp CLA0/P1/in2_inv 1.32fF
+C1108 vn CLA1/C2/C2 0.81fF
+C1110 c4 CLA1/C4/a_88_0# 0.01fF
+C1111 s1 CLA0/C3/C3 0.11fF
+C1112 CLA1/C4/G0 CLA1/C3/a_n8_0# 0.01fF
+C1113 vn CLA0/C4/a_88_0# 0.30fF
+C1114 CLA1/C4/P0 CLA1/S0/in2_inv 0.20fF
+C1115 vn CLA1/C4/G3 0.88fF
+C1116 CLA0/C4/P0 CLA0/C4/G0 0.53fF
+C1117 CLA0/P2/in1_inv CLA0/C4/P2 0.16fF
+C1118 c4 CLA1/C4/P2 0.32fF
+C1119 vp CLA1/C3/a_58_64# 0.51fF
+C1120 CLA1/C3/C3 s4 0.11fF
+C1121 CLA1/C4/P0 a5 0.11fF
+C1122 s7 CLA1/S3/outinv 0.22fF
+C1123 vp CLA0/P1/outinv 1.07fF
+C1124 s1 a3 0.22fF
+C1125 s7 CLA1/C1/C1 0.21fF
+C1126 s0 b6 0.11fF
+C1127 vn CLA1/C4/a_66_74# 0.17fF
+C1128 s1 CLA0/C4/G3 0.21fF
+C1129 vn CLA1/C3/a_2_0# 0.05fF
+C1130 s1 a7 0.11fF
+C1131 CLA0/P3/in1_inv vn 0.45fF
+C1132 CLA0/P0/in2_inv CLA0/C4/P0 0.16fF
+C1133 CLA0/S2/in2_inv CLA0/C4/P2 0.20fF
+C1134 CLA1/S1/in2_inv vp 1.32fF
+C1135 s1 CLA0/C4/P2 0.32fF
+C1136 CLA1/C4/P0 CLA1/C4/D4 0.21fF
+C1137 s7 CLA1/S3/in2_inv 0.16fF
+C1138 s0 CLA0/LOAD0/OUT 0.06fF
+C1139 vp CLA1/C4/P2 1.47fF
+C1140 s0 a6 0.11fF
+C1141 CLA1/C4/P0 CLA1/C3/C3 0.11fF
+C1142 CLA1/C4/P0 CLA1/C1/D1 0.26fF
+C1143 CLA1/C1/a_10_50# c4 0.06fF
+C1144 vp CLA0/S1/in1_inv 0.97fF
+C1145 CLA0/P0/outinv CLA0/C4/P0 0.22fF
+C1146 CLA0/S3/in2_inv vn 0.31fF
+C1147 CLA0/S2/outinv CLA0/C4/P2 0.28fF
+C1148 CLA0/S1/outinv CLA0/C4/P1 0.28fF
+C1149 vn CLA0/S2/in1_inv 0.45fF
+C1150 CLA0/C4/P0 CLA0/S0/in1_inv 0.59fF
+C1151 s0 b1 0.22fF
+C1152 s2 b0 0.22fF
+C1153 vp CLA1/C1/a_10_50# 0.60fF
+C1154 CLA0/C2/C2 CLA0/C4/P0 0.11fF
+C1155 CLA0/S3/outinv vn 0.19fF
+C1156 CLA1/C4/P2 s4 0.32fF
+C1157 CLA1/S2/in1_inv vp 0.97fF
+C1158 CLA0/S1/outinv vn 0.19fF
+C1159 CLA1/C4/P0 CLA1/C4/a_88_0# 0.01fF
+C1160 c0 b4 0.11fF
+C1161 CLA1/C2/a_n8_0# vn 0.26fF
+C1162 s0 vp 2.27fF
+C1163 s2 CLA0/LOAD2/OUT 0.06fF
+C1164 CLA1/C4/P0 CLA1/C4/P2 0.32fF
+C1165 CLA1/P3/in1_inv CLA1/P3/outinv 0.29fF
+C1166 CLA0/S2/in2_inv CLA0/S2/in1_inv 0.20fF
+C1167 CLA0/S0/outinv CLA0/S0/in1_inv 0.29fF
+C1168 s0 a0 0.22fF
+C1169 c4 CLA0/C1/C1 0.11fF
+C1170 CLA0/S1/outinv s1 0.22fF
+C1171 CLA0/C2/a_n8_54# c0 0.10fF
+C1172 c0 b6 0.11fF
+C1173 a4 b7 0.22fF
+C1174 s0 s3 0.22fF
+C1175 CLA0/S2/outinv CLA0/S2/in1_inv 0.29fF
+C1176 CLA0/S0/in2_inv CLA0/S0/in1_inv 0.20fF
+C1177 vn CLA1/LOAD2/OUT 0.15fF
+C1178 CLA1/C4/P0 CLA1/C1/a_10_50# 0.05fF
+C1179 c0 a6 0.11fF
+C1180 a4 c8 0.22fF
+C1181 a4 CLA1/P0/in1_inv 0.59fF
+C1182 b1 c0 0.22fF
+C1183 CLA0/C4/P1 CLA0/C1/C1 0.74fF
+C1184 vp CLA0/S3/in1_inv 0.97fF
+C1186 CLA1/S3/in1_inv CLA1/C4/P3 0.59fF
+C1187 CLA0/C4/G2 CLA0/C4/G1 0.32fF
+C1188 vp c0 3.39fF
+C1189 vn CLA0/C1/C1 0.60fF
+C1190 CLA1/P3/in2_inv CLA1/C4/P3 0.16fF
+C1191 b4 b6 0.22fF
+C1192 CLA1/C4/P3 s6 0.21fF
+C1193 vn CLA0/C1/D1 0.05fF
+C1194 CLA0/C4/P0 CLA0/C1/a_10_50# 0.05fF
+C1195 a0 c0 0.22fF
+C1196 s3 CLA0/S3/in1_inv 0.16fF
+C1197 CLA0/C4/G2 CLA0/C3/C3 0.11fF
+C1198 CLA0/C4/G1 CLA0/C3/D3 0.17fF
+C1199 b4 a6 0.43fF
+C1200 a5 s5 0.22fF
+C1201 s3 c0 0.22fF
+C1202 a5 b5 1.01fF
+C1203 CLA0/C4/P3 CLA0/C4/G1 0.21fF
+C1204 a3 CLA0/C4/G2 0.11fF
+C1205 CLA1/S3/in1_inv CLA1/S3/outinv 0.29fF
+C1206 s1 CLA0/C1/C1 0.37fF
+C1207 CLA0/C4/G2 CLA0/C4/G3 0.11fF
+C1208 c4 b4 0.33fF
+C1209 CLA0/C3/D3 CLA0/C3/C3 0.05fF
+C1210 CLA1/S1/in1_inv s5 0.16fF
+C1212 b3 a5 0.11fF
+C1213 CLA0/C4/P2 CLA0/C4/G2 0.32fF
+C1214 a5 c4 0.22fF
+C1215 CLA1/C4/P3 CLA1/C4/P1 0.21fF
+C1216 s6 CLA1/C1/C1 0.21fF
+C1217 s5 CLA1/C3/C3 0.11fF
+C1218 b6 a6 1.01fF
+C1219 CLA0/C4/P3 CLA0/C4/D4 0.25fF
+C1220 CLA0/C4/G2 CLA0/C3/a_58_64# 0.11fF
+C1221 a5 CLA1/P1/in1_inv 0.59fF
+C1222 CLA0/C4/P3 CLA0/C3/C3 0.74fF
+C1223 CLA1/S3/in1_inv CLA1/S3/in2_inv 0.20fF
+C1224 CLA1/C4/G0 CLA1/C4/P3 0.21fF
+C1225 CLA1/C4/P3 CLA1/C4/a_n8_74# 0.07fF
+C1226 CLA0/C4/G1 CLA0/C4/a_52_0# 0.01fF
+C1227 CLA1/C4/G2 CLA1/C3/C3 0.11fF
+C1228 vp b4 2.64fF
+C1229 CLA0/C4/G0 CLA0/C4/G1 0.42fF
+C1230 CLA0/P3/outinv CLA0/P3/in2_inv 0.63fF
+C1231 a3 CLA0/C4/P3 0.44fF
+C1232 CLA0/C4/P2 CLA0/C3/D3 0.25fF
+C1233 CLA0/C3/D3 CLA0/C3/a_58_64# 0.05fF
+C1234 c4 b6 0.33fF
+C1235 a7 b7 1.01fF
+C1236 CLA0/C4/P3 CLA0/C4/G3 0.21fF
+C1237 b3 CLA0/G3/nand 0.20fF
+C1238 CLA1/C4/G1 CLA1/C4/D4 0.24fF
+C1239 CLA1/C4/G1 CLA1/C3/C3 0.11fF
+C1240 CLA1/S0/in2_inv CLA1/S0/in1_inv 0.20fF
+C1241 CLA0/C4/P2 CLA0/C4/P3 0.21fF
+C1242 vn CLA0/LOAD3/OUT 0.15fF
+C1243 vp CLA1/P1/outinv 1.07fF
+C1244 b2 CLA0/P2/in2_inv 0.74fF
+C1245 CLA0/C4/G0 CLA0/C4/D4 0.24fF
+C1246 c4 a6 0.33fF
+C1247 CLA0/C4/G0 CLA0/C3/C3 0.11fF
+C1248 b1 a6 0.11fF
+C1249 CLA0/C4/P1 CLA0/C2/a_30_54# 0.08fF
+C1250 CLA1/C4/G2 CLA1/C3/a_58_64# 0.11fF
+C1251 vp CLA0/C2/a_n8_54# 0.15fF
+C1252 vn CLA1/P3/outinv 0.19fF
+C1253 vp b6 3.11fF
+C1254 CLA1/C1/C1 CLA1/C4/P1 0.74fF
+C1255 a7 c8 0.22fF
+C1256 s3 b4 0.11fF
+C1257 b4 s4 0.22fF
+C1258 CLA1/S1/in2_inv s5 0.16fF
+C1259 vn CLA0/G1/nand 0.42fF
+C1260 CLA1/C4/P2 s5 0.32fF
+C1261 CLA1/C4/G0 CLA1/C1/C1 0.11fF
+C1262 CLA0/C4/G0 a3 0.11fF
+C1263 vp CLA0/P3/in2_inv 1.32fF
+C1264 CLA0/P2/outinv b2 0.20fF
+C1265 CLA1/C2/C2 c8 0.11fF
+C1266 vp CLA0/LOAD0/OUT 0.30fF
+C1267 CLA1/C4/G1 CLA1/C3/a_58_64# 0.03fF
+C1268 CLA1/C4/P1 CLA1/C3/D3 0.09fF
+C1269 CLA0/C4/G0 CLA0/C4/G3 0.21fF
+C1270 CLA0/C4/P0 CLA0/C2/D2 0.03fF
+C1271 vn CLA0/C2/a_30_54# 0.12fF
+C1272 vp a6 1.57fF
+C1273 vn CLA1/S0/in2_inv 0.31fF
+C1274 vn a5 2.55fF
+C1275 CLA0/C4/G0 CLA0/C4/P2 0.32fF
+C1276 CLA0/P3/in1_inv CLA0/C4/P3 0.16fF
+C1277 CLA1/C4/G3 c8 0.21fF
+C1278 CLA1/C4/P2 CLA1/C4/G2 0.32fF
+C1279 CLA1/C4/G0 CLA1/C3/D3 0.07fF
+C1280 b0 b2 0.22fF
+C1281 CLA1/C4/P0 b4 0.27fF
+C1282 CLA0/C2/C2 CLA0/C4/G1 0.11fF
+C1283 vp CLA0/P3/outinv 1.07fF
+C1284 CLA1/C3/D3 CLA1/C3/a_30_64# 0.27fF
+C1285 b6 s4 0.22fF
+C1286 CLA1/LOAD3/OUT vn 0.25fF
+C1287 CLA1/LOAD2/OUT vn 0.25fF
+C1288 CLA1/LOAD1/OUT vn 0.25fF
+C1289 CLA1/C4/a_116_0# vn 0.00fF  
+C1290 CLA1/C4/a_88_0# vn 0.00fF  
+C1291 CLA1/C4/a_n8_0# vn 0.00fF  
+C1292 CLA1/C4/a_2_74# vn 0.00fF  
+C1293 CLA1/C4/a_n8_74# vn 0.00fF  
+C1294 c8 vn 0.20fF
+C1295 CLA1/C4/D4 vn 0.20fF
+C1296 CLA1/LOAD0/OUT vn 0.25fF
+C1297 CLA1/C3/a_58_64# vn 0.00fF  
+C1298 CLA1/C3/a_30_64# vn 0.00fF  
+C1299 CLA1/C3/a_n8_64# vn 0.00fF  
+C1300 CLA1/C3/C3 vn 0.51fF
+C1301 CLA1/C3/D3 vn 0.34fF
+C1302 CLA1/C1/D1 vn 0.34fF  
+C1303 c4 vn 16.17fF
+C1304 CLA1/C2/a_30_54# vn 0.00fF  
+C1305 CLA1/C2/D2 vn 0.12fF  
+C1306 CLA1/C4/G3 vn 0.29fF
+C1307 CLA1/G3/nand vn 0.19fF
+C1308 CLA1/G2/nand vn 0.19fF
+C1309 CLA1/C4/G1 vn 0.35fF
+C1310 CLA1/G1/nand vn 0.19fF
+C1311 CLA1/C4/G0 vn 0.54fF
+C1312 CLA1/G0/nand vn 0.19fF
+C1313 CLA1/C4/P3 vn 0.41fF
+C1314 CLA1/P3/outinv vn 0.23fF
+C1315 CLA1/P3/in2_inv vn 0.25fF
+C1316 b7 vn 0.32fF
+C1317 CLA1/P3/in1_inv vn 0.75fF
+C1318 CLA1/C4/P2 vn 0.45fF
+C1319 CLA1/P2/outinv vn 0.23fF
+C1320 CLA1/P2/in2_inv vn 0.25fF
+C1321 b6 vn 0.32fF
+C1322 CLA1/P2/in1_inv vn 0.75fF
+C1323 a6 vn 0.34fF
+C1324 CLA1/P1/outinv vn 0.23fF
+C1325 CLA1/P1/in2_inv vn 0.25fF
+C1326 b5 vn 0.32fF
+C1327 CLA1/P1/in1_inv vn 0.75fF
+C1328 a5 vn 0.34fF
+C1329 CLA1/C4/P0 vn 0.60fF
+C1330 CLA1/P0/outinv vn 0.23fF
+C1331 CLA1/P0/in2_inv vn 0.25fF
+C1332 b4 vn 0.32fF
+C1333 CLA1/P0/in1_inv vn 0.75fF
+C1334 a4 vn 0.34fF
+C1335 s7 vn 0.39fF
+C1336 CLA1/S3/outinv vn 0.23fF
+C1337 CLA1/S3/in2_inv vn 0.25fF
+C1338 CLA1/S3/in1_inv vn 0.75fF
+C1339 s6 vn 0.39fF
+C1340 CLA1/S2/outinv vn 0.23fF
+C1341 CLA1/S2/in2_inv vn 0.25fF
+C1342 CLA1/C2/C2 vn 0.27fF
+C1343 CLA1/S2/in1_inv vn 0.75fF
+C1344 s4 vn 0.39fF
+C1345 CLA1/S0/outinv vn 0.23fF
+C1346 CLA1/S0/in2_inv vn 0.25fF
+C1347 CLA1/S0/in1_inv vn 0.75fF
+C1348 CLA1/S1/outinv vn 0.23fF
+C1349 CLA1/S1/in2_inv vn 0.25fF
+C1350 CLA1/C1/C1 vn 0.46fF
+C1351 CLA1/S1/in1_inv vn 0.75fF
+C1352 CLA0/LOAD3/OUT vn 0.25fF
+C1353 CLA0/LOAD2/OUT vn 0.25fF
+C1354 CLA0/LOAD1/OUT vn 0.25fF
+C1355 CLA0/C4/a_116_0# vn 0.00fF  
+C1356 CLA0/C4/a_88_0# vn 0.00fF  
+C1357 CLA0/C4/a_n8_0# vn 0.00fF  
+C1358 CLA0/C4/a_2_74# vn 0.00fF  
+C1359 CLA0/C4/a_n8_74# vn 0.00fF  
+C1360 c4 vn 0.44fF
+C1361 CLA0/C4/D4 vn 0.20fF
+C1362 CLA0/LOAD0/OUT vn 0.25fF
+C1363 CLA0/C3/a_58_64# vn 0.00fF  
+C1364 CLA0/C3/a_30_64# vn 0.00fF  
+C1365 CLA0/C3/a_n8_64# vn 0.00fF  
+C1366 CLA0/C3/C3 vn 0.51fF
+C1367 CLA0/C3/D3 vn 0.34fF
+C1368 CLA0/C1/D1 vn 0.34fF  
+C1369 CLA0/C2/a_30_54# vn 0.00fF  
+C1370 CLA0/C2/D2 vn 0.12fF  
+C1371 CLA0/C4/G3 vn 0.29fF
+C1372 CLA0/G3/nand vn 0.19fF
+C1373 CLA0/G2/nand vn 0.19fF
+C1374 CLA0/C4/G1 vn 0.35fF
+C1375 CLA0/G1/nand vn 0.19fF
+C1376 CLA0/C4/G0 vn 0.54fF
+C1377 CLA0/G0/nand vn 0.19fF
+C1378 CLA0/C4/P3 vn 0.41fF
+C1379 CLA0/P3/outinv vn 0.23fF
+C1380 CLA0/P3/in2_inv vn 0.25fF
+C1381 b3 vn 0.32fF
+C1382 CLA0/P3/in1_inv vn 0.75fF
+C1383 CLA0/C4/P2 vn 0.45fF
+C1384 CLA0/P2/outinv vn 0.23fF
+C1385 CLA0/P2/in2_inv vn 0.25fF
+C1386 b2 vn 0.32fF
+C1387 CLA0/P2/in1_inv vn 0.75fF
+C1388 CLA0/P1/outinv vn 0.23fF
+C1389 CLA0/P1/in2_inv vn 0.25fF
+C1390 CLA0/P1/in1_inv vn 0.75fF
+C1391 a1 vn 0.34fF
+C1393 vp vn 282.54fF
+C1394 CLA0/C4/P0 vn 0.60fF
+C1395 CLA0/P0/outinv vn 0.23fF
+C1396 CLA0/P0/in2_inv vn 0.25fF
+C1397 b0 vn 0.32fF
+C1398 CLA0/P0/in1_inv vn 0.75fF
+C1399 a0 vn 0.34fF
+C1400 s3 vn 0.39fF
+C1401 CLA0/S3/outinv vn 0.23fF
+C1402 CLA0/S3/in2_inv vn 0.25fF
+C1403 CLA0/S3/in1_inv vn 0.75fF
+C1404 s2 vn 0.39fF
+C1405 CLA0/S2/outinv vn 0.23fF
+C1406 CLA0/S2/in2_inv vn 0.25fF
+C1407 CLA0/C2/C2 vn 0.27fF
+C1408 CLA0/S2/in1_inv vn 0.75fF
+C1409 s0 vn 0.39fF
+C1410 CLA0/S0/outinv vn 0.23fF
+C1411 CLA0/S0/in2_inv vn 0.25fF
+C1412 CLA0/S0/in1_inv vn 0.75fF
+C1413 CLA0/S1/outinv vn 0.23fF
+C1414 CLA0/S1/in2_inv vn 0.25fF
+C1415 CLA0/C1/C1 vn 0.46fF
+C1416 CLA0/S1/in1_inv vn 0.75fF
+.ends NORMAL_p

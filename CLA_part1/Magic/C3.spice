@@ -1,0 +1,97 @@
+* SPICE3 file created from C3.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_44_0# P1 a_n8_0# gnd nfet w=40 l=2
++  ad=584 pd=146 as=740 ps=200
+M1001 D3 P2 a_44_0# gnd nfet w=40 l=2
++  ad=710 pd=120 as=0 ps=0
+M1002 a_58_64# P2 D3 vdd pfet w=27 l=2
++  ad=1176 pd=254 as=1401 ps=288
+M1003 a_30_64# G0 a_n8_64# vdd pfet w=80 l=2
++  ad=1480 pd=360 as=1600 ps=360
+M1004 gnd G2 D3 gnd nfet w=10 l=2
++  ad=617 pd=184 as=0 ps=0
+M1005 a_30_64# G1 a_58_64# vdd pfet w=80 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 gnd Cin a_2_0# gnd nfet w=40 l=2
++  ad=0 pd=0 as=480 ps=104
+M1007 a_n8_0# G0 gnd gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 D3 P0 a_n8_64# vdd pfet w=80 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 D3 P1 a_30_64# vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 a_n8_64# Cin D3 vdd pfet w=80 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 a_2_0# P0 a_n8_0# gnd nfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 a_44_0# G1 gnd gnd nfet w=13 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 a_58_64# G2 vdd vdd pfet w=80 l=2
++  ad=0 pd=0 as=740 ps=226
+C0 Cin a_n8_64# 0.01fF
+C1 P1 vdd 0.06fF
+C2 G0 gnd 0.24fF
+C3 P1 D3 0.01fF
+C4 Cin gnd 0.13fF
+C5 a_n8_0# P0 0.01fF
+C6 G1 a_44_0# 0.01fF
+C7 a_n8_64# P0 0.01fF
+C8 C3 gnd 0.21fF
+C9 gnd P0 0.13fF
+C10 gnd a_n8_0# 0.30fF
+C11 gnd a_44_0# 0.41fF
+C12 G2 a_44_0# 0.01fF
+C13 G1 a_30_64# 0.01fF
+C14 G1 gnd 0.28fF
+C15 vdd D3 0.23fF
+C16 P2 vdd 0.06fF
+C17 a_2_0# a_n8_0# 0.11fF
+C18 P2 D3 0.16fF
+C19 G2 a_30_64# 0.01fF
+C20 G2 gnd 0.30fF
+C21 a_58_64# a_30_64# 0.25fF
+C22 G2 a_58_64# 0.01fF
+C23 vdd G0 0.06fF
+C24 G0 D3 0.01fF
+C25 a_2_0# gnd 0.05fF
+C26 Cin vdd 0.06fF
+C27 Cin D3 0.01fF
+C28 P1 a_30_64# 0.01fF
+C29 P1 gnd 0.13fF
+C30 vdd C3 0.29fF
+C31 C3 D3 0.05fF
+C32 vdd P0 0.06fF
+C33 D3 a_44_0# 0.14fF
+C34 G1 vdd 0.06fF
+C35 G1 D3 0.10fF
+C36 P2 a_44_0# 0.01fF
+C37 vdd a_n8_64# 0.17fF
+C38 D3 a_n8_64# 0.25fF
+C39 a_30_64# vdd 0.33fF
+C40 G2 vdd 0.06fF
+C41 a_30_64# D3 0.27fF
+C42 gnd D3 0.35fF
+C43 G2 D3 0.10fF
+C44 a_58_64# vdd 0.51fF
+C45 G0 a_n8_0# 0.01fF
+C46 a_58_64# D3 0.05fF
+C47 a_30_64# P2 0.01fF
+C48 P2 gnd 0.13fF
+C49 Cin a_n8_0# 0.01fF
+Xinv_0 vdd gnd D3 C3 inv
+C50 a_58_64# Gnd 0.00fF
+C51 P2 Gnd 0.03fF
+C52 P1 Gnd 0.03fF
+C53 a_30_64# Gnd 0.00fF
+C54 a_n8_64# Gnd 0.00fF
+C55 G1 Gnd 0.03fF
+C56 G2 Gnd 0.03fF
+C57 G0 Gnd 0.03fF
+C58 Cin Gnd 0.03fF
+C59 P0 Gnd 0.03fF
+C60 gnd Gnd 0.10fF
+C61 C3 Gnd 0.12fF
+C62 D3 Gnd 0.34fF
+C63 vdd Gnd 17.66fF

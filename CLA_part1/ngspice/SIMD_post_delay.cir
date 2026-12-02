@@ -1,0 +1,85 @@
+* SIMD post-layout delay calculation
+
+.include TSMC_180nm.txt
+.include inverter_post.cir
+.include SIMD_post.cir
+
+.option scale=0.09u
+.global vdd gnd
+
+VDD vdd 0 1.8
+
+* SIMD circuit
+
+XSIMD A0 A1 A2 A3 A4 A5 A6 A7
++ B0 B1 B2 B3 B4 B5 B6 B7
++ Cin SIMD S0 S1 S2 S3 S4 S5 S6 S7
++ Cout0 Cout1 vdd gnd SIMD_p
+
+* Carry output loads
+
+XLC0 Cout0 LC0 inv_p
+XLC1 Cout1 LC1 inv_p
+
+* A = 11111110
+
+VA1 A1 0 1.8
+VA2 A2 0 1.8
+VA3 A3 0 1.8
+VA4 A4 0 1.8
+VA5 A5 0 1.8
+VA6 A6 0 1.8
+VA7 A7 0 1.8
+
+* B = 00000000 -> 00000001
+
+VB1 B1 0 0
+VB2 B2 0 0
+VB3 B3 0 0
+VB5 B5 0 0
+VB6 B6 0 0
+VB7 B7 0 0
+
+VA0 A0 0 1.8
+VB0 B0 0 0
+VB4 B4 0 PWL(0 0 5n 0 5.1n 1.8 15n 1.8 15.1n 0 25n 0)
+
+VCIN Cin 0 0
+VSIMD SIMD 0 1.8
+
+.tran 10p 25n 0 10p
+
+
+.control
+run
+
+meas tran tphl_s7 TRIG v(B4) VAL=0.9 TD=4n RISE=1 TARG v(S7) VAL=0.9 TD=4n FALL=1
+
+meas tran tplh_s7 TRIG v(B4) VAL=0.9 TD=14n FALL=1 TARG v(S7) VAL=0.9 TD=14n RISE=1
+
+meas tran tplh_cout TRIG v(B4) VAL=0.9 TD=4n RISE=1 TARG v(Cout1) VAL=0.9 TD=4n RISE=1
+
+meas tran tphl_cout TRIG v(B4) VAL=0.9 TD=14n FALL=1 TARG v(Cout1) VAL=0.9 TD=14n FALL=1
+
+plot v(Cout1) v(S7)+2 v(B4)+4
+
+
+
+let d = -1+0*vector(4)
+
+let d[0] = tphl_s7
+let d[1] = tplh_s7
+let d[2] = tplh_cout
+let d[3] = tphl_cout
+
+if vecmin(d) > 0
+    let tpd_max = vecmax(d)
+    let tpd_max_ps = tpd_max*1e12
+    print tpd_max_ps
+else
+    echo "Delay measurement failed"
+end
+
+
+.endc
+.end

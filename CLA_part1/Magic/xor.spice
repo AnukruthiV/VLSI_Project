@@ -1,0 +1,71 @@
+* NGSPICE file created from xor.ext - technology: scmos
+
+.option scale=0.09u
+
+.global Vdd Gnd 
+
+.subckt inv VDD Gnd IN OUT
+M1000 OUT IN VDD VDD pfet w=20 l=2
++  ad=100 pd=50 as=100 ps=50
+M1001 OUT IN Gnd Gnd nfet w=10 l=2
++  ad=50 pd=30 as=50 ps=30
+C0 Gnd OUT 0.14fF
+C1 OUT IN 0.05fF
+C2 OUT VDD 0.29fF
+C3 VDD IN 0.10fF
+C4 Gnd Gnd 0.10fF
+C5 OUT Gnd 0.10fF
+C6 IN Gnd 0.19fF
+C7 VDD Gnd 1.02fF
+.ends
+
+
+* Top level circuit xor
+
+Xinv_0 vdd gnd in1 in1_inv inv
+Xinv_1 vdd gnd in2 in2_inv inv
+Xinv_2 vdd gnd outinv out inv
+M1000 in2_inv in1_inv outinv gnd nfet w=10 l=2
++  ad=80 pd=36 as=160 ps=52
+M1001 outinv in1 in2 gnd nfet w=10 l=2
++  ad=0 pd=0 as=80 ps=36
+M1002 outinv in1 in2_inv vdd pfet w=20 l=2
++  ad=320 pd=72 as=160 ps=56
+M1003 in2 in1_inv outinv vdd pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+C0 in2_inv gnd 0.17fF
+C1 in1_inv out 0.10fF
+C2 in2_inv vdd 1.02fF
+C3 in1 in2_inv 0.20fF
+C4 outinv out 0.09fF
+C5 in2 gnd 0.20fF
+C6 vdd in2 1.15fF
+C7 in1_inv gnd 0.17fF
+C8 vdd in1_inv 0.68fF
+C9 in1 in2 0.45fF
+C10 in1 in1_inv 0.53fF
+C11 outinv gnd 0.19fF
+C12 vdd outinv 0.97fF
+C13 in2_inv in2 0.68fF
+C14 in2_inv in1_inv 0.20fF
+C15 in1 outinv 0.28fF
+C16 in2_inv outinv 0.63fF
+C17 in2 in1_inv 0.61fF
+C18 gnd out 0.07fF
+C19 in2 outinv 0.20fF
+C20 in1 out 0.19fF
+C21 in1_inv outinv 0.29fF
+C22 in2_inv out 0.09fF
+C23 in1 vdd 0.23fF
+C24 in1 gnd 1.12fF
+C25 in2 out 0.10fF
+C26 gnd 0 -0.00fF
+C27 vdd 0 4.06fF
+C28 out 0 0.01fF
+C29 outinv 0 0.04fF
+C30 in2_inv 0 0.15fF
+C31 in2 0 0.04fF
+C32 in1_inv 0 0.65fF
+C33 in1 0 0.06fF
+.end
+

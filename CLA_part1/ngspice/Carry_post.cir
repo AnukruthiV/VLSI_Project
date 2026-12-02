@@ -1,0 +1,346 @@
+
+* .include TSMC_180nm.txt
+* .include AND_post.cir
+* .include XOR_post.cir
+* .include inverter_post.cir
+
+* .global vdd gnd
+
+* VDD vdd gnd 1.8
+
+.option scale=0.09u
+
+
+* SPICE3 file created from C1.ext - technology: scmos
+
+.subckt C1_p P0 G0 Cin C1
+M1000 a_24_14# P0 D1 Gnd CMOSN w=20 l=2
++  ad=240 pd=64 as=220 ps=64
+M1001 C1 D1 gnd Gnd CMOSN w=10 l=2
++  ad=80 pd=36 as=320 ps=128
+M1002 a_10_50# Cin D1 vdd CMOSP w=40 l=2
++  ad=800 pd=200 as=480 ps=104
+M1003 gnd Cin a_24_14# Gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 a_10_50# G0 vdd vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=480 ps=152
+M1005 D1 P0 a_10_50# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 C1 D1 vdd vdd CMOSP w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1007 D1 G0 gnd Gnd CMOSN w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_10_50# Cin 0.02fF
+C1 a_10_50# vdd 0.60fF
+C2 P0 D1 0.17fF
+C3 G0 vdd 0.08fF
+C4 Cin vdd 0.08fF
+C5 C1 vdd 0.04fF
+C6 a_10_50# P0 0.02fF
+C7 P0 vdd 0.08fF
+C8 D1 gnd 0.05fF
+C9 a_10_50# D1 0.05fF
+C10 Cin D1 0.17fF
+C11 D1 C1 0.05fF
+C12 D1 vdd 0.09fF
+C13 gnd Gnd 0.41fF
+C14 C1 Gnd 0.08fF
+C15 D1 Gnd 0.34fF
+C16 Cin Gnd 0.10fF
+C17 P0 Gnd 0.10fF
+C18 G0 Gnd 0.16fF
+C19 vdd Gnd 5.69fF
+.ends C1_p
+
+* SPICE3 file created from C2.ext - technology: scmos
+
+.subckt C2_p P1 G1 P0 G0 Cin C2
+M1000 D2 P1 a_n8_0# gnd CMOSN w=30 l=2
++  ad=540 pd=100 as=555 ps=160
+M1001 a_n8_54# Cin D2 vdd CMOSP w=60 l=2
++  ad=1200 pd=280 as=960 ps=220
+M1002 C2 D2 vdd vdd CMOSP w=20 l=2
++  ad=160 pd=56 as=600 ps=144
+M1003 gnd G1 D2 gnd CMOSN w=10 l=2
++  ad=435 pd=128 as=0 ps=0
+M1004 C2 D2 gnd gnd CMOSN w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1005 gnd Cin a_2_0# gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=360 ps=84
+M1006 a_n8_0# G0 gnd gnd CMOSN w=15 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 a_30_54# G0 a_n8_54# vdd CMOSP w=60 l=2
++  ad=1110 pd=280 as=0 ps=0
+M1008 a_2_0# P0 a_n8_0# gnd CMOSN w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 vdd G1 a_30_54# vdd CMOSP w=60 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 D2 P0 a_n8_54# vdd CMOSP w=60 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 D2 P1 a_30_54# vdd CMOSP w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 P0 a_n8_54# 0.01fF
+C1 a_n8_54# D2 0.25fF
+C2 Cin gnd 0.13fF
+C3 a_n8_0# a_2_0# 0.11fF
+C4 P1 D2 0.06fF
+C5 D2 G0 0.01fF
+C6 vdd C2 0.04fF
+C7 a_30_54# P1 0.01fF
+C8 gnd P1 0.13fF
+C9 G1 D2 0.10fF
+C10 gnd P0 0.13fF
+C11 gnd G0 0.21fF
+C12 a_30_54# D2 0.59fF
+C13 gnd D2 0.28fF
+C14 Cin a_n8_0# 0.01fF
+C15 G1 gnd 0.24fF
+C16 Cin vdd 0.06fF
+C17 a_n8_54# vdd 0.15fF
+C18 P0 a_n8_0# 0.01fF
+C19 P1 vdd 0.06fF
+C20 a_n8_0# G0 0.01fF
+C21 P0 vdd 0.06fF
+C22 D2 C2 0.05fF
+C23 vdd G0 0.06fF
+C24 D2 vdd 0.25fF
+C25 gnd a_2_0# 0.03fF
+C26 Cin a_n8_54# 0.01fF
+C27 gnd a_n8_0# 0.26fF
+C28 G1 vdd 0.06fF
+C29 gnd C2 0.14fF
+C30 a_30_54# vdd 0.17fF
+C31 Cin D2 0.01fF
+C32 P1 0 0.03fF
+C33 a_30_54# 0 0.00fF
+C34 P0 0 0.03fF
+C35 gnd 0 0.00fF
+C36 vdd 0 9.76fF
+.ends C2_p
+
+
+.subckt C3_p P2 P1 P0 G2 G1 G0 Cin C3
+M1000 a_44_0# P1 a_n8_0# gnd CMOSN w=40 l=2
++  ad=584 pd=146 as=740 ps=200
+M1001 D3 P2 a_44_0# gnd CMOSN w=40 l=2
++  ad=710 pd=120 as=0 ps=0
+M1002 a_58_64# P2 D3 vdd CMOSP w=27 l=2
++  ad=1176 pd=254 as=1401 ps=288
+M1003 a_30_64# G0 a_n8_64# vdd CMOSP w=80 l=2
++  ad=1480 pd=360 as=1600 ps=360
+M1004 gnd G2 D3 gnd CMOSN w=10 l=2
++  ad=617 pd=184 as=0 ps=0
+M1005 a_30_64# G1 a_58_64# vdd CMOSP w=80 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 gnd Cin a_2_0# gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=480 ps=104
+M1007 a_n8_0# G0 gnd gnd CMOSN w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 D3 P0 a_n8_64# vdd CMOSP w=80 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 D3 P1 a_30_64# vdd CMOSP w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 a_n8_64# Cin D3 vdd CMOSP w=80 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 a_2_0# P0 a_n8_0# gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 a_44_0# G1 gnd gnd CMOSN w=13 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 a_58_64# G2 vdd vdd CMOSP w=80 l=2
++  ad=0 pd=0 as=740 ps=226
+C0 Cin a_n8_64# 0.01fF
+C1 P1 vdd 0.06fF
+C2 G0 gnd 0.24fF
+C3 P1 D3 0.01fF
+C4 Cin gnd 0.13fF
+C5 a_n8_0# P0 0.01fF
+C6 G1 a_44_0# 0.01fF
+C7 a_n8_64# P0 0.01fF
+C8 C3 gnd 0.21fF
+C9 gnd P0 0.13fF
+C10 gnd a_n8_0# 0.30fF
+C11 gnd a_44_0# 0.41fF
+C12 G2 a_44_0# 0.01fF
+C13 G1 a_30_64# 0.01fF
+C14 G1 gnd 0.28fF
+C15 vdd D3 0.23fF
+C16 P2 vdd 0.06fF
+C17 a_2_0# a_n8_0# 0.11fF
+C18 P2 D3 0.16fF
+C19 G2 a_30_64# 0.01fF
+C20 G2 gnd 0.30fF
+C21 a_58_64# a_30_64# 0.25fF
+C22 G2 a_58_64# 0.01fF
+C23 vdd G0 0.06fF
+C24 G0 D3 0.01fF
+C25 a_2_0# gnd 0.05fF
+C26 Cin vdd 0.06fF
+C27 Cin D3 0.01fF
+C28 P1 a_30_64# 0.01fF
+C29 P1 gnd 0.13fF
+C30 vdd C3 0.29fF
+C31 C3 D3 0.05fF
+C32 vdd P0 0.06fF
+C33 D3 a_44_0# 0.14fF
+C34 G1 vdd 0.06fF
+C35 G1 D3 0.10fF
+C36 P2 a_44_0# 0.01fF
+C37 vdd a_n8_64# 0.17fF
+C38 D3 a_n8_64# 0.25fF
+C39 a_30_64# vdd 0.33fF
+C40 G2 vdd 0.06fF
+C41 a_30_64# D3 0.27fF
+C42 gnd D3 0.35fF
+C43 G2 D3 0.10fF
+C44 a_58_64# vdd 0.51fF
+C45 G0 a_n8_0# 0.01fF
+C46 a_58_64# D3 0.05fF
+C47 a_30_64# P2 0.01fF
+C48 P2 gnd 0.13fF
+C49 Cin a_n8_0# 0.01fF
+Xinv_0 D3 C3 inv_p
+C50 a_58_64# Gnd 0.00fF
+C51 P2 Gnd 0.03fF
+C52 P1 Gnd 0.03fF
+C53 a_30_64# Gnd 0.00fF
+C54 a_n8_64# Gnd 0.00fF
+C55 G1 Gnd 0.03fF
+C56 G2 Gnd 0.03fF
+C57 G0 Gnd 0.03fF
+C58 Cin Gnd 0.03fF
+C59 P0 Gnd 0.03fF
+C60 gnd Gnd 0.10fF
+C61 C3 Gnd 0.12fF
+C62 D3 Gnd 0.34fF
+C63 vdd Gnd 17.66fF
+.ends C3_p
+
+* SPICE3 file created from C4.ext - technology: scmos
+
+
+.subckt C4_p P3 P2 P1 P0 G3 G2 G1 G0 Cin C4
+M1000 a_66_74# P1 D4 vdd CMOSP w=50 l=2
++  ad=1850 pd=440 as=1889 ps=386
+M1001 a_66_74# G1 a_n8_74# vdd CMOSP w=100 l=2
++  ad=0 pd=0 as=1799 ps=440
+M1002 a_102_74# P0 D4 vdd CMOSP w=100 l=2
++  ad=2000 pd=440 as=0 ps=0
+M1003 a_52_0# P2 a_n8_0# gnd CMOSN w=50 l=2
++  ad=901 pd=240 as=704 ps=166
+M1004 a_2_74# G2 a_n8_74# vdd CMOSP w=100 l=2
++  ad=1775 pd=440 as=0 ps=0
+M1005 gnd G1 a_52_0# gnd CMOSN w=17 l=2
++  ad=962 pd=270 as=0 ps=0
+M1006 D4 P3 a_2_74# vdd CMOSP w=25 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 a_102_74# G0 a_66_74# vdd CMOSP w=100 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 a_88_0# P1 a_52_0# gnd CMOSN w=50 l=2
++  ad=925 pd=240 as=0 ps=0
+M1009 D4 G3 gnd gnd CMOSN w=10 l=2
++  ad=480 pd=124 as=0 ps=0
+M1010 a_n8_0# P3 D4 gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 a_n8_74# P2 D4 vdd CMOSP w=33 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 gnd G2 a_n8_0# gnd CMOSN w=13 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 D4 Cin a_102_74# vdd CMOSP w=100 l=2
++  ad=0 pd=0 as=0 ps=0
+M1014 gnd G0 a_88_0# gnd CMOSN w=25 l=2
++  ad=0 pd=0 as=0 ps=0
+M1015 a_2_74# G3 vdd vdd CMOSP w=100 l=2
++  ad=0 pd=0 as=900 ps=266
+M1016 a_116_0# Cin gnd gnd CMOSN w=50 l=2
++  ad=600 pd=124 as=0 ps=0
+M1017 a_88_0# P0 a_116_0# gnd CMOSN w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_88_0# P0 0.01fF
+C1 a_66_74# P1 0.01fF
+C2 vdd P0 0.06fF
+C3 gnd P1 0.13fF
+C4 a_2_74# G3 0.01fF
+C5 D4 G3 0.05fF
+C6 a_n8_0# G2 0.01fF
+C7 vdd C4 0.29fF
+C8 gnd P2 0.13fF
+C9 P3 a_n8_74# 0.01fF
+C10 G0 a_88_0# 0.01fF
+C11 gnd G2 0.34fF
+C12 D4 P0 0.10fF
+C13 vdd G0 0.06fF
+C14 vdd a_n8_74# 0.34fF
+C15 P3 vdd 0.06fF
+C16 Cin a_88_0# 0.01fF
+C17 D4 C4 0.05fF
+C18 Cin vdd 0.06fF
+C19 G1 vdd 0.06fF
+C20 a_n8_0# gnd 0.49fF
+C21 a_88_0# a_116_0# 0.11fF
+C22 G1 a_52_0# 0.01fF
+C23 G0 D4 0.11fF
+C24 a_2_74# a_n8_74# 0.25fF
+C25 D4 a_n8_74# 0.27fF
+C26 P3 D4 0.16fF
+C27 a_88_0# D4 0.34fF
+C28 Cin D4 0.11fF
+C29 G1 D4 0.11fF
+C30 a_2_74# vdd 1.36fF
+C31 a_n8_0# G3 0.01fF
+C32 vdd D4 0.39fF
+C33 a_102_74# P0 0.01fF
+C34 gnd G3 0.36fF
+C35 P2 a_n8_74# 0.01fF
+C36 a_2_74# D4 0.03fF
+C37 vdd P1 0.06fF
+C38 G2 a_n8_74# 0.01fF
+C39 gnd P0 0.13fF
+C40 vdd P2 0.06fF
+C41 vdd G2 0.06fF
+C42 a_102_74# Cin 0.01fF
+C43 gnd C4 0.21fF
+C44 a_102_74# vdd 0.20fF
+C45 D4 P1 0.11fF
+C46 a_n8_0# P3 0.01fF
+C47 gnd G0 0.27fF
+C48 P2 D4 0.11fF
+C49 P3 gnd 0.13fF
+C50 vdd a_66_74# 0.21fF
+C51 gnd a_88_0# 0.30fF
+C52 Cin gnd 0.13fF
+C53 G1 gnd 0.32fF
+C54 a_102_74# D4 0.30fF
+C55 gnd a_52_0# 0.50fF
+C56 gnd a_116_0# 0.05fF
+C57 G3 a_n8_74# 0.01fF
+C58 a_n8_0# D4 0.10fF
+C59 D4 a_66_74# 0.94fF
+C60 gnd D4 0.38fF
+C61 vdd G3 0.06fF
+Xinv_0 D4 C4 inv_p
+C62 a_116_0# Gnd 0.00fF
+C63 a_88_0# Gnd 0.00fF
+C64 a_n8_0# Gnd 0.00fF
+C65 P1 Gnd 0.02fF
+C66 P3 Gnd 0.01fF
+C67 P2 Gnd 0.01fF
+C68 a_2_74# Gnd 0.00fF
+C69 a_n8_74# Gnd 0.00fF
+C70 P0 Gnd 0.03fF
+C71 Cin Gnd 0.03fF
+C72 G0 Gnd 0.03fF
+C73 G1 Gnd 0.01fF
+C74 G3 Gnd 0.01fF
+C75 G2 Gnd 0.02fF
+C76 gnd Gnd 0.10fF
+C77 C4 Gnd 0.12fF
+C78 D4 Gnd 0.20fF
+C79 vdd Gnd 25.40fF
+.ends C4_p
+
+.subckt CARRY_p P0 P1 P2 P3 G0 G1 G2 G3 Cin C1 C2 C3 C4
+XC1 P0 G0 Cin C1 C1_p
+XC2 P1 G1 P0 G0 Cin C2 C2_p
+XC3 P2 P1 P0 G2 G1 G0 Cin C3 C3_p
+XC4 P3 P2 P1 P0 G3 G2 G1 G0 Cin C4 C4_p
+.ends CARRY_p

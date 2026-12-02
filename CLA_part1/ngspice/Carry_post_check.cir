@@ -1,0 +1,35 @@
+
+.include Carry_post.cir
+
+X1 P0 P1 P2 P3 G0 G1 G2 G3 Cin C1 C2 C3 C4 CARRY_p
+
+VCin Cin gnd PULSE(0 1.8 0 10p 10p 2560n 5120n)
+
+VP0 P0 gnd PULSE(0 1.8 0 10p 10p 1280n 2560n)
+VG0 G0 gnd PULSE(0 1.8 0 10p 10p 640n 1280n)
+
+VP1 P1 gnd PULSE(0 1.8 0 10p 10p 320n 640n)
+VG1 G1 gnd PULSE(0 1.8 0 10p 10p 160n 320n)
+
+VP2 P2 gnd PULSE(0 1.8 0 10p 10p 80n 160n)
+VG2 G2 gnd PULSE(0 1.8 0 10p 10p 40n 80n)
+
+VP3 P3 gnd PULSE(0 1.8 0 10p 10p 20n 40n)
+VG3 G3 gnd PULSE(0 1.8 0 10p 10p 10n 20n)
+
+
+
+.tran 1n 5120n
+
+.control
+run
+
+set curplottitle= Vuddagiri-Anukruthi-2025102028-PartI-Postcheck(Carry-generation)
+
+plot V(P0)+6 V(G0)+4 V(Cin)+2 V(C1)
+plot V(P1)+6 V(G1)+4 V(C1)+2 V(C2)
+plot V(P2)+6 V(G2)+4 V(C2)+2 V(C3)
+plot V(P3)+6 V(G3)+4 V(C3)+2 V(C4)
+.endc
+
+.end

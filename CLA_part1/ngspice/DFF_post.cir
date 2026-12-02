@@ -1,0 +1,67 @@
+
+* SPICE3 file created from dff.ext - technology: scmos
+* .include TSMC_180nm.txt
+* .include AND_post.cir
+* .include XOR_post.cir
+* .include inverter_post.cir
+
+* .global vdd gnd
+
+* VDD vdd gnd 1.8
+
+.subckt DFF_p clk D Q
+M1000 Z B GND Gnd CMOSN w=10 l=2
++  ad=100 pd=40 as=200 ps=120
+M1001 Y CLK GND Gnd CMOSN w=10 l=2
++  ad=100 pd=40 as=0 ps=0
+M1002 QN CLK Z Gnd CMOSN w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1003 Q QN GND Gnd CMOSN w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1004 B A Y Gnd CMOSN w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1005 QN B VDD VDD CMOSP w=20 l=2
++  ad=100 pd=50 as=400 ps=200
+M1006 A D GND Gnd CMOSN w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1007 X D VDD VDD CMOSP w=20 l=2
++  ad=320 pd=72 as=0 ps=0
+M1008 Q QN VDD VDD CMOSP w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+M1009 A CLK X VDD CMOSP w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+M1010 B CLK VDD VDD CMOSP w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+C0 A B 0.17fF
+C1 D VDD 0.16fF
+C2 GND D 0.07fF
+C3 Y GND 0.01fF
+C4 QN Q 0.23fF
+C5 CLK VDD 1.42fF
+C6 GND CLK 0.14fF
+C7 GND Z 0.01fF
+C8 X VDD 0.02fF
+C9 A D 0.05fF
+C10 X CLK 0.01fF
+C11 B QN 0.26fF
+C12 A VDD 0.85fF
+C13 GND A 0.21fF
+C14 A CLK 0.92fF
+C15 A X 0.03fF
+C16 Q VDD 0.39fF
+C17 GND Q 0.16fF
+C18 QN VDD 1.46fF
+C19 GND QN 0.12fF
+C20 B VDD 1.41fF
+C21 CLK QN 0.17fF
+C22 GND B 0.12fF
+C23 B CLK 0.53fF
+C24 GND Gnd 0.30fF
+C25 Q Gnd 0.15fF
+C26 A Gnd 0.24fF
+C27 QN Gnd 1.25fF
+C28 B Gnd 0.00fF
+C29 CLK Gnd 1.02fF
+C30 D Gnd 0.26fF
+C31 VDD Gnd 3.11fF
+.ends DFF_p

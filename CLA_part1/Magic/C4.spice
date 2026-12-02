@@ -1,0 +1,121 @@
+* SPICE3 file created from C4.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_66_74# P1 D4 vdd pfet w=50 l=2
++  ad=1850 pd=440 as=1889 ps=386
+M1001 a_66_74# G1 a_n8_74# vdd pfet w=100 l=2
++  ad=0 pd=0 as=1799 ps=440
+M1002 a_102_74# P0 D4 vdd pfet w=100 l=2
++  ad=2000 pd=440 as=0 ps=0
+M1003 a_52_0# P2 a_n8_0# gnd nfet w=50 l=2
++  ad=901 pd=240 as=704 ps=166
+M1004 a_2_74# G2 a_n8_74# vdd pfet w=100 l=2
++  ad=1775 pd=440 as=0 ps=0
+M1005 gnd G1 a_52_0# gnd nfet w=17 l=2
++  ad=962 pd=270 as=0 ps=0
+M1006 D4 P3 a_2_74# vdd pfet w=25 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 a_102_74# G0 a_66_74# vdd pfet w=100 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 a_88_0# P1 a_52_0# gnd nfet w=50 l=2
++  ad=925 pd=240 as=0 ps=0
+M1009 D4 G3 gnd gnd nfet w=10 l=2
++  ad=480 pd=124 as=0 ps=0
+M1010 a_n8_0# P3 D4 gnd nfet w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 a_n8_74# P2 D4 vdd pfet w=33 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 gnd G2 a_n8_0# gnd nfet w=13 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 D4 Cin a_102_74# vdd pfet w=100 l=2
++  ad=0 pd=0 as=0 ps=0
+M1014 gnd G0 a_88_0# gnd nfet w=25 l=2
++  ad=0 pd=0 as=0 ps=0
+M1015 a_2_74# G3 vdd vdd pfet w=100 l=2
++  ad=0 pd=0 as=900 ps=266
+M1016 a_116_0# Cin gnd gnd nfet w=50 l=2
++  ad=600 pd=124 as=0 ps=0
+M1017 a_88_0# P0 a_116_0# gnd nfet w=50 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_88_0# P0 0.01fF
+C1 a_66_74# P1 0.01fF
+C2 vdd P0 0.06fF
+C3 gnd P1 0.13fF
+C4 a_2_74# G3 0.01fF
+C5 D4 G3 0.05fF
+C6 a_n8_0# G2 0.01fF
+C7 vdd C4 0.29fF
+C8 gnd P2 0.13fF
+C9 P3 a_n8_74# 0.01fF
+C10 G0 a_88_0# 0.01fF
+C11 gnd G2 0.34fF
+C12 D4 P0 0.10fF
+C13 vdd G0 0.06fF
+C14 vdd a_n8_74# 0.34fF
+C15 P3 vdd 0.06fF
+C16 Cin a_88_0# 0.01fF
+C17 D4 C4 0.05fF
+C18 Cin vdd 0.06fF
+C19 G1 vdd 0.06fF
+C20 a_n8_0# gnd 0.49fF
+C21 a_88_0# a_116_0# 0.11fF
+C22 G1 a_52_0# 0.01fF
+C23 G0 D4 0.11fF
+C24 a_2_74# a_n8_74# 0.25fF
+C25 D4 a_n8_74# 0.27fF
+C26 P3 D4 0.16fF
+C27 a_88_0# D4 0.34fF
+C28 Cin D4 0.11fF
+C29 G1 D4 0.11fF
+C30 a_2_74# vdd 1.36fF
+C31 a_n8_0# G3 0.01fF
+C32 vdd D4 0.39fF
+C33 a_102_74# P0 0.01fF
+C34 gnd G3 0.36fF
+C35 P2 a_n8_74# 0.01fF
+C36 a_2_74# D4 0.03fF
+C37 vdd P1 0.06fF
+C38 G2 a_n8_74# 0.01fF
+C39 gnd P0 0.13fF
+C40 vdd P2 0.06fF
+C41 vdd G2 0.06fF
+C42 a_102_74# Cin 0.01fF
+C43 gnd C4 0.21fF
+C44 a_102_74# vdd 0.20fF
+C45 D4 P1 0.11fF
+C46 a_n8_0# P3 0.01fF
+C47 gnd G0 0.27fF
+C48 P2 D4 0.11fF
+C49 P3 gnd 0.13fF
+C50 vdd a_66_74# 0.21fF
+C51 gnd a_88_0# 0.30fF
+C52 Cin gnd 0.13fF
+C53 G1 gnd 0.32fF
+C54 a_102_74# D4 0.30fF
+C55 gnd a_52_0# 0.50fF
+C56 gnd a_116_0# 0.05fF
+C57 G3 a_n8_74# 0.01fF
+C58 a_n8_0# D4 0.10fF
+C59 D4 a_66_74# 0.94fF
+C60 gnd D4 0.38fF
+C61 vdd G3 0.06fF
+Xinv_0 vdd gnd D4 C4 inv
+C62 a_116_0# Gnd 0.00fF
+C63 a_88_0# Gnd 0.00fF
+C64 a_n8_0# Gnd 0.00fF
+C65 P1 Gnd 0.02fF
+C66 P3 Gnd 0.01fF
+C67 P2 Gnd 0.01fF
+C68 a_2_74# Gnd 0.00fF
+C69 a_n8_74# Gnd 0.00fF
+C70 P0 Gnd 0.03fF
+C71 Cin Gnd 0.03fF
+C72 G0 Gnd 0.03fF
+C73 G1 Gnd 0.01fF
+C74 G3 Gnd 0.01fF
+C75 G2 Gnd 0.02fF
+C76 gnd Gnd 0.10fF
+C77 C4 Gnd 0.12fF
+C78 D4 Gnd 0.20fF
+C79 vdd Gnd 25.40fF

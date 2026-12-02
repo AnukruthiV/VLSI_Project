@@ -1,0 +1,61 @@
+* Post-layout SIMD testbench
+.include TSMC_180nm.txt
+.include inverter_post.cir
+.include SIMD_post.cir
+.option scale=0.09u
+.global vdd gnd
+VDD vdd 0 1.8
+VNORM vnorm 0 1.8
+
+.param T=2n
+XSIMD A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin MODE S0 S1 S2 S3 S4 S5 S6 S7 C4 C8 vdd gnd SIMD_p
+XNORM A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin N0 N1 N2 N3 N4 N5 N6 N7 NC4 NC8 vnorm gnd NORMAL_p
+MPLC4 LC4 C4 vdd vdd CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+MNLC4 LC4 C4 gnd gnd CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+MPLC8 LC8 C8 vdd vdd CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+MNLC8 LC8 C8 gnd gnd CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+MPLNC4 LNC4 NC4 vnorm vnorm CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+MNLNC4 LNC4 NC4 gnd gnd CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+MPLNC8 LNC8 NC8 vnorm vnorm CMOSP w=20 l=2 ad=100 pd=50 as=100 ps=50
+MNLNC8 LNC8 NC8 gnd gnd CMOSN w=10 l=2 ad=50 pd=30 as=50 ps=30
+VA0 A0 0 1.8
+VA1 A1 0 1.8
+VA2 A2 0 1.8
+VA3 A3 0 1.8
+VA4 A4 0 1.8
+VA5 A5 0 1.8
+VA6 A6 0 1.8
+VA7 A7 0 1.8
+VB0 B0 0 PULSE(0 1.8 {T/4} 100p 100p {T/2-100p} {T})
+VB1 B1 0 0
+VB2 B2 0 0
+VB3 B3 0 0
+VB4 B4 0 PULSE(0 1.8 {T/4} 100p 100p {T/2-100p} {T})
+VB5 B5 0 0
+VB6 B6 0 0
+VB7 B7 0 0
+VCIN Cin 0 PULSE(0 1.8 {T/4} 100p 100p {T/2-100p} {T})
+VMODE MODE 0 1.8
+.tran 10p {12*T} 0 1p
+.control
+run
+let tstop = time[length(time)-1]
+let tstart = tstop/6
+let pnormal = -v(vnorm)*i(VNORM)
+let psimd = -v(vdd)*i(VDD)
+meas tran p_normal AVG pnormal FROM=$&tstart TO=$&tstop
+meas tran p_mode0 AVG psimd FROM=$&tstart TO=$&tstop
+let p_normal_uw = p_normal*1e6
+let p_mode0_uw = p_mode0*1e6
+let power_penalty_percent = 100*(p_mode0-p_normal)/p_normal
+print p_normal_uw p_mode0_uw power_penalty_percent
+alter VMODE 1.8
+run
+let tstop = time[length(time)-1]
+let tstart = tstop/6
+let psimd = -v(vdd)*i(VDD)
+meas tran p_mode1 AVG psimd FROM=$&tstart TO=$&tstop
+let p_mode1_uw = p_mode1*1e6
+print p_mode1_uw
+.endc
+.end

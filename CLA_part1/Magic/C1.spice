@@ -1,0 +1,40 @@
+* SPICE3 file created from C1.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_24_14# P0 D1 Gnd nfet w=20 l=2
++  ad=240 pd=64 as=220 ps=64
+M1001 C1 D1 gnd Gnd nfet w=10 l=2
++  ad=80 pd=36 as=320 ps=128
+M1002 a_10_50# Cin D1 vdd pfet w=40 l=2
++  ad=800 pd=200 as=480 ps=104
+M1003 gnd Cin a_24_14# Gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 a_10_50# G0 vdd vdd pfet w=40 l=2
++  ad=0 pd=0 as=480 ps=152
+M1005 D1 P0 a_10_50# vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 C1 D1 vdd vdd pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1007 D1 G0 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_10_50# Cin 0.02fF
+C1 a_10_50# vdd 0.60fF
+C2 P0 D1 0.17fF
+C3 G0 vdd 0.08fF
+C4 Cin vdd 0.08fF
+C5 C1 vdd 0.04fF
+C6 a_10_50# P0 0.02fF
+C7 P0 vdd 0.08fF
+C8 D1 gnd 0.05fF
+C9 a_10_50# D1 0.05fF
+C10 Cin D1 0.17fF
+C11 D1 C1 0.05fF
+C12 D1 vdd 0.09fF
+C13 gnd Gnd 0.41fF
+C14 C1 Gnd 0.08fF
+C15 D1 Gnd 0.34fF
+C16 Cin Gnd 0.10fF
+C17 P0 Gnd 0.10fF
+C18 G0 Gnd 0.16fF
+C19 vdd Gnd 5.69fF

@@ -1,0 +1,80 @@
+
+
+.param Wn={Width}
+.param Wp={2*Width}
+.param K=1
+
+.subckt ndev d g s params: W={Width}
+MN d g s gnd CMOSN W={W} L={2*LAMBDA}
++ AS={5*W*LAMBDA} PS={10*LAMBDA+2*W} AD={5*W*LAMBDA} PD={10*LAMBDA+2*W}
+.ends ndev
+
+
+.subckt pdev d g s params: W={2*Width}
+MP d g s vdd CMOSP W={W} L={2*LAMBDA}
++ AS={5*W*LAMBDA} PS={10*LAMBDA+2*W} AD={5*W*LAMBDA} PD={10*LAMBDA+2*W}
+.ends pdev
+
+
+.subckt CARRY P0 P1 P2 P3 G0 G1 G2 G3 Cin C1 C2 C3 C4 params: Wn={Width} Wp={2*Width} K=1
+
+
+XN1  D1 G0  gnd ndev params: W={1*K*Wn}
+XN2  D1 P0  x10 ndev params: W={2*K*Wn}
+XN3  x10 Cin gnd ndev params: W={2*K*Wn}
+XP1  x11 G0  vdd pdev params: W={2*K*Wp}
+XP2  D1  P0  x11 pdev params: W={2*K*Wp}
+XP3  D1  Cin x11 pdev params: W={2*K*Wp}
+XIC1 D1 C1 inv
+
+
+XN4  D2  G1  gnd ndev params: W={1*K*Wn}
+XN5  D2  P1  x20 ndev params: W={3*K*Wn}
+XN6  x20 G0  gnd ndev params: W={1.5*K*Wn}
+XN7  x20 P0  x21 ndev params: W={3*K*Wn}
+XN8  x21 Cin gnd ndev params: W={3*K*Wn}
+XP4  x22 G1  vdd pdev params: W={3*K*Wp}
+XP5  D2  P1  x22 pdev params: W={1.5*K*Wp}
+XP6  x23 G0  x22 pdev params: W={3*K*Wp}
+XP7  D2  P0  x23 pdev params: W={3*K*Wp}
+XP8  D2  Cin x23 pdev params: W={3*K*Wp}
+XIC2 D2 C2 inv
+
+XN9  D3  G2  gnd ndev params: W={1*K*Wn}
+XN10 D3  P2  x30 ndev params: W={4*K*Wn}
+XN11 x30 G1  gnd ndev params: W={(4/3)*K*Wn}
+XN12 x30 P1  x31 ndev params: W={4*K*Wn}
+XN13 x31 G0  gnd ndev params: W={2*K*Wn}
+XN14 x31 P0  x32 ndev params: W={4*K*Wn}
+XN15 x32 Cin gnd ndev params: W={4*K*Wn}
+XP9  x33 G2  vdd pdev params: W={4*K*Wp}
+XP10 D3  P2  x33 pdev params: W={(4/3)*K*Wp}
+XP11 x34 G1  x33 pdev params: W={4*K*Wp}
+XP12 D3  P1  x34 pdev params: W={2*K*Wp}
+XP13 x35 G0  x34 pdev params: W={4*K*Wp}
+XP14 D3  P0  x35 pdev params: W={4*K*Wp}
+XP15 D3  Cin x35 pdev params: W={4*K*Wp}
+XIC3 D3 C3 inv
+
+
+XN16 D4  G3  gnd ndev params: W={1*K*Wn}
+XN17 D4  P3  x40 ndev params: W={5*K*Wn}
+XN18 x40 G2  gnd ndev params: W={(5/4)*K*Wn}
+XN19 x40 P2  x41 ndev params: W={5*K*Wn}
+XN20 x41 G1  gnd ndev params: W={(5/3)*K*Wn}
+XN21 x41 P1  x42 ndev params: W={5*K*Wn}
+XN22 x42 G0  gnd ndev params: W={(5/2)*K*Wn}
+XN23 x42 P0  x43 ndev params: W={5*K*Wn}
+XN24 x43 Cin gnd ndev params: W={5*K*Wn}
+XP16 x50 G3  vdd pdev params: W={5*K*Wp}
+XP17 D4  P3  x50 pdev params: W={(5/4)*K*Wp}
+XP18 x51 G2  x50 pdev params: W={5*K*Wp}
+XP19 D4  P2  x51 pdev params: W={(5/3)*K*Wp}
+XP20 x52 G1  x51 pdev params: W={5*K*Wp}
+XP21 D4  P1  x52 pdev params: W={(5/2)*K*Wp}
+XP22 x53 G0  x52 pdev params: W={5*K*Wp}
+XP23 D4  P0  x53 pdev params: W={5*K*Wp}
+XP24 D4  Cin x53 pdev params: W={5*K*Wp}
+XIC4 D4 C4 inv
+
+.ends CARRY

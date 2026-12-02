@@ -1,0 +1,94 @@
+timestamp 1796204371
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inv inv_2 1 0 72 0 1 0
+use inv inv_1 1 0 36 0 1 0
+use inv inv_0 1 0 0 0 1 0
+node "gnd" 2 -8.88178e-15 0 -8 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 384 200 0 0 0 0 0 0 0 0 0 0
+node "out" 0 5.01 90 18 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 18 0 0 0 0 0 0 0 0 0 0
+node "vdd" 2 -8.88178e-15 0 65 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 384 200 0 0 0 0 0 0 0 0 0 0
+node "in2" 31 39.2112 112 0 ndc 80 36 160 56 0 0 0 0 0 0 0 0 0 0 439 242 575 240 0 0 0 0 0 0 0 0
+node "outinv" 24 39.2112 122 0 ndif 160 52 320 72 0 0 0 0 0 0 0 0 0 0 486 258 315 136 0 0 0 0 0 0 0 0
+node "in2_inv" 32 145.004 112 62 pdc 80 36 160 56 0 0 0 0 0 0 0 0 0 0 523 284 505 212 0 0 0 0 0 0 0 0
+node "in1_inv" 341 651.01 137 29 pc 0 0 0 0 0 0 0 0 0 0 184 184 0 0 90 60 590 246 0 0 0 0 0 0 0 0
+node "in1" 341 62.9156 119 24 pc 0 0 0 0 0 0 0 0 0 0 184 184 0 0 98 64 630 262 0 0 0 0 0 0 0 0
+node "w_n14_n18#" 0 0 -14 -18 pw 0 0 0 0 0 0 0 0 6960 428 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "w_n6_28#" 3665 7842.36 -6 28 nw 0 0 0 0 7808 440 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "in2" "in1" 347.229
+cap "w_n14_n18#" "outinv" 60.2976
+cap "in1" "outinv" 183.847
+cap "in2_inv" "in1_inv" 103.186
+cap "out" "w_n14_n18#" 19.344
+cap "in1" "w_n14_n18#" 1407.05
+cap "out" "in1" 61.9785
+cap "in2" "w_n6_28#" 1280.68
+cap "w_n6_28#" "outinv" 835.313
+cap "w_n14_n18#" "gnd" 321.706
+cap "in2" "in2_inv" 585.58
+cap "in1" "w_n6_28#" 233.614
+cap "in2_inv" "outinv" 619.524
+cap "vdd" "w_n6_28#" 321.706
+cap "in2" "in1_inv" 608.1
+cap "in2_inv" "w_n14_n18#" 109.529
+cap "outinv" "in1_inv" 286.214
+cap "in1" "in2_inv" 58.0708
+cap "w_n14_n18#" "in1_inv" 116.708
+cap "in1" "in1_inv" 395.543
+cap "in2_inv" "w_n6_28#" 1058.11
+cap "in2" "outinv" 193.428
+cap "w_n6_28#" "in1_inv" 741.278
+cap "in2" "w_n14_n18#" 70.3176
+fet nfet 138 0 139 1 20 24 "w_n14_n18#" "in1_inv" 4 0 "outinv" 10 0 "in2_inv" 10 0
+fet nfet 120 0 121 1 20 24 "w_n14_n18#" "in1" 4 0 "in2" 10 0 "outinv" 10 0
+fet pfet 138 62 139 63 40 44 "w_n6_28#" "in1_inv" 4 0 "outinv" 20 0 "in2" 20 0
+fet pfet 120 62 121 63 40 44 "w_n6_28#" "in1" 4 0 "in2_inv" 20 0 "outinv" 20 0
+subcap "w_n6_28#" -3786.65
+cap "inv_1/OUT" "inv_2/Gnd" 56.5512
+cap "inv_2/VDD" "inv_1/OUT" 8.56
+cap "inv_1/IN" "inv_2/Gnd" 132.478
+cap "inv_2/VDD" "inv_1/IN" -89.676
+cap "inv_2/IN" "inv_0/IN" 101.023
+cap "inv_0/OUT" "inv_0/IN" 138.533
+cap "inv_2/IN" "inv_0/OUT" 6.472
+cap "inv_1/OUT" "inv_0/IN" 138.532
+cap "inv_0/OUT" "inv_1/OUT" 96.714
+cap "inv_2/IN" "inv_1/OUT" 6.472
+cap "inv_2/IN" "inv_2/OUT" 1.522
+cap "inv_2/IN" "inv_1/IN" 6.472
+cap "inv_1/IN" "inv_0/IN" 101.023
+cap "inv_1/IN" "inv_0/OUT" 6.472
+cap "inv_1/OUT" "inv_2/OUT" 1.522
+cap "inv_1/IN" "inv_1/OUT" 96.714
+cap "inv_0/OUT" "inv_2/Gnd" 56.5512
+cap "inv_2/IN" "inv_2/Gnd" 132.478
+cap "inv_2/Gnd" "inv_0/IN" -225.455
+cap "inv_2/VDD" "inv_0/OUT" -41.76
+cap "inv_2/IN" "inv_2/VDD" 180.385
+cap "in1" "inv_2/Gnd" -66.3336
+cap "outinv" "inv_2/OUT" 93.33
+cap "inv_2/VDD" "outinv" -44.838
+cap "in2" "inv_2/OUT" 96.714
+cap "inv_2/VDD" "in2" -44.838
+cap "inv_2/OUT" "inv_2/Gnd" 54.2856
+cap "in1_inv" "inv_2/OUT" 96.714
+cap "in2_inv" "inv_2/OUT" 93.33
+cap "inv_2/VDD" "in1_inv" -20.88
+cap "in2_inv" "inv_2/VDD" -44.838
+cap "in1" "inv_2/OUT" 128.153
+merge "inv_0/VDD" "inv_1/VDD" -3213 0 0 0 0 -3166 -408 0 0 0 0 0 0 0 0 -288 -168 0 0 0 0 0 0 0 0 0 0
+merge "inv_1/VDD" "inv_2/VDD"
+merge "inv_2/VDD" "w_n6_28#"
+merge "w_n6_28#" "vdd"
+merge "inv_0/IN" "in1" -213.574 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 -10 -110 -49 0 0 0 0 0 0 0 0
+merge "inv_1/OUT" "in2_inv" -150.718 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -110 -49 0 0 0 0 0 0 0 0
+merge "inv_1/IN" "in2" -213.574 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 -110 -49 0 0 0 0 0 0 0 0
+merge "inv_0/Gnd" "inv_1/Gnd" -322.441 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -288 -168 0 0 0 0 0 0 0 0 0 0
+merge "inv_1/Gnd" "inv_2/Gnd"
+merge "inv_2/Gnd" "w_n14_n18#"
+merge "w_n14_n18#" "gnd"
+merge "inv_2/IN" "outinv" -213.574 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 -110 -49 0 0 0 0 0 0 0 0
+merge "inv_0/OUT" "in1_inv" -283.423 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 -16 -110 -49 0 0 0 0 0 0 0 0
+merge "inv_2/OUT" "out" -73.5852 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 -18 0 0 0 0 0 0 0 0 0 0
